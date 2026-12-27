@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Fever × Funlab | Weekly program dashboard</title>
+  <style>
+  :root{--ink:#141e36;--muted:#607089;--line:#e3e8f0;--blue:#1056dc;--soft:#f6f8fc;--pad:24px;--gap:22px;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+body:has(dialog[open]){overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0;text-align:inherit;transition:background-color .15s,color .15s}
+:focus-visible{outline:3px solid #479aff;outline-offset:3px}
+main:focus{outline:0}
+button:disabled{opacity:.4;cursor:default}
+svg{flex-shrink:0;vertical-align:middle}
+a{color:var(--blue);text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,b,strong{font-weight:650}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.2;letter-spacing:-.035em}
+h1{font-size:clamp(29px,2.5vw,36px);font-weight:700}
+h2{font-size:21px}
+h3{font-size:18px}
+small,.muted,.intro,.quiet,.caption{color:var(--muted)}
+small{display:block;font-size:13px}
+.skip{position:fixed;left:-100vw}
+.skip:focus{left:10px;top:5px;background:white;z-index:8;padding:10px}
+.wrap{width:min(1296px,92%);margin:auto}
+.inline,.btn,.tools,.text,.brand,.top,nav,nav button,.heading,.section,.filters,.chips,.row,.person,.menu,.kicker,.dialogtop,.dialogfoot,.deckbar,.slidehead,.deckfoot{display:flex;align-items:center;gap:12px}
+.heading,.section,.top,.dialogtop,.deckbar,.deckfoot,.slidehead{justify-content:space-between}
+.btn,.text,.tools{gap:9px}
+.btn,.text{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:600;font-size:14px}
+.btn{min-height:40px;border-radius:10px;border:1px solid #d9e0ec;background:white;padding:9px 15px;box-shadow:0 1px 2px #15274b07}
+.btn:hover,.menu:hover{background:#f2f6ff;border-color:#bdcce3}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue);padding-inline:18px}
+.btn.primary:hover{background:#0c44b4}
+.square{width:41px;padding:0}
+.text{color:var(--blue);gap:6px}
+.text:hover,.quiet:hover,a:hover{text-decoration:underline}
+.wide{width:100%}
+#bar{background:white;border-bottom:1px solid var(--line)}
+.top{min-height:72px}
+.brand{gap:12px;white-space:nowrap;line-height:1;color:#0d1631}
+.brand b{font:700 35px/.95 "Segoe UI",sans-serif;letter-spacing:-2.3px;transform:translateY(-3px)}
+.brand span{font:400 20px Arial;color:#95a2b9}
+.brand strong{font:1000 21px/1 "Arial Black","Segoe UI",sans-serif;letter-spacing:-1.35px;transform:skew(-7deg)}
+nav{gap:clamp(14px,2vw,34px);align-self:stretch}
+nav button{gap:8px;position:relative;font-size:14.5px;font-weight:600;color:#58677f}
+nav button:hover,nav [aria-current]{color:var(--blue)}
+nav [aria-current]:after{position:absolute;content:"";height:3px;bottom:-1px;left:0;right:0;background:var(--blue);border-radius:6px 6px 0 0}
+.heading{padding:29px 0 23px;flex-wrap:wrap}
+.heading>.inline{gap:16px;flex-wrap:wrap}
+.date{color:#384865}
+.date svg:first-child{color:#637493}
+.rag,.pict,.avatar,.num{display:inline-flex;justify-content:center;align-items:center;flex-shrink:0}
+.rag{font-size:12.5px;border-radius:30px;font-weight:650;line-height:1.4;padding:5px 11px;gap:7px;white-space:nowrap;width:max-content}
+.rag i{height:8px;width:8px;background:var(--dot);border-radius:50%}
+.Red{color:#bc263d;background:#ffedef;--dot:#ee4255}
+.Amber{color:#965600;background:#fff3d7;--dot:#f0a012}
+.Green{color:#087853;background:#e1f8ef;--dot:#10b47b}
+.Unrated{color:#56647b;background:#eef1f6;--dot:#8997ad}
+.Blue{color:#1957c6;background:#e9f1ff;--dot:#2866ed}
+.hero{border-radius:20px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 44% 156% at 83% 55%,#404aff 0%,#1334ab 37%,transparent 86%),linear-gradient(110deg,#081636,#0a2062 63%,#151365);color:white}
+.art{height:100%;max-width:53%;position:absolute;right:0;bottom:0;z-index:-1;pointer-events:none}
+.hero>div{padding:29px 0 30px 33px;width:61%;position:relative}
+.kicker,.labels,.eyebrow{font-size:11.5px;text-transform:uppercase;font-weight:700;letter-spacing:.085em}
+.kicker{color:#99dcff;gap:7px;letter-spacing:.115em}
+.kicker svg{fill:currentColor;stroke-width:1}
+.hero h2{margin:12px 0 9px;font-size:clamp(26px,2.32vw,34px);text-wrap:balance}
+.hero p{font-size:16px;line-height:1.48;color:#d9e5ff;max-width:610px;text-wrap:pretty}
+.hero .btn,.hero .text{margin-top:21px;gap:14px}
+.hero .text{color:white}
+.white{border:0;color:#102554;padding:10px 17px}
+.white:hover{background:#e8f2ff}
+.panels,.grid{display:grid;gap:var(--gap);margin-top:var(--gap)}
+.panels{grid-template-columns:minmax(0,2.12fr) minmax(325px,1fr)}
+.card{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 2px 5px #182f5804,0 1px 2px #182f5803;min-width:0;overflow:hidden}
+.gap{margin-top:var(--gap)}
+.pad{padding:0 var(--pad) var(--pad)}
+.section{padding:21px var(--pad) 18px}
+.section>.quiet{font-size:13px}
+.row{width:100%;padding:15px var(--pad);border-top:1px solid #ecf0f5;text-align:left;gap:16px}
+.row>svg:last-child,.person>svg:last-child,.menu>svg:last-child{margin-left:auto;color:#93a0b6}
+.row b,.person b{letter-spacing:-.012em}
+button.row:hover,.timeline button:hover,.person:hover,.mini:hover{background:#f7faff}
+button.row:hover>svg,.person:hover>svg{color:var(--blue)}
+.stream,.entry,.market,.decision,.person{display:grid}
+.stream{grid-template-columns:minmax(233px,33fr) minmax(90px,13fr) minmax(0,51fr) 16px;min-height:69px;padding-block:13px}
+.labels{background:#f8fafd;min-height:0;padding-block:10px;color:var(--muted);font-size:11px}
+.pict,.avatar{height:36px;width:36px;border-radius:11px}
+.tone0{background:#f0ebff;color:#7545d7}
+.tone1{background:#e7f1ff;color:#2067e2}
+.tone2{background:#def8f6;color:#087f83}
+.tone3{background:#fff1e2;color:#d96618}
+.tone4{background:#ffeaf4;color:#cd357c}
+.update{color:#465570;font-size:14px;line-height:1.4}
+.upcoming,.streams{display:flex;flex-direction:column}
+.streams button,.timeline button{flex:1}
+.timeline{padding:0 calc(var(--pad) - 10px) 12px;display:flex;flex-direction:column;flex:1}
+.timeline button{display:flex;position:relative;flex-direction:column;justify-content:center;gap:2px;border-radius:10px;padding:8px 10px 9px 37px;line-height:1.35}
+.timeline button:not(:last-child):after{content:"";position:absolute;top:22px;bottom:-17px;left:15px;width:1.5px;background:#dce5f9}
+.when{color:var(--blue);font-weight:650;font-size:12.5px}
+.when:before{content:"";position:absolute;left:10px;margin-top:4px;border-radius:50%;background:white;border:2px solid #467ff0;width:7px;height:7px;z-index:1;box-shadow:0 0 0 4px white}
+.timeline button:first-child .when:before{background:#2367ec;border-color:#2367ec;box-shadow:0 0 0 4px #e2edff}
+.decision{grid-template-columns:28px minmax(0,1fr) auto 16px}
+.decision small,.person small,.entry small{margin-top:3px}
+.num{color:#7587a6;font-size:13px;font-variant-numeric:tabular-nums;font-weight:600}
+.mini{display:grid;width:100%;gap:4px;padding:10px;border-radius:10px}
+.calm{padding:34px 4% 26px;text-align:center}
+.calm svg{color:var(--blue);margin-bottom:14px}
+.calm p{color:var(--muted);font-size:14px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:10px 0 22px}
+.stats div{padding:0 var(--pad);display:flex;flex-direction:column;gap:6px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats span,.caption{font-size:13px;color:var(--muted)}
+.stats strong{font-size:30px;letter-spacing:-.04em}
+progress{height:8px;width:100%;accent-color:#1364f3;margin-top:6px}
+.loss{color:#c22b40}
+.gain{color:#087853}
+.caption{padding:15px var(--pad);border-top:1px solid var(--line)}
+.intro{max-width:850px;margin-top:-9px}
+.chips,.filters{flex-wrap:wrap}
+.chips{gap:7px;margin:0 0 14px}
+.chips button{padding:8px 13px;border-radius:10px;font-size:14px;color:#465570;font-weight:600}
+.chips span{opacity:.8;margin-left:6px}
+.chips .selected{color:white;background:#172649}
+.chips button:not(.selected):hover{background:#e3ebfb}
+.filters{padding:18px var(--pad)}
+.filters.card{margin-top:24px}
+.search{position:relative;flex:1;min-width:210px}
+.search svg{position:absolute;left:12px;top:12px;color:var(--muted)}
+.search input{width:100%;padding-left:38px}
+input,select,textarea{background:white;border:1px solid #d4ddeb;border-radius:9px;padding:10px 12px;font-size:14px;line-height:1.4;min-width:0;max-width:100%;font-weight:400}
+textarea{resize:vertical;min-height:75px}
+.entry{grid-template-columns:36px minmax(0,1.7fr) minmax(0,1fr) minmax(0,.65fr) 100px 16px}
+.entry small{margin:0 0 3px}
+.empty{color:var(--muted);text-align:center;padding:36px 20px;grid-column:1/-1}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.person{grid-template-columns:auto 1fr 16px;min-height:100px;padding:18px}
+.avatar{height:44px;width:44px;font-weight:650;border-radius:50%}
+.market{grid-template-columns:154px 115px minmax(0,1fr) 20px;padding-block:20px}
+.market small,.source small{font-size:14px;margin-top:4px}
+.source{padding-block:22px;align-items:flex-start}
+.source p{color:#425570;max-width:925px;margin-top:9px}
+.notice{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;background:#e4eeff;border-radius:10px;padding:12px 18px}
+#foot .wrap{display:flex;align-items:center;justify-content:space-between;padding:26px 0;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+#foot .text{font-size:inherit}
+dialog{max-height:90dvh;border:0;border-radius:20px;padding:0;width:min(570px,94vw);color:var(--ink);box-shadow:0 24px 84px #00123942}
+dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
+.dialogtop,.dialogfoot{background:white;position:sticky;padding:18px var(--pad);z-index:1}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogtop h2{font-size:23px}
+.dialogfoot{bottom:0;border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
+.dialogbody{padding:var(--pad);display:grid;gap:18px}
+.dialogbody h3{font-size:15px;margin-bottom:6px;letter-spacing:0}
+.dialogbody p,.dialogbody small{color:#4e5f79;line-height:1.55;white-space:pre-line}
+.dialogbody .inline{flex-wrap:wrap}
+.dialogbody label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.dialogbody small{font-size:13px}
+.dialogbody .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.menu{padding:13px;border:1px solid var(--line);border-radius:12px;gap:14px;width:100%}
+.menu>svg:first-child{color:var(--blue)}
+.menu small{margin-top:3px}
+.stack{display:grid;gap:9px}
+.eyebrow{color:var(--blue)}
+.error{color:#ba1936;font-weight:600}
+#toast:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:8;background:var(--ink);border-radius:12px;color:white;padding:14px 20px;width:max-content;max-width:90%}
+.presenting>:is(header,main,footer,.skip){display:none}
+#deck{min-height:100dvh;background:white}
+.deckbar,.deckfoot{padding:14px 4%;background:var(--soft);flex-wrap:wrap}
+.slide{width:min(1280px,90%);margin:auto;padding:4vh 0;min-height:calc(100dvh - 140px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.slide h1{font-size:clamp(32px,4vw,61px);text-wrap:balance}
+.slide h2{font-size:clamp(24px,2.5vw,36px)}
+.slide p,.slide .row:not(.labels),.slide .update{font-size:clamp(17px,1.5vw,23px)}
+.slide small,.slide .rag{font-size:16px}
+.slide .row{padding-inline:0}
+.slide .row.labels{padding-left:6px}
+.slide .stream{grid-template-columns:minmax(270px,34%) 128px 1fr 15px}
+.slide .eyebrow{font-size:15px}
+.slidehead{color:var(--muted);flex-wrap:wrap;border-bottom:2px solid #dae6fe;padding-bottom:14px}
+.slidehead b{color:var(--blue)}
+.compare,.delta{display:grid;align-items:center;gap:16px;border-top:1px solid var(--line);padding:18px var(--pad)}
+.compare{grid-template-columns:2fr 3fr;background:#f8faff}
+.compare small{margin-top:4px}
+.bar{display:grid;grid-template-columns:120px auto 64px;align-items:center;gap:10px;font-size:14px;padding:3px 0}
+.bar b{text-align:right}
+.bar>div{background:#e6edf9;height:10px;border-radius:3px;position:relative}
+.bar>div:before{content:"";position:absolute;left:50%;width:1px;background:#64799b;top:-3px;bottom:-3px}
+.bar i{position:absolute;height:100%;border-radius:2px}
+.delta{grid-template-columns:25% 220px 1fr;font-size:17px}
+.delta span:nth-child(2){display:flex;align-items:center;gap:8px}
+.slide .focus{background:#102965;color:white;padding:30px;border-radius:18px}
+.slide .focus p{color:#d6e7ff;margin-top:10px}
+.slide .focus .text{color:white}
+.slide .stack{gap:16px}
+.slide .mini{border-left:4px solid #3171ec;padding:10px 20px}
+.slide .mini b{font-size:21px}
+.commercial{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.commercial .card{padding:var(--pad)}
+.commercial p{margin:10px 0 16px;color:#485972}
+.commercial h2{font-size:25px}
+.commercial .eyebrow{margin-bottom:10px}
+@media(max-width:1160px){
+  :root{--pad:18px;--gap:16px}
+  nav button svg{display:none}
+  .wrap{width:94%}
+  .stream{grid-template-columns:minmax(207px,35fr) 90px minmax(0,50fr) 14px;gap:10px}
+  .stream .inline{gap:8px}
+  .stream b{font-size:14px}
+  .panels{grid-template-columns:minmax(0,2fr) minmax(300px,1fr)}
+  .hero>div{padding:26px 0 26px 26px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:970px){
+  .top{flex-wrap:wrap;gap:6px;padding-top:10px}
+  nav{order:3;width:100%;justify-content:space-between;gap:6px}
+  nav button{padding-block:12px}
+  .panels{grid-template-columns:1fr}
+  .timeline{display:grid;grid-template-columns:1fr 1fr}
+  .timeline button:after{display:none}
+  .stream{grid-template-columns:32fr 14fr 49fr 12px}
+  .heading{padding:21px 0}
+  .stats{grid-template-columns:repeat(3,1fr);row-gap:20px}
+  .stats strong{font-size:25px}
+  .slide .stream{grid-template-columns:30fr 105px 45fr 15px}
+  .entry{gap:9px;grid-template-columns:34px minmax(0,1.4fr) 1fr .7fr 92px 10px}
+}
+@media(max-width:720px){
+  :root{--pad:16px;--gap:14px}
+  .wrap{width:93%}
+  .btn{padding:8px 10px;font-size:13px;gap:6px}
+  .btn.primary{padding-inline:12px}
+  .brand{gap:7px}
+  .brand b{font-size:29px}
+  .brand strong{font-size:17px}
+  nav button{font-size:13px}
+  .heading{gap:14px}
+  .heading>.inline{gap:8px}
+  h1{font-size:26px}
+  h2{font-size:19px}
+  .heading .tools,.deckbar .tools,.deckfoot .tools,.section{flex-wrap:wrap}
+  .hero{border-radius:16px}
+  .hero>div{width:100%;padding:22px 20px 28px}
+  .hero p{font-size:14.5px}
+  .hero h2{font-size:24px}
+  .art{height:102px;max-width:none;right:-24px}
+  .hero .btn,.hero .text{margin-top:42px}
+  .row{gap:8px}
+  .labels,.slide .labels{display:none}
+  .stream,.slide .stream{grid-template-columns:1fr auto 12px}
+  .stream .update{grid-column:1/-1;margin-left:44px}
+  .stream>svg{grid-area:1/3}
+  .rag{font-size:12px;padding:4px 8px;gap:5px}
+  .timeline,.grid,.commercial{grid-template-columns:1fr}
+  .compare,.delta{grid-template-columns:1fr}
+  .bar{grid-template-columns:99px auto 50px;font-size:12px}
+  .decision{grid-template-columns:23px 1fr 15px}
+  .decision>small{grid-column:2}
+  .decision>svg{grid-area:1/3}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(odd){border:0}
+  .entry{grid-template-columns:36px 1fr auto}
+  .entry span:nth-child(3),.entry span:nth-child(4){grid-column:2/-1;font-size:13px}
+  .entry .rag{grid-area:1/3}
+  .entry>svg{display:none}
+  .filters>*{width:100%}
+  .market{grid-template-columns:1fr auto 16px}
+  .market span:nth-child(3){grid-column:1/-1}
+  .market>svg{grid-area:1/3}
+  .source{flex-wrap:wrap}
+  .chips button{padding:6px 7px;font-size:13px}
+  .dialogbody .pair{grid-template-columns:1fr}
+  .slide{gap:16px}
+  .slide .focus{padding:16px}
+  .slide .rag{font-size:12px}
+}
+@media(max-width:470px){
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  nav button{justify-content:center;padding:9px 0;gap:6px}
+  nav button svg{display:block;width:15px}
+  nav [aria-current]{background:#edf4ff;border-radius:8px}
+  nav [aria-current]:after{display:none}
+  .top{padding-bottom:6px}
+}
+@media(max-width:420px){
+  .top .square{width:32px}
+  .brand strong{font-size:15px}
+  .top .tools{gap:5px}
+  .top .btn.primary{padding-inline:8px}
+  .heading .inline .rag{font-size:11px}
+  .pict{width:32px;height:32px}
+  .stream .update{margin-left:40px}
+  .art{height:87px}
+  .date svg:last-child{display:none}
+  .date{font-size:12px}
+}
+@media(max-width:355px){nav button svg{display:none}.art{height:70px}.brand b{font-size:25px}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  *{print-color-adjust:exact}
+  body{background:white}
+  #bar,#foot,#toast,.deckbar,.deckfoot,.slide .btn,.slide .text,.heading .tools,.card .btn{display:none!important}
+  #deck{min-height:0}
+  .slide,.slide[hidden]{display:flex!important;min-height:176mm;width:100%;padding:0;gap:20px;break-before:page}
+  .slidehead{margin-bottom:10px}
+  .slide h1{font-size:42px}
+  .slide p,.slide .row:not(.labels),.slide .update{font-size:18px}
+  .slide .row{padding-block:8px}
+  .slide .stream b{font-size:17px}
+  .slide .stats{grid-template-columns:repeat(5,1fr);margin:0}
+  .slide .market>svg,.slide .stream>svg{display:none}
+  .slide .mini,.row,.card{break-inside:avoid}
+  .panels{grid-template-columns:1fr}
+}
+
+  .program-name{font-size:14px;color:var(--muted);margin-left:8px;border-left:1px solid #d1d9e8;padding:4px 0 4px 20px}
+  .top{justify-content:space-between}
+  .top a{color:var(--ink);display:inline-flex}
+  .top .tools{gap:20px}
+  .top .tools .text{color:#40516e}
+  .heading .muted{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+  .heading .muted svg{color:#60789b}
+  .timeline button{padding-block:10px}
+  .row.labels{padding-block:10px}
+  .upcoming{grid-column:2;grid-row:1/3;align-self:start}
+  .panels{align-items:start}
+  .upcoming .section,.decision-card .section{justify-content:start}
+  .upcoming .num,.decision-card .num{font-size:14px;width:25px;height:25px;background:#eff4ff;color:#3265ca;border-radius:8px}
+  .key{border-top:1px solid var(--line);padding:16px var(--pad);display:flex;flex-wrap:wrap;gap:10px 18px}
+  .key span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+  .key i{width:8px;height:8px;border-radius:50%;background:var(--dot)}
+  .decision{padding-block:18px}
+  .decision .num{background:none;color:#7587a6}
+  .dialogbody h3{font-size:23px;letter-spacing:-.03em}
+  .dialogbody p{font-size:16px}
+  .deckbar,.deckfoot{position:sticky;z-index:2}
+  .deckbar{top:0}
+  .deckfoot{bottom:0}
+  .slide .market{grid-template-columns:1fr 1.3fr 2fr}
+  .slide .mini{display:block;padding-block:16px}
+  .slide .mini small{margin-bottom:5px}
+  .slide .focus .eyebrow{color:#a3dbff;margin-bottom:10px}
+  .heading .rag{cursor:help}
+  .slide .stream b{font-size:inherit}
+  .hero .btn svg{width:16px}
+  .dialogfoot{justify-content:space-between}
+  .heading time{white-space:nowrap}
+  .step-date{color:var(--blue);font-weight:600}
+  footer .text{color:#375fbe}
+  @media(max-width:970px){
+    .upcoming{grid-area:auto;order:1}
+    .decision-card{order:2}
+    .top{padding:12px 0}
+    .program-name{display:none}
+    .slide .stream b{font-size:15px}
+  }
+  @media(max-width:720px){
+    .top .tools{gap:9px}
+    .top .tools a{display:none}
+    .top .tools .print{padding-inline:6px}
+    .heading .muted{font-size:13px}
+    .slide .market{grid-template-columns:1fr 1fr}
+    .slide .market b:last-child{grid-column:1/-1}
+    .deckbar .brand{display:none}
+    .deckbar .tools{width:100%;justify-content:space-between}
+    .slide .stream .pict{display:none}
+    .slide .stream .update{margin-left:0}
+    .slidehead{font-size:13px;gap:5px}
+    .slide .mini b{font-size:17px}
+    .slide .stack{gap:6px}
+    .dialogfoot .btn{font-size:13px}
+  }
+  @media(max-width:360px){.top .print{display:none}}
+  @media print{
+    .slide{break-before:page}
+    .slide .market,.slide .mini{break-inside:avoid}
+    .upcoming{grid-column:auto;grid-row:auto}
+    .hero{margin-bottom:20px}
+    .hero .btn{display:none}
+  }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to content</a>
+  <header id="bar">
+    <div class="wrap top">
+      <div class="inline"><span class="brand" aria-label="Fever and Funlab"><b>fever</b><span>×</span><strong>FUNLAB</strong></span><b class="program-name">Weekly program brief</b></div>
+      <div class="tools">
+        <a class="text" href="#decisions">Decisions</a>
+        <a class="text" href="#next-steps">Next steps</a>
+        <button class="text print" data-do="print">Print</button>
+        <button class="btn primary" data-do="present"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18v13H3zM10 8l5 2.5-5 2.5zM12 17v4m-4 0h8"/></svg>Present</button>
+      </div>
+    </div>
+  </header>
+  <main id="overview" class="wrap" tabindex="-1">
+    <div class="heading"><div class="inline"><h1>Program overview</h1><button data-do="health" id="rating"></button></div>
+      <div class="muted"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 15h2m3 0h2"/></svg>Week ending <time id="week"></time></div>
+    </div>
+    <section class="hero">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-hidden="true" class="art">
+  <defs>
+    <linearGradient id="porcelain">
+      <stop stop-color="#556af1"/><stop offset=".09" stop-color="#a2bbff"/><stop offset=".26" stop-color="#fff"/>
+      <stop offset=".43" stop-color="#f4fcff"/><stop offset=".73" stop-color="#aabfff"/><stop offset=".91" stop-color="#6a77f7"/><stop offset="1" stop-color="#ddaaff"/>
+    </linearGradient>
+    <linearGradient id="stripe">
+      <stop stop-color="#b61975"/><stop offset=".32" stop-color="#ff738c"/><stop offset=".52" stop-color="#ff345f"/><stop offset="1" stop-color="#99035e"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#688bff" stop-opacity="0"/><stop offset=".35" stop-color="#359dff"/><stop offset=".55" stop-color="#c3fcff"/><stop offset="1" stop-color="#766bff"/>
+    </linearGradient>
+    <linearGradient id="pink"><stop stop-color="#301cef" stop-opacity="0"/><stop offset=".5" stop-color="#b978ff"/><stop offset="1" stop-color="#ff729d"/></linearGradient>
+    <radialGradient id="ball" cx="30%" cy="18%" r="84%">
+      <stop stop-color="#85f3ff"/><stop offset=".17" stop-color="#4db6ff"/><stop offset=".44" stop-color="#365aff"/>
+      <stop offset=".72" stop-color="#3028c9"/><stop offset=".9" stop-color="#150b66"/><stop offset=".96" stop-color="#4625c6"/><stop offset="1" stop-color="#b77aff"/>
+    </radialGradient>
+    <radialGradient id="hole" cx=".6" cy=".74" r=".68"><stop stop-color="#070f49"/><stop offset=".65" stop-color="#101665"/><stop offset=".92" stop-color="#2934aa"/><stop offset="1" stop-color="#131787"/></radialGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="white" stop-opacity=".96"/><stop offset=".8" stop-color="#92eeff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#8bbaff" opacity=".43"/></pattern>
+    <filter id="soft" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+    <g id="pin">
+      <path d="M-17 88Q-25 87-29 72C-44 20-14 6-14-30C-14-43-23-55-20-71C-16-96 15-99 20-73C24-58 14-43 14-30C14 5 44 25 29 72Q25 87 17 88Q0 92-17 88Z" fill="url(#porcelain)" stroke="#c7f5ff" stroke-width="1"/>
+      <path d="M-15-40Q0-34 15-40L14-30Q0-24-14-30ZM-14.4-24Q0-18 14.4-24L16.4-14Q0-8-16.4-14Z" fill="url(#stripe)"/>
+      <path d="M-16-67Q-15-82-3-84Q-11-76-12-65Z M-26 52Q-30 31-14 3Q-22 26-22 46Z" fill="white" opacity=".9"/>
+      <path d="M8-84Q29-75 12-37M16-6Q48 59 18 83" fill="none" stroke="#ffd5fc" stroke-width="2.4" opacity=".7"/>
+      <ellipse cy="87" rx="19" ry="3.5" fill="#6375e6"/>
+    </g>
+    <path id="spark" d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11" fill="currentColor"/>
+  </defs>
+  <circle cx="445" cy="113" r="212" fill="url(#dots)" opacity=".64"/>
+  <g fill="none">
+    <circle cx="361" cy="168" r="157" stroke="#9adfff" stroke-opacity=".24"/>
+    <circle cx="361" cy="168" r="176" stroke="#abddff" stroke-dasharray="2 8" stroke-opacity=".56"/>
+    <path d="M0 222C212 239 270 10 520 94S552 282 133 268" stroke="url(#pink)" stroke-width="12" filter="url(#soft)"/>
+    <path d="M0 222C212 239 270 10 520 94S552 282 133 268" stroke="url(#pink)" stroke-width="2.5"/>
+    <path d="M72 263C245 197 373 230 654 7M-12 264C259 177 442 248 611 68" stroke="url(#beam)" stroke-width="10" filter="url(#soft)"/>
+    <path d="M72 263C245 197 373 230 654 7M-12 264C259 177 442 248 611 68" stroke="url(#beam)" stroke-width="2"/>
+    <path d="M115 266Q263 250 625 122M126 273Q423 230 624 165M24 177Q118 167 174 111" stroke="url(#beam)" opacity=".55"/>
+  </g>
+  <ellipse cx="369" cy="222" rx="133" ry="14" fill="#090457" opacity=".7" filter="url(#soft)" transform="rotate(-7 369 222)"/>
+  <use href="#pin" transform="translate(345 108) rotate(-14) scale(.87)"/>
+  <use href="#pin" transform="translate(462 137) rotate(50) scale(.76)"/>
+  <use href="#pin" transform="translate(404 116) rotate(18) scale(1.08)"/>
+  <g transform="translate(293 153)">
+    <circle r="78" fill="url(#ball)" stroke="#86bfff"/>
+    <path d="M-69-16C-39-92 51-92 71-22C49-46-19-31-19 5Z" fill="url(#glint)" opacity=".58"/>
+    <path d="M-63-30Q-51-53-27-59" stroke="white" stroke-width="4" stroke-linecap="round" opacity=".7" fill="none"/>
+    <path d="M-73 13Q-26 111 66 28Q6 123-73 13" fill="url(#pink)" opacity=".87"/>
+    <g fill="url(#hole)" stroke="#7fcfff" stroke-width="1.3" transform="translate(7 -25) rotate(21)">
+      <ellipse cx="-14" cy="-12" rx="8.2" ry="7.7"/><ellipse cx="10" cy="-11" rx="8.2" ry="7.7"/><ellipse cx="-2" cy="15" rx="10" ry="10.5"/>
+    </g>
+  </g>
+  <path d="M83 240Q276 280 564 138" stroke="url(#beam)" stroke-width="7" fill="none" filter="url(#soft)"/>
+  <path d="M83 240Q276 280 564 138" stroke="url(#beam)" stroke-width="2" fill="none"/>
+  <g color="#cdfbff">
+    <use href="#spark" x="205" y="86"/><use href="#spark" x="366" y="54"/><use href="#spark" x="511" y="42"/>
+    <use href="#spark" x="482" y="196"/><use href="#spark" x="161" y="191"/>
+  </g>
+  <path d="M228 92l-29-31 8-5zm10-8-9-43 9 1zm277 55 43 4-4 8z" fill="#4fe9fe"/>
+  <path d="M485 80l21-13-5 10-19 11zm-321 53-18-3 7-9 19 4zm260 91 8-9 12 6-9 9z" fill="#ff759e"/>
+  <path d="M272 50l9-13 5 7-9 11zm273 135 15-17 6 7-18 14z" fill="#ffd674"/>
+</svg>
+
+      <div><div class="kicker"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>Problem of the week</div>
+        <h2 id="issue"></h2><p id="summary"></p>
+        <button class="btn white" data-do="focus">Review plan <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <div class="panels">
+      <section class="card streams">
+        <div class="section"><h2>Workstream status</h2><small id="asof"></small></div>
+        <div id="streams"></div>
+        <div class="key" id="key"></div>
+      </section>
+      <section class="card upcoming" id="next-steps">
+        <div class="section"><h2>Next steps</h2><span class="num" id="step-count"></span></div>
+        <div class="timeline" id="steps"></div>
+      </section>
+      <section class="card decision-card" id="decisions">
+        <div class="section"><h2>Decisions needed</h2><span class="num" id="decision-count"></span></div>
+        <div id="asks"></div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to view this dashboard.</noscript>
+  </main>
+  <footer id="foot"><div class="wrap"><span>Fever × Funlab · Weekly program update</span><a href="#bar" class="text">Back to top ↑</a></div></footer>
+  <section id="deck" hidden aria-label="Meeting presentation"></section>
+  <dialog aria-labelledby="detail-title"></dialog>
+  <script type="application/json" id="brief">{"week":"2026-12-27","asOf":"2026-12-23","headline":"Which 10 items are essential for launch?","summary":"Five priorities have been proposed. Agree the remaining five so the teams can focus on what each venue needs to open.","focus":1,"streams":[{"name":"Partnership Management","rag":"Unrated","update":"The rollout sequence needs joint confirmation.","pending":true,"decision":"Agree one rollout schedule","why":"Venue teams need the same dates to plan training, testing and support.","plan":"Confirm the order of markets together. Record the agreed sequence and distinguish review dates from launch approvals.","when":"Before launch"},{"name":"Product","rag":"Red","update":"Five of ten proposed launch priorities identified.","pending":true,"decision":"Agree the ten launch priorities","why":"Separating essential features from improvements keeps the team focused on opening venues.","plan":"Check the Events requirements, identify what would stop a venue opening and agree which requests can wait. Bring the final list for sign-off.","when":"Week of 4 Jan"},{"name":"Operations","rag":"Amber","update":"Support plan ready. Local champions still needed.","pending":true,"decision":"Confirm the venue champion model","why":"Staff need a trained colleague on site to answer questions as each venue opens.","plan":"Start with Victoria. Confirm a champion for each venue, arrange training and check where additional support is needed.","when":"Week of 4 Jan"},{"name":"Plan Building","rag":"Green","update":"10 of 12 Victoria catalogue plans built.","pending":true,"decision":"Test Victoria before starting New South Wales","why":"Testing the first group of venues helps prevent the same setup errors in the next group.","plan":"Finish the remaining catalogue plans and party packages. Test them in Victoria and apply the fixes before the next build.","when":"Before 11 Jan"},{"name":"Growth \u0026 Marketing","rag":"Red","update":"The online party booking experience needs attention.","pending":true,"decision":"Confirm who approves offer changes","why":"Guests need clear, consistent options from the first page through checkout.","plan":"Review the customer journey, agree the approval process and test changes to the party booking flow.","when":"Next review"}],"steps":[{"stream":1,"when":"Week of 28 Dec","title":"Validate Events priorities"},{"stream":3,"when":"29 Dec","title":"Finish Victoria plans"},{"stream":2,"when":"Week of 4 Jan","title":"Name Victoria champions"},{"stream":3,"when":"11 Jan","title":"Start New South Wales builds"},{"stream":4,"when":"Second half of Jan","title":"Prepare school holiday tests"}]}</script>
+  <script>
+  'use strict';
+  const $=s=>document.querySelector(s);
+  const report=JSON.parse($('#brief').textContent);
+  const {streams,steps}=report;
+  const priorities=['Red','Amber','Green','Unrated'];
+  const meanings={Red:'Action needed',Amber:'At risk',Green:'On track',Unrated:'Not assessed'};
+  const colours={Red:'#ee4255',Amber:'#f0a012',Green:'#10b47b',Unrated:'#8997ad'};
+  const overall=priorities.find(k=>streams.some(s=>s.rag===k));
+  const decisions=streams.filter(s=>s.pending).sort((a,b)=>priorities.indexOf(a.rag)-priorities.indexOf(b.rag));
+  const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>ESC[c]);
+  const date=(d,year=true)=>new Intl.DateTimeFormat('en-AU',{day:'numeric',month:'short',year:year?'numeric':undefined,timeZone:'UTC'}).format(new Date(d));
+  const art=[
+    'm2 8 4-4 4 2h5l3-1 4 4-3 6M2 8l2 7 6 5q1 1 2-1l1 1q2 0 2-2 3 0 2-2 3 0 2-2l-6-5-4 3q-3 1-3-2l4-4m2 13-3-3m6 2-3-3m5 1-3-3',
+    'm12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',
+    'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6',
+    'M3 4h18v16H3zM3 9h18M8 9v11m4-7h5m-5 3h3',
+    'M3 18l6-7 4 4 8-10m-6 0h6v6'
+  ];
+  const icon=(path,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+  const chevron=icon('m9 6 6 6-6 6',16);
+  const pill=(rag,detail=false)=>`<span class="rag ${rag}"><i></i>${rag}${detail?' · '+meanings[rag]:''}</span>`;
+  const label=i=>`<span class="pict tone${i}">${icon(art[i])}</span>`;
+  const rows=`<div class="row stream labels"><span>Workstream</span><span>Status</span><span>Latest update</span></div>`+
+    streams.map((s,i)=>`<button class="row stream" data-stream="${i}"><span class="inline">${label(i)}<b>${esc(s.name)}</b></span>${pill(s.rag)}<span class="update">${esc(s.update)}</span>${chevron}</button>`).join('');
+  const empty=text=>`<p class="empty">${text}</p>`;
+  $('#rating').innerHTML=pill(overall,true);
+  $('#week').textContent=date(report.week);
+  $('#asof').textContent='As of '+date(report.asOf,false);
+  $('#issue').textContent=report.headline;
+  $('#summary').textContent=report.summary;
+  $('#streams').innerHTML=rows;
+  $('#key').innerHTML=priorities.map(r=>`<span><i style="--dot:${colours[r]}"></i>${meanings[r]}</span>`).join('');
+  $('#step-count').textContent=steps.length;
+  $('#steps').innerHTML=steps.map(x=>`<button data-stream="${x.stream}"><span class="when">${esc(x.when)}</span><b>${esc(x.title)}</b><small>${esc(streams[x.stream].name)}</small></button>`).join('')||empty('No upcoming steps recorded.');
+  $('#decision-count').textContent=decisions.length;
+  $('#asks').innerHTML=decisions.map((s,i)=>`<button class="row decision" data-stream="${streams.indexOf(s)}"><span class="num">${String(i+1).padStart(2,'0')}</span><span><b>${esc(s.decision)}</b><small>${esc(s.name)}</small></span><small>${esc(s.when)}</small>${chevron}</button>`).join('')||empty('No open decisions.');
+  const dialog=$('dialog'),deck=$('#deck');
+  function detail(i){
+    const s=streams[i];
+    const close='<button class="btn square" data-do="close" aria-label="Close">✕</button>';
+    dialog.innerHTML=`<div class="dialogtop"><h2 id="detail-title">${s?esc(s.name):'Program health'}</h2>${close}</div><div class="dialogbody">`+
+      (s?`<div class="inline">${label(i)}${pill(s.rag,true)}</div><p>${esc(s.update)}</p>
+        ${s.pending?`<div class="eyebrow">Decision needed · ${esc(s.when)}</div><h3>${esc(s.decision)}</h3>`:''}
+        <p>${esc(s.why)}</p><div class="eyebrow">Action plan</div><p>${esc(s.plan)}</p>`:
+        `<p>The overall rating reflects the highest reported risk. Workstreams without a rating are shown separately.</p>${priorities.map(r=>`<div class="inline">${pill(r,true)}<b>${streams.filter(s=>s.rag===r).length}</b></div>`).join('')}`)+
+      `</div><div class="dialogfoot"><small>As of ${date(report.asOf)}</small>${s?`<button class="btn" data-stream="${(i+1)%streams.length}">Next workstream ${chevron}</button>`:''}</div>`;
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+    dialog.querySelector('button').focus({preventScroll:true});
+  }
+  const slides=[
+    `${pill(overall,true)}<span class="eyebrow">Problem of the week</span><h1>${esc(report.headline)}</h1><p>${esc(report.summary)}</p><div class="focus"><h2>Action plan</h2><p>${esc(streams[report.focus].plan)}</p></div>`,
+    `<h1>Workstream status</h1><div>${rows}</div>`,
+    ...decisions.map(s=>`<div class="inline">${pill(s.rag)}<span class="eyebrow">${esc(s.name)} · Decision needed</span></div><h1>${esc(s.decision)}</h1><p>${esc(s.why)}</p><div class="focus"><div class="eyebrow">${esc(s.when)}</div><p>${esc(s.plan)}</p></div>`),
+    `<h1>Next steps</h1><div>${steps.map(x=>`<button class="row market" data-stream="${x.stream}"><span class="step-date">${esc(x.when)}</span><span>${esc(streams[x.stream].name)}</span><b>${esc(x.title)}</b></button>`).join('')||empty('No upcoming steps recorded.')}</div>`
+  ];
+  let slide=0;
+  function show(n){
+    if(n>=slides.length)return exit();
+    slide=Math.max(n,0);
+    document.body.classList.add('presenting');
+    deck.hidden=false;
+    deck.innerHTML=`<div class="deckbar">${$('.brand').outerHTML}<div class="tools"><button class="btn" data-do="print">Print brief</button><button class="btn" data-do="exit">Exit ✕</button></div></div>`+
+      slides.map((s,j)=>`<section class="slide" ${slide===j?'':'hidden'}><div class="slidehead"><b>Fever × Funlab · Weekly brief</b><span>Week ending ${date(report.week)} · Status as of ${date(report.asOf)}</span></div>${s}</section>`).join('')+
+      `<div class="deckfoot"><b>${slide+1} / ${slides.length}</b><div class="tools"><button class="btn" data-do="back" ${slide?'':'disabled'}>Back</button><button class="btn primary" data-do="next">${slide===slides.length-1?'Finish':'Next →'}</button></div></div>`;
+    scrollTo(0,0);
+    deck.querySelector('[data-do=next]').focus({preventScroll:true});
+  }
+  function exit(){
+    deck.hidden=true;
+    deck.replaceChildren();
+    document.body.classList.remove('presenting');
+    $('[data-do=present]').focus();
+  }
+  const actions={focus:()=>detail(report.focus),health:()=>detail(-1),close:()=>dialog.close(),present:()=>show(0),next:()=>show(slide+1),back:()=>show(slide-1),print:()=>window.print(),exit};
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('button');if(!button)return;
+    if(button.hasAttribute('data-stream'))detail(Number(button.dataset.stream));
+    else actions[button.dataset.do]();
+  });
+  document.addEventListener('keydown',e=>{
+    if(deck.hidden||dialog.open)return;
+    const action={ArrowLeft:'back',ArrowRight:'next',Escape:'exit'}[e.key];
+    if(action){e.preventDefault();actions[action]()}
+  });
+  // Refresh only an idle overview. Never interrupt a presentation or an open detail.
+  if(location.protocol==='https:'){
+    let version='';
+    async function checkUpdate(){
+      if(document.hidden||dialog.open||!deck.hidden)return;
+      try{
+        const response=await fetch('./',{cache:'no-store',credentials:'omit'});
+        if(!response.ok)return;
+        const html=await response.text();
+        const latest=new DOMParser().parseFromString(html,'text/html').querySelector('#brief');
+        if(!latest||latest.textContent===$('#brief').textContent)return;
+        if(dialog.open||!deck.hidden||version)return;
+        version='new';
+        location.reload();
+      }catch{/* Leave the displayed report available when offline. */}
+    }
+    setInterval(checkUpdate,300000);
+    document.addEventListener('visibilitychange',checkUpdate);
+  }
+  </script>
+  
+</body>
+</html>
