@@ -359,7 +359,8 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 .fr-filter .search{min-width:160px}
 .fr-filter input,.fr-filter select{min-height:42px}
 .fr-filter .fr-group{display:none}
-.fr-columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(110px,.4fr) minmax(240px,1fr);align-items:center;width:100%;gap:14px;padding:14px var(--pad)}
+.fr-columns{display:grid;grid-template-columns:minmax(0,1.55fr) 96px minmax(155px,1fr) minmax(175px,1fr);align-items:center;width:100%;gap:14px;padding:14px var(--pad)}
+.fr-labels>span:last-child{color:#08716d}
 .fr-labels{font-weight:650;text-transform:uppercase;color:var(--fr-quiet);font-size:11px;letter-spacing:.09em;border-top:1px solid var(--fr-border);padding-block:12px}
 .fr-group-title{display:flex;align-items:center;gap:11px;padding:12px var(--pad);background:#eff4fd;color:#243d71;letter-spacing:-.01em;font-size:16px;border-block:1px solid var(--fr-border)}
 .fr-group-title>span{font-size:12px;color:#4270b7;letter-spacing:.04em;font-variant-numeric:tabular-nums}
@@ -377,13 +378,17 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 .fr-R{color:#125ac2;background:#e2efff}
 .fr-C{color:#076b58;background:#d8f5ec}
 .fr-I{color:#924f00;background:#fff0cf}
-.fr-slots{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;padding-right:26px}
-.fr-slots>svg{position:absolute;right:0;color:#7587a3}
+.fr-slots,.fr-support{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.fr-support{position:relative;padding-right:22px}
+.fr-support>svg{position:absolute;right:0;color:#7587a3}
 .fr-add{border-radius:10px;background:#f5f9ff;color:var(--fr-accent);font-size:13px;font-weight:600;padding:8px 11px;gap:6px;border:1px dashed #acc8f8}
 .fr-item:hover .fr-add,.fr-item:hover .fr-extra{border-color:var(--blue);background:#eaf2ff}
+.fr-support .fr-add{background:#f2fbfa;color:#076c69;border-color:#9edbd4}
+.fr-item:hover .fr-support .fr-add{background:#e2f8f5;border-color:#06978b}
 .fr-extra{border-radius:50%;height:28px;width:28px;border:1px dashed #b4c4de;color:#4f70a1}
-.fr-owner{display:flex;gap:13px;align-items:center;min-width:0;flex:1 1 100px;font-size:13px;line-height:1.25}
-.fr-owner small{margin-top:4px;font-size:12px}
+.fr-owner,.fr-helper{display:flex;gap:12px;align-items:center;min-width:0;flex:1 1 138px;font-size:13px;line-height:1.28}
+.fr-owner small,.fr-helper small{margin-top:4px;font-size:12px}
+.fr-helper small{color:#08716d}
 .fr-avatar{width:38px;height:38px;border-radius:50%;background:#deecff;color:#1559c8;font-weight:650;position:relative}
 .fr-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .fr-avatar .fr-flag{position:absolute;right:-4px;bottom:-3px;height:17px;width:17px;box-shadow:0 0 0 2px white}
@@ -437,6 +442,13 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 .fr-base{display:flex;gap:8px}
 .fr-base button{display:flex;gap:7px;align-items:center;justify-content:center;flex:1;font-size:13px;font-weight:600;min-height:39px;border:1px solid #d9e1ee;background:white;border-radius:9px}
 .fr-base button[aria-pressed=true]{color:#104ab0;background:#e8f1ff;border-color:#417fef;box-shadow:inset 0 0 0 1px #417fef}
+.fr-support-field{background:#f2fbfa;border-color:#b8e3dc}
+.fr-support-field legend,.fr-support-field .fr-photo .text{color:#086761}
+.fr-support-field .fr-avatar,.fr-helper .fr-avatar{background:#d6f4ef;color:#086761}
+.fr-support-field .fr-base button{padding:6px;line-height:1.25}
+.fr-support-field .fr-base button[aria-pressed=true]{color:#055f5b;background:#d9f6f0;border-color:#00887c;box-shadow:inset 0 0 0 1px #00887c}
+.fr-support-field .fr-support-hint{font-size:12px}
+.fr-team:read-only{background:#e3f6f1;border-color:transparent;color:#076761;font-weight:600}
 .fr-guide{display:grid;gap:12px}
 .fr-guide>div{display:flex;align-items:center;gap:10px}
 .fr-dialog .error:empty{display:none}
@@ -444,7 +456,7 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   #bar .top nav:not(#brief-nav){gap:16px}
   #bar .top nav:not(#brief-nav) button svg{display:none}
   .fr-layout{grid-template-columns:212px minmax(0,1fr)}
-  .fr-columns{grid-template-columns:minmax(0,1.5fr) 100px minmax(170px,1fr)}
+  .fr-columns{grid-template-columns:minmax(0,1.4fr) 85px minmax(138px,1fr) minmax(158px,1fr);gap:11px}
 }
 @media(max-width:1050px){
   #bar .top:has(nav:not(#brief-nav)){flex-wrap:wrap;padding-top:10px;gap:6px}
@@ -465,7 +477,7 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   .fr-metrics strong{font-size:25px}
   .fr-metrics button>span:last-child>span{font-size:12px}
   .fr-metrics .fr-flag,.fr-missing{width:32px;height:32px}
-  .fr-columns{grid-template-columns:minmax(0,1fr) 90px 158px;gap:9px}
+  .fr-columns{grid-template-columns:minmax(0,1fr) 70px 142px 150px;gap:9px}
   .fr-filter .search{min-width:100%}
   .fr-filter select{flex:1;width:40%;font-size:13px}
   .fr-filter{gap:8px}
@@ -480,11 +492,16 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   .fr-ring b{width:34px;height:34px;font-size:11px}
   .fr-metrics strong em{font-size:15px}
   .fr-labels{display:none}
-  .fr-columns{grid-template-columns:1fr auto;gap:12px}
-  .fr-task{grid-column:1/-1}
-  .fr-item>.fr-role{grid-area:2/2;justify-content:end;max-width:96px}
-  .fr-slots{padding:0}
-  .fr-slots>svg{display:none}
+  .fr-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;align-items:start;position:relative}
+  .fr-task{grid-column:1/-1;padding-right:78px}
+  .fr-item>.fr-role{position:absolute;top:14px;right:var(--pad);justify-content:end;max-width:76px}
+  .fr-support{padding:0}
+  .fr-support>svg{display:none}
+  .fr-slots:has(.fr-owner):before,.fr-support:has(.fr-helper):before{content:'Fever owners';font-size:11px;width:100%;font-weight:650;color:var(--fr-accent)}
+  .fr-support:has(.fr-helper):before{content:'Support';color:#08716d}
+  .fr-item .fr-avatar{height:30px;width:30px}
+  .fr-owner,.fr-helper{gap:9px;font-size:12px}
+  .fr-owner small,.fr-helper small{font-size:11px}
   .fr-extra{display:none}
   .fr-add{font-size:12px;padding:7px 9px}
   .fr-heading h1 span{font-size:0;display:block;margin:4px}
@@ -496,12 +513,13 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   .fr-base button{font-size:11px;gap:4px}
   .fr-base .fr-flag{width:17px;height:17px}
   .fr-base{gap:4px;flex-wrap:wrap}
+  .fr-support-field .fr-base button{flex-basis:100%;justify-content:flex-start}
   .fr-photo .fr-avatar{width:51px;height:51px}
   .fr-photo button{font-size:11px}
   .fr-dialog .dialogbody{padding:12px}
 }
 @media print{
-  .fr-filter,.fr-heading .tools,.fr-side,.fr-notice,.fr-extra,.fr-slots>svg{display:none}
+  .fr-filter,.fr-heading .tools,.fr-side,.fr-notice,.fr-extra,.fr-support>svg{display:none}
   .fr-layout,.fr-register{display:block;overflow:visible;break-inside:auto}
   .fr-item{break-inside:avoid;min-height:0;padding-block:8px}
   .fr-group-title{break-after:avoid}
@@ -707,6 +725,10 @@ const FeverRaci=(()=>{
   const sections=[...new Set(rows.map(x=>x.section))];
   const titles={A:'Answerable',R:'Responsible',C:'Consulted',I:'Informed'};
   const bases={AU:'Australia',ES:'Spain'};
+  const providers={ES:'Fever Spain',AU:'Crewworks Australia'};
+  const onsite='Onsite operations';
+  const isSupport=p=>p?.type==='support';
+  const supportLabel=p=>[providers[p.country],p.team].filter(Boolean).join(' · ');
   const store='fever-funlab:owners:1';
   const agreementHash='2fbf7e1049edb45fc083a70e7e678b26286b58dfe98a8528b2e8bfdb7c978680';
   // Keep the selected PDF in memory for this tab, never in the owner register.
@@ -749,22 +771,28 @@ const FeverRaci=(()=>{
     const joint=s.includes('strategy')?'Strategy: joint A':s.includes('joint')?'Joint':s.includes('mutual')?'Mutual':'';
     return `<span class="fr-role" aria-label="${esc(s)}">${s.split(' ')[0].split('/').map(badge).join('')}${joint?`<small>${joint}</small>`:''}</span>`;
   }
-  const blank=()=>({name:'',country:'',photo:''});
+  const blank=(support=false)=>({name:'',country:'',photo:'',...(support?{type:'support',team:''}:{})});
   function avatar(p){
     const names=p.name.trim().split(/\s+/);
     const initials=names[0]?esc((names[0][0]+(names.length>1?names.at(-1)[0]:'')).toUpperCase()):person;
     return `<span class="fr-avatar">${p.photo?`<img src="${esc(p.photo)}" alt="">`:initials}${p.country?flag(p.country):''}</span>`;
   }
   function validate(map){
-    if(!map||Array.isArray(map)||typeof map!=='object')throw Error('Invalid owner list.');
+    if(!map||Array.isArray(map)||typeof map!=='object')throw Error('Invalid RACI register.');
     for(const [id,people] of Object.entries(map)){
-      if(!rows.some(x=>x.id===id)||!Array.isArray(people)||!people.length||people.length>2)throw Error('Choose one or two owners per obligation.');
+      if(!rows.some(x=>x.id===id)||!Array.isArray(people)||!people.length||people.length>3)throw Error('Invalid obligation or assignment list.');
+      const helpers=people.filter(isSupport).length;
+      if(helpers>1||people.length-helpers>2)throw Error('Assign at most two owners and one support person.');
       const names=new Set();
       for(const p of people){
+        const keys=isSupport(p)?['name','country','photo','type','team']:['name','country','photo'];
         if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>90||!['','ES','AU'].includes(p.country)||
           typeof p.photo!=='string'||p.photo.length>36000||(p.photo&&!/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+={0,2}$/.test(p.photo))||
-          Object.keys(p).some(k=>!['name','country','photo'].includes(k)))throw Error('Check the owner names, locations and headshots.');
-        if(names.has(normal(p.name)))throw Error('Choose two different people or leave the second owner blank.');
+          Object.keys(p).some(k=>!keys.includes(k)))throw Error('Check names, locations and headshots.');
+        if(isSupport(p)&&(!p.country||typeof p.team!=='string'||p.team.length>60||(p.country==='AU'&&p.team!==onsite))){
+          throw Error('Select Fever Spain or Crewworks Australia for the support person.');
+        }
+        if(names.has(normal(p.name)))throw Error('Choose different people for the owners and support person.');
         names.add(normal(p.name));
       }
     }
@@ -786,48 +814,58 @@ const FeverRaci=(()=>{
     const all=s=>[...root.querySelectorAll(s)];
     const local=!adapter;
     let agreementURL=local?'':embeddedURL;
-    let owners=adapter?.initial||{},section='',filter='',message='';
+    let assignments=adapter?.initial||{},section='',filter='',message='';
     if(local){
       try{
         const saved=JSON.parse(localStorage.getItem(store)||'{}');
-        validate(saved);owners=saved;
-      }catch{message='Browser data unavailable. Restore an owner backup or save a new one.'}
+        validate(saved);assignments=saved;
+      }catch{message='Browser data unavailable. Restore a RACI backup or save a new one.'}
     }
     root.innerHTML=`
       <div class="heading fr-heading"><h1>Contractual Obligations <span>|</span> Fever RACI</h1>
         <div class="tools">
           <button class="btn" data-fr="guide">${note} Role guide</button>
-          <button class="btn" data-fr="backup">${icon('M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5')} Owner backup</button>
+          <button class="btn" data-fr="backup">${icon('M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5')} RACI backup</button>
         </div>
       </div>
       <div class="fr-metrics card"></div>
-      <div class="fr-notice"><span>${icon('M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',15)} ${local?'Names and photos stay in this browser. Use Owner backup to move them.':'Current owner register · applies across reporting weeks.'}</span>
+      <div class="fr-notice"><span>${icon('M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',15)} ${local?'Names and photos stay in this browser. Use RACI backup to move them.':'Current assignments · apply across reporting weeks.'}</span>
         <span role="status" class="fr-state">${esc(message)}</span>
       </div>
       <div class="fr-layout">
         <aside class="card fr-side"><div class="fr-side-head">Sections <span>Assigned</span></div><div class="fr-sections"></div></aside>
         <section class="card fr-register" aria-label="Obligations">
           <div class="fr-filter">
-            <label class="search">${icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')}<input type="search" aria-label="Search obligations, clauses or owners" placeholder="Search obligations, clauses or owners"></label>
+            <label class="search">${icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')}<input type="search" aria-label="Search obligations, clauses, people or teams" placeholder="Search obligations, clauses, people or teams"></label>
             <select aria-label="Section" class="fr-group"><option value="">All sections</option>${sections.map(s=>`<option>${esc(s)}</option>`).join('')}</select>
-            <select aria-label="Filter by ownership" class="fr-filter-owner"><option value="">All obligations</option><option value="empty">Unassigned</option><option value="assigned">Assigned</option><option value="AU">Australia</option><option value="ES">Spain</option></select>
+            <select aria-label="Filter by ownership or support" class="fr-filter-owner">
+              <option value="">All obligations</option>
+              <optgroup label="Fever owners"><option value="empty">No owner</option><option value="assigned">Has owner</option><option value="AU">Owner in Australia</option><option value="ES">Owner in Spain</option></optgroup>
+              <optgroup label="Support"><option value="support">Has support</option><option value="alone">No support</option><option value="support-ES">Fever Spain</option><option value="support-AU">Crewworks Australia</option></optgroup>
+            </select>
             <button class="text" data-fr="reset" hidden>Clear</button>
           </div>
-          <div class="fr-columns fr-labels"><span>Obligation</span><span>Fever role</span><span>Fever owners · 1–2</span></div>
+          <div class="fr-columns fr-labels"><span>Obligation</span><span>Fever role</span><span>Fever owners · 1–2</span><span>Support person</span></div>
           <div class="fr-list"></div>
         </section>
       </div>
       <dialog class="fr-dialog" aria-labelledby="fr-title"></dialog>`;
     const modal=get('.fr-dialog');
-    const assigned=id=>owners[id]||[];
+    // Existing owner records have no type. Support is independent and never
+    // satisfies an ownership requirement, even if it is the only assignment.
+    const assigned=id=>(assignments[id]||[]).filter(p=>!isSupport(p));
+    const support=id=>assignments[id]?.find(isSupport);
     function summary(){
-      const total=rows.length,done=Object.keys(owners).length,percent=Math.round(100*done/total);
+      const total=rows.length,done=rows.filter(x=>assigned(x.id).length).length,percent=Math.round(100*done/total);
+      const supported=rows.filter(x=>support(x.id)).length;
+      get('option[value="support"]').textContent=`Has support (${supported})`;
+      get('option[value="alone"]').textContent=`No support (${total-supported})`;
       const count=code=>rows.filter(r=>assigned(r.id).some(p=>p.country===code)).length;
       get('.fr-metrics').innerHTML=`<button data-fr="filter" data-value="assigned" aria-pressed="${filter==='assigned'}" class="fr-coverage">
         <span class="fr-ring" style="--portion:${percent}%"><b>${percent}%</b></span>
         <span><strong>${done} <em>/ ${total}</em></strong><span>Obligations assigned</span></span></button>
         <button data-fr="filter" data-value="empty" aria-pressed="${filter==='empty'}">
-          <span class="fr-missing">${person}</span><span><strong>${total-done}</strong><span>Unassigned</span></span></button>
+          <span class="fr-missing">${person}</span><span><strong>${total-done}</strong><span>Without owner</span></span></button>
         ${Object.keys(bases).map(c=>`<button data-fr="filter" data-value="${c}" aria-pressed="${filter===c}">
           ${flag(c)}<span><strong>${count(c)}</strong><span>Owner in ${bases[c]}</span></span></button>`).join('')}`;
       get('.fr-sections').innerHTML=['',...sections].map((s,i)=>{
@@ -839,11 +877,13 @@ const FeverRaci=(()=>{
     function list(){
       const q=fold(get('input[type=search]').value);
       const visible=rows.filter(x=>{
-        const people=assigned(x.id);
+        const people=assigned(x.id),helper=support(x.id);
         if(section&&x.section!==section)return false;
         if(filter==='empty'&&people.length||filter==='assigned'&&!people.length)return false;
         if(bases[filter]&&!people.some(p=>p.country===filter))return false;
-        return !q||fold([x.id,x.section,x.title,x.clause,x.activity,...x.refs.map(citation),...people.map(p=>p.name)].join(' ')).includes(q);
+        if(filter==='support'&&!helper||filter==='alone'&&helper)return false;
+        if(filter.startsWith('support-')&&filter!==`support-${helper?.country}`)return false;
+        return !q||fold([x.id,x.section,x.title,x.clause,x.activity,...x.refs.map(citation),...people.map(p=>p.name),helper?.name,helper&&supportLabel(helper)].join(' ')).includes(q);
       });
       get('[data-fr=reset]').hidden=!q&&!section&&!filter;
       get('.fr-list').innerHTML=sections.map((s,i)=>{
@@ -851,11 +891,12 @@ const FeverRaci=(()=>{
         if(!group.length)return '';
         return `<section><h2 class="fr-group-title"><span>${String(i+1).padStart(2,'0')}</span>${esc(s)}<small>${group.length}</small></h2>`+
           group.map(x=>{
-            const people=assigned(x.id);
+            const people=assigned(x.id),helper=support(x.id);
             const slots=people.map(p=>`<span class="fr-owner">${avatar(p)}<span><b>${esc(p.name)}</b><small>${bases[p.country]||'Base unconfirmed'}</small></span></span>`).join('');
             return `<button class="fr-columns fr-item" data-fr="edit" data-value="${x.id}">
               <span class="fr-task"><b>${esc(x.title)}</b><small>${x.id}${x.clause?' · '+esc(x.clause):''}</small></span>
-              ${role(x.role)}<span class="fr-slots">${slots||`<span class="fr-add">${plus} Assign owner</span>`}${people.length===1?`<span class="fr-extra" title="Add co-owner">${plus}</span>`:''}${arrow}</span>
+              ${role(x.role)}<span class="fr-slots">${slots||`<span class="fr-add">${plus} Assign owner</span>`}${people.length===1?`<span class="fr-extra" title="Add co-owner">${plus}</span>`:''}</span>
+              <span class="fr-support">${helper?`<span class="fr-helper">${avatar(helper)}<span><b>${esc(helper.name)}</b><small>${esc(supportLabel(helper))}</small></span></span>`:`<span class="fr-add">${plus} Add support</span>`}${arrow}</span>
             </button>`;
           }).join('')+'</section>';
       }).join('')||'<div class="empty">No matching obligations. <button data-fr="reset" class="text">Clear filters</button></div>';
@@ -877,15 +918,16 @@ const FeverRaci=(()=>{
       if(local){
         try{localStorage.setItem(store,JSON.stringify(next));saved=true}catch{/* Keep the working map for download. */}
       }else saved=adapter.save(next);
-      owners=next;
+      assignments=next;
       modal.close();
-      get('.fr-state').textContent=saved?'Saved in this browser':'Storage unavailable — download an owner backup before leaving.';
+      get('.fr-state').textContent=saved?'Saved in this browser':'Storage unavailable — download a RACI backup before leaving.';
       refresh();
     }
     function guide(){
       panel('Fever role guide',`<p>These roles describe Fever’s responsibilities, not individual job titles. The register interprets the agreement; the clauses themselves take precedence.</p>
         <div class="fr-guide">${['Answerable for the obligation','Responsible for doing the work','Consulted or asked to approve','Informed of the outcome'].map((s,i)=>`<div>${badge('ARCI'[i])}${s}</div>`).join('')}</div>
-        <p><b>A/R</b> means Fever holds both roles. <b>Joint</b> means Fever and Funlab share a role. <b>Mutual</b> means each side has a duty to the other. Only Fever owners belong in the two slots.</p>
+        <p><b>A/R</b> means Fever holds both roles. <b>Joint</b> means Fever and Funlab share a role. <b>Mutual</b> means each side has a duty to the other. Only Fever owners belong in the two owner slots.</p>
+        <p><b>Support</b> is a separate delivery role. Add one person from any Fever Spain team or from Crewworks Australia for onsite operations. They do not take on contractual ownership.</p>
         <p>One owner counts as assigned. An obligation with owners in both countries counts once for each country.</p>
         ${local?'':'<small>Source: Fever RACI (to be populated) · Agreement effective 26 October 2026. “Hypercare” sits between 1.1.6 and 1.1.7. The fee schedule is Schedule 1, Part 2. “Contract Year” is not defined; clause 18.4.1(c) suggests it starts on the effective date.</small>'}`);
     }
@@ -931,38 +973,49 @@ const FeverRaci=(()=>{
       }
       renderReferences();
     }
-    function edit(id){
+    function edit(id,focusSupport){
       const x=rows.find(r=>r.id===id);
-      const draft=[0,1].map(i=>({...blank(),...assigned(id)[i]}));
-      const known=Object.values(owners).flat();
-      const names=[...new Set([...(adapter?.roster||[]),...known.map(p=>p.name)])].sort();
-      const fields=draft.map((p,i)=>`<fieldset class="fr-field" data-idx="${i}">
-        <legend>${i?'Co-owner · optional':'Fever owner'}</legend>
+      const current=assigned(id);
+      const draft=[{...blank(),...current[0]},{...blank(),...current[1]},{...blank(true),...support(id)}];
+      const known=Object.values(assignments).flat();
+      const suggestions=list=>[...new Set(list)].sort().map(n=>`<option value="${esc(n)}"></option>`).join('');
+      const feverNames=[...(adapter?.roster||[]),...known.filter(p=>!isSupport(p)||p.country==='ES').map(p=>p.name)];
+      const fields=draft.map((p,i)=>{
+        const helper=isSupport(p),label=helper?'support person':`owner ${i+1}`;
+        const choices=helper?providers:bases;
+        return `<fieldset class="fr-field${helper?' fr-support-field':''}" data-idx="${i}">
+        <legend>${helper?'Support person · optional':i?'Co-owner · optional':'Fever owner'}</legend>
         <div class="fr-field-grid">
           <div class="fr-photo">
-            <button type="button" class="fr-face" aria-label="Choose headshot for owner ${i+1}">${avatar(p)}</button>
-            <input type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Headshot ${i+1}">
+            <button type="button" class="fr-face" aria-label="Choose headshot for ${label}">${avatar(p)}</button>
+            <input type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Headshot for ${label}">
             <button type="button" class="fr-photo-action text">${p.photo?'Change photo':'Add photo'}</button>
             <button type="button" class="fr-remove-photo" ${p.photo?'':'hidden'}>Remove photo</button>
           </div>
           <div class="fr-identity">
-            <input type="text" maxlength="90" list="fr-names" value="${esc(p.name)}" placeholder="Full name" aria-label="Full name for owner ${i+1}" autocomplete="off">
-            <div class="fr-base" role="group" aria-label="Based in">${Object.keys(bases).map(c=>`<button type="button" data-country="${c}" aria-pressed="${c===p.country}">${flag(c)}${bases[c]}</button>`).join('')}</div>
+            <input type="text" maxlength="90" list="${helper?'fr-helpers':'fr-names'}" value="${esc(p.name)}" placeholder="Full name" aria-label="Full name for ${label}" autocomplete="off">
+            <div class="fr-base" role="group" aria-label="${helper?'Support provider':'Based in'}">${Object.keys(choices).map(c=>`<button type="button" data-country="${c}" aria-pressed="${c===p.country}">${flag(c)}${choices[c]}</button>`).join('')}</div>
+            ${helper?'<input class="fr-team" type="text" maxlength="60" list="fr-teams" placeholder="Product, Engineering or another team" aria-label="Support team" autocomplete="off"><small class="fr-support-hint">Fever: any team · Crewworks: onsite operations</small>':''}
           </div>
-          <button type="button" class="fr-clear" aria-label="Remove owner ${i+1}" title="Remove owner">${icon('M6 6l12 12M6 18 18 6')}</button>
+          <button type="button" class="fr-clear" aria-label="Remove ${label}" title="Remove ${label}">${icon('M6 6l12 12M6 18 18 6')}</button>
         </div>
-      </fieldset>`).join('');
-      panel('Assign Fever owners',`<div class="fr-assignment">
+      </fieldset>`;
+      }).join('');
+      panel('Assign owners & support',`<div class="fr-assignment">
         <div class="fr-context">
           <div>${role(x.role)} <span>${esc(x.section)} · ${id}</span></div><h3>${esc(x.title)}</h3>
           <section class="fr-agreement" aria-label="Agreement clauses"></section>
         </div>
         <div>
-          <form id="fr-edit">${fields}<datalist id="fr-names">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist></form>
+          <form id="fr-edit">${fields}
+            <datalist id="fr-names">${suggestions(feverNames)}</datalist>
+            <datalist id="fr-helpers"></datalist>
+            <datalist id="fr-teams">${suggestions(['Product','Engineering',...known.filter(p=>isSupport(p)&&p.country==='ES'&&p.team).map(p=>p.team)])}</datalist>
+          </form>
           <small>Choose a base for each person when known. Photos are optional; initials appear until you add one.${local?' Changes stay in this browser.':''}</small>
         </div>
       </div>`,
-        `<button data-fr="close" class="btn">Cancel</button><button form="fr-edit" class="btn primary" type="submit">Save owners</button>`);
+        `<button data-fr="close" class="btn">Cancel</button><button form="fr-edit" class="btn primary" type="submit">Save assignments</button>`);
       agreementPanel(x);
       const save=get('button[form=fr-edit]'),error=get('.error');
       const pending=new Set();
@@ -970,21 +1023,44 @@ const FeverRaci=(()=>{
         const p=draft[i],name=field.querySelector('[type=text]'),file=field.querySelector('[type=file]');
         const face=field.querySelector('.fr-face'),photo=field.querySelector('.fr-photo-action'),remove=field.querySelector('.fr-remove-photo');
         const countries=field.querySelectorAll('[data-country]');
+        const team=field.querySelector('.fr-team');
+        const matches=o=>isSupport(o)===isSupport(p)&&(!team||!p.country||o.country===p.country);
+        let spainTeam=p.country==='ES'?p.team:'';
         function redraw(){
           face.innerHTML=avatar(p);
           countries.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.country===p.country)));
           remove.hidden=!p.photo;
           photo.textContent=p.photo?'Change photo':'Add photo';
+          if(team){
+            team.hidden=!p.country;
+            team.readOnly=p.country==='AU';
+            team.value=p.team;
+            field.querySelector('.fr-support-hint').hidden=!!p.country;
+            const list=get('#fr-helpers');
+            if(list.dataset.base!==p.country){
+              list.dataset.base=p.country;
+              list.innerHTML=suggestions([...(p.country==='AU'?[]:feverNames),...known.filter(matches).map(o=>o.name)]);
+            }
+          }
         }
         name.oninput=()=>{
-          const wasKnown=known.some(o=>normal(o.name)===normal(p.name));
-          if(wasKnown&&normal(name.value)!==normal(p.name))Object.assign(p,blank());
+          const wasKnown=known.some(o=>matches(o)&&normal(o.name)===normal(p.name));
+          if(wasKnown&&normal(name.value)!==normal(p.name)){
+            if(team)p.photo='';
+            else Object.assign(p,blank());
+          }
           p.name=name.value;
-          const match=known.find(o=>normal(o.name)===normal(p.name));
+          const match=known.find(o=>matches(o)&&normal(o.name)===normal(p.name));
           if(match)Object.assign(p,match);
           redraw();
         };
-        countries.forEach(b=>b.onclick=()=>{p.country=p.country===b.dataset.country?'':b.dataset.country;redraw()});
+        if(team)team.oninput=()=>{p.team=team.value};
+        countries.forEach(b=>b.onclick=()=>{
+          if(team&&p.country==='ES')spainTeam=p.team;
+          p.country=p.country===b.dataset.country?'':b.dataset.country;
+          if(team)p.team=p.country==='AU'?onsite:p.country==='ES'?spainTeam:'';
+          redraw();
+        });
         face.onclick=photo.onclick=()=>file.click();
         file.onchange=async()=>{
           if(!file.files[0])return;
@@ -994,32 +1070,35 @@ const FeverRaci=(()=>{
           finally{file.value='';pending.delete(i);field.disabled=false;save.disabled=!!pending.size}
         };
         remove.onclick=()=>{p.photo='';redraw()};
-        field.querySelector('.fr-clear').onclick=()=>{Object.assign(p,blank());name.value='';redraw();name.focus()};
+        field.querySelector('.fr-clear').onclick=()=>{Object.assign(p,blank(!!team));spainTeam='';name.value='';redraw();name.focus()};
+        redraw();
       });
+      if(focusSupport)get('.fr-support-field input[type=text]').focus();
       get('#fr-edit').onsubmit=e=>{
         e.preventDefault();
         if(pending.size)return;
         try{
-          const next={...owners};
+          const next={...assignments};
           const people=draft.map(p=>({...p,name:p.name.trim().replace(/\s+/g,' ')}));
-          if(people.some(p=>!p.name&&(p.photo||p.country)))throw Error('Add a name or clear the unused owner.');
+          people[2].team=people[2].team.trim();
+          if(people.some(p=>!p.name&&(p.photo||p.country)))throw Error('Add a name or clear the unused slot.');
           const selected=people.filter(p=>p.name);
           if(selected.length)next[id]=selected;
-          else if(assigned(id).length)delete next[id];
-          else throw Error('Enter a Fever owner’s name.');
+          else if(assignments[id])delete next[id];
+          else throw Error('Enter a Fever owner or support person.');
           commit(next);
-        }catch(err){error.textContent=err.message}
+        }catch(err){error.textContent=err.message;error.scrollIntoView({block:'center'})}
       };
     }
     function backup(){
-      panel('Owner backup',`<p>Save names, bases and photos for all sections in one file. Keep it private. Restore it in another browser or the other dashboard edition.</p>
-        <button class="btn primary" id="fr-download">Download owner backup</button>
+      panel('RACI backup',`<p>Save owners and support people, including their teams, locations and photos. Keep this file private. Restore it in another browser or the other dashboard edition.</p>
+        <button class="btn primary" id="fr-download">Download RACI backup</button>
         <label>Restore from a backup<input type="file" accept=".json" id="fr-file"></label><p id="fr-confirm"></p>`,
-        `<button class="btn" data-fr="close">Cancel</button><button class="btn primary" id="fr-restore" disabled>Replace owners</button>`);
+        `<button class="btn" data-fr="close">Cancel</button><button class="btn primary" id="fr-restore" disabled>Replace assignments</button>`);
       get('#fr-download').onclick=()=>{
         const link=document.createElement('a');
-        link.download='Fever-RACI-owners.json';
-        link.href=URL.createObjectURL(new Blob([JSON.stringify({format:'fever-raci-1',owners})],{type:'application/json'}));
+        link.download='Fever-RACI-assignments.json';
+        link.href=URL.createObjectURL(new Blob([JSON.stringify({format:'fever-raci-2',assignments})],{type:'application/json'}));
         link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
       };
       const restore=get('#fr-restore'),confirm=get('#fr-confirm');
@@ -1028,20 +1107,26 @@ const FeverRaci=(()=>{
         restore.disabled=true;
         if(!file)return;
         try{
-          if(file.size>4000000)throw Error();
+          if(file.size>5000000)throw Error();
           const parsed=JSON.parse(await file.text());
-          if(parsed.format!=='fever-raci-1')throw Error();
-          validate(parsed.owners);
-          confirm.textContent=`Replace the current register with ${Object.keys(parsed.owners).length} assigned obligations?`;
-          restore.disabled=false;restore.onclick=()=>commit(parsed.owners);
-        }catch{confirm.textContent='Invalid owner backup. Nothing has been replaced.'}
+          const legacy=parsed.format==='fever-raci-1';
+          if(!legacy&&parsed.format!=='fever-raci-2')throw Error();
+          const next=legacy?parsed.owners:parsed.assignments;
+          validate(next);
+          const groups=Object.values(next);
+          const owned=groups.filter(group=>group.some(p=>!isSupport(p))).length;
+          const supported=groups.filter(group=>group.some(isSupport)).length;
+          if(legacy&&supported)throw Error();
+          confirm.textContent=`Replace all assignments? ${owned} obligations have owners and ${supported} have support in this backup.${legacy?' This older backup will clear any current support assignments.':''}`;
+          restore.disabled=false;restore.onclick=()=>commit(next);
+        }catch{confirm.textContent='Invalid RACI backup. Nothing has been replaced.'}
       };
     }
     root.onclick=e=>{
       const button=e.target.closest('[data-fr]');
       if(!button)return;
       const {fr,value}=button.dataset;
-      if(fr==='edit')return edit(value);
+      if(fr==='edit')return edit(value,!!e.target.closest('.fr-support'));
       if(fr==='close')return modal.close();
       if(fr==='guide')return guide();
       if(fr==='backup')return backup();
