@@ -392,9 +392,37 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 .fr-dialog .dialogtop h2{font-size:21px}
 .fr-context>div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
 .fr-context h3{margin:12px 0 0;font-size:19px;letter-spacing:-.025em}
-.fr-context details{font-size:14px;margin-top:8px}
-.fr-context summary{cursor:pointer;color:var(--blue);font-weight:550}
-.fr-context p{margin:8px 0}
+.fr-assignment{display:grid;gap:20px;min-width:0}
+.fr-assignment>div{min-width:0}
+#fr-edit+small{margin-top:14px}
+.fr-agreement{margin-top:17px;border:1px solid #d8e4fa;border-radius:14px;background:#f5f8ff;overflow:hidden}
+.fr-agreement header{display:flex;align-items:flex-start;gap:10px;padding:15px 16px;color:#183a80}
+.fr-agreement header svg{margin-top:2px}
+.fr-agreement header small{margin-top:2px}
+.fr-agreement article{border-top:1px solid #dce6f8;background:#fff}
+.fr-agreement article>div,.fr-agreement a{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 16px;font-size:14px}
+.fr-agreement article span{white-space:nowrap;color:#4e5f79;font-size:12px;font-weight:550}
+.fr-agreement a span{color:inherit}
+.fr-agreement a svg{margin-left:5px}
+.fr-agreement a:hover{background:#edf4ff}
+.fr-agreement a:focus-visible{outline-offset:-3px}
+.fr-agreement blockquote{margin:0 16px 0;padding:0 0 15px;line-height:1.55;font-size:14px;color:#344462}
+.fr-agreement blockquote:before{content:'“'}
+.fr-agreement blockquote:after{content:'”'}
+.fr-pdf-picker,.fr-agreement>small{border-top:1px solid #dce6f8;padding:14px 16px}
+.fr-pdf-picker .btn{color:var(--fr-accent);margin-bottom:8px;font-size:13px}
+.fr-pdf-picker small[role=alert]:not(:empty){color:#ad2036;margin-top:8px}
+@media(min-width:960px){
+  .fr-dialog:has(.fr-assignment){width:min(1040px,95vw)}
+  .fr-assignment{grid-template-columns:minmax(0,1fr) minmax(435px,1.13fr);gap:26px}
+  .fr-agreement{max-height:clamp(220px,47dvh,520px);overflow-y:auto}
+}
+@media(max-width:540px){
+  .fr-agreement article>div,.fr-agreement a{flex-wrap:wrap;padding:10px 12px;gap:4px 8px}
+  .fr-agreement header,.fr-agreement>small,.fr-pdf-picker{padding:11px 12px}
+  .fr-agreement blockquote{margin-inline:12px}
+  .fr-agreement:has(blockquote){max-height:35dvh;overflow-y:auto}
+}
 .fr-field{border:1px solid #e2e9f4;background:#f8fafe;border-radius:15px;margin:0;min-width:0;padding:11px 14px 16px}
 .fr-field+.fr-field{margin-top:16px}
 .fr-field legend{font-size:13px;padding-inline:5px;font-weight:650}
@@ -670,7 +698,7 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   <section id="deck" hidden aria-label="Meeting presentation"></section>
   <dialog aria-labelledby="detail-title"></dialog>
   <script type="application/json" id="brief">{"week":"2026-12-27","asOf":"2026-12-23","headline":"Which 10 items are essential for launch?","summary":"Five priorities have been proposed. Agree the remaining five so the teams can focus on what each venue needs to open.","focus":1,"streams":[{"name":"Partnership Management","rag":"Unrated","update":"The rollout sequence needs joint confirmation.","pending":true,"decision":"Agree one rollout schedule","why":"Venue teams need the same dates to plan training, testing and support.","plan":"Confirm the order of markets together. Record the agreed sequence and distinguish review dates from launch approvals.","when":"Before launch"},{"name":"Product","rag":"Red","update":"Five of ten proposed launch priorities identified.","pending":true,"decision":"Agree the ten launch priorities","why":"Separating essential features from improvements keeps the team focused on opening venues.","plan":"Check the Events requirements, identify what would stop a venue opening and agree which requests can wait. Bring the final list for sign-off.","when":"Week of 4 Jan"},{"name":"Operations","rag":"Amber","update":"Support plan ready. Local champions still needed.","pending":true,"decision":"Confirm the venue champion model","why":"Staff need a trained colleague on site to answer questions as each venue opens.","plan":"Start with Victoria. Confirm a champion for each venue, arrange training and check where additional support is needed.","when":"Week of 4 Jan"},{"name":"Plan Building","rag":"Green","update":"10 of 12 Victoria catalogue plans built.","pending":true,"decision":"Test Victoria before starting New South Wales","why":"Testing the first group of venues helps prevent the same setup errors in the next group.","plan":"Finish the remaining catalogue plans and party packages. Test them in Victoria and apply the fixes before the next build.","when":"Before 11 Jan"},{"name":"Growth \u0026 Marketing","rag":"Red","update":"The online party booking experience needs attention.","pending":true,"decision":"Confirm who approves offer changes","why":"Guests need clear, consistent options from the first page through checkout.","plan":"Review the customer journey, agree the approval process and test changes to the party booking flow.","when":"Next review"}],"steps":[{"stream":1,"when":"Week of 28 Dec","title":"Validate Events priorities"},{"stream":3,"when":"29 Dec","title":"Finish Victoria plans"},{"stream":2,"when":"Week of 4 Jan","title":"Name Victoria champions"},{"stream":3,"when":"11 Jan","title":"Start New South Wales builds"},{"stream":4,"when":"Second half of Jan","title":"Prepare school holiday tests"}]}</script>
-  <script id="raci-catalog" type="application/json">[{"id":"FV-01","title":"Deliver each phase of the rollout on schedule","section":"Deployment","role":"A/R"},{"id":"FV-02","title":"Run user acceptance testing with Funlab","section":"Deployment","role":"R (joint)"},{"id":"FV-03","title":"Confirm readiness and approve each venue launch","section":"Deployment","role":"A (joint)"},{"id":"FV-04","title":"Coordinate support and incident triage after launch","section":"Deployment","role":"A/R"},{"id":"FV-05","title":"Deliver the function booking experience","section":"Deployment","role":"A/R"},{"id":"FV-06","title":"Operate ticketing, inventory and point of sale","section":"Services","role":"A/R"},{"id":"FV-07","title":"Maintain and update the platform","section":"Services","role":"A/R"},{"id":"FV-08","title":"Consult Funlab before changing branded booking pages","section":"Services","role":"R"},{"id":"FV-09","title":"Provide reporting tools and data access","section":"Services","role":"A/R"},{"id":"FV-10","title":"Provide customer support across channels","section":"Services","role":"A/R"},{"id":"FV-11","title":"Deliver the agreed marketing strategy","section":"Marketing","role":"R (strategy is joint A)"},{"id":"FV-12","title":"Coordinate media, digital and conference sponsorships","section":"Marketing","role":"A/R"},{"id":"FV-13","title":"Prepare and facilitate the executive offsite","section":"Marketing","role":"A/R"},{"id":"FV-14","title":"Get approval before publishing marketing content","section":"Marketing","role":"R"},{"id":"FV-15","title":"Coordinate kiosk installation and hardware approvals","section":"Hardware","role":"A/R"},{"id":"FV-16","title":"Manage transaction receipts","section":"Money","role":"A/R"},{"id":"FV-17","title":"Manage settlements and reconciliation reporting","section":"Money","role":"A/R"},{"id":"FV-18","title":"Prepare invoices","section":"Money","role":"A/R"},{"id":"FV-19","title":"Process guest refunds","section":"Money","role":"R"},{"id":"FV-20","title":"Coordinate funding administration","section":"Money","role":"A/R"},{"id":"FV-21","title":"Support payment processing reviews","section":"Money","role":"R"},{"id":"FV-22","title":"Support transaction audits","section":"Assurance","role":"R"},{"id":"FV-23","title":"Maintain independent controls reporting","section":"Assurance","role":"A/R"},{"id":"FV-24","title":"Provide commercial assurance documentation","section":"Assurance","role":"A/R"},{"id":"FV-25","title":"Review commercial commitments before new partnerships","section":"Commercial","role":"A/R"},{"id":"FV-26","title":"Manage service performance commitments","section":"Service levels","role":"A/R"},{"id":"FV-27","title":"Respond to and resolve incidents","section":"Service levels","role":"A/R"},{"id":"FV-28","title":"Monitor services and notify affected teams","section":"Service levels","role":"A/R"},{"id":"FV-29","title":"Prepare service improvement plans","section":"Service levels","role":"A/R"},{"id":"FV-30","title":"Communicate planned and emergency maintenance","section":"Service levels","role":"R"},{"id":"FV-31","title":"Nominate an executive to the steering committee","section":"Governance","role":"R"},{"id":"FV-32","title":"Report on operations, service and support","section":"Governance","role":"A/R"},{"id":"FV-33","title":"Share roadmap updates and respond to requests","section":"Governance","role":"R"},{"id":"FV-34","title":"Record decisions and complete agreed actions","section":"Governance","role":"R (joint)"},{"id":"FV-35","title":"Maintain security and compliance standards","section":"Data and security","role":"A/R"},{"id":"FV-36","title":"Manage guest consent and communication preferences","section":"Data and security","role":"A/R"},{"id":"FV-37","title":"Coordinate security incident notifications","section":"Data and security","role":"R (mutual)"},{"id":"FV-38","title":"Keep data processing partners up to date","section":"Data and security","role":"R"},{"id":"FV-39","title":"Maintain insurance coverage","section":"Insurance","role":"A/R"},{"id":"FV-40","title":"Prepare and maintain the transition plan","section":"Exit","role":"A/R"},{"id":"FV-41","title":"Support the transition and return of data","section":"Exit","role":"A/R"}]</script>
+  <script id="raci-catalog" type="application/json">[{"id":"FV-01","title":"Deliver each phase of the rollout on schedule","section":"Deployment","role":"A/R","refs":[{"label":"Clause 1.1","first":3,"last":3},{"label":"Schedule 1 · 1.1.1–1.1.2","first":26,"last":27}]},{"id":"FV-02","title":"Run user acceptance testing with Funlab","section":"Deployment","role":"R (joint)","refs":[{"label":"Schedule 1 · 1.1.5","first":27,"last":27}]},{"id":"FV-03","title":"Confirm readiness and approve each venue launch","section":"Deployment","role":"A (joint)","refs":[{"label":"Schedule 1 · 1.1.5(a)–(b)","first":27,"last":27},{"label":"Schedule 1 · 1.2","first":29,"last":29}]},{"id":"FV-04","title":"Coordinate support and incident triage after launch","section":"Deployment","role":"A/R","refs":[{"label":"Schedule 1 · 1.1 · Hypercare","first":28,"last":28}]},{"id":"FV-05","title":"Deliver the function booking experience","section":"Deployment","role":"A/R","refs":[{"label":"Schedule 1 · 1.1.2","first":27,"last":27},{"label":"Schedule 1 · 1.1.6","first":28,"last":28}]},{"id":"FV-06","title":"Operate ticketing, inventory and point of sale","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 1.1","first":29,"last":30},{"label":"Clause 6.2(a)–(b)","first":11,"last":12}]},{"id":"FV-07","title":"Maintain and update the platform","section":"Services","role":"A/R","refs":[{"label":"Clause 6.2(c)","first":12,"last":12},{"label":"Clause 3.3","first":8,"last":8}]},{"id":"FV-08","title":"Consult Funlab before changing branded booking pages","section":"Services","role":"R","refs":[{"label":"Clause 3.4","first":8,"last":8}]},{"id":"FV-09","title":"Provide reporting tools and data access","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 2","first":30,"last":30},{"label":"Clause 16.4","first":18,"last":18}]},{"id":"FV-10","title":"Provide customer support across channels","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 3","first":31,"last":31}]},{"id":"FV-11","title":"Deliver the agreed marketing strategy","section":"Marketing","role":"R (strategy is joint A)","refs":[{"label":"Schedule 1 · 1.3 · item 4.1","first":31,"last":31},{"label":"Schedule 1 · 1.3 · item 4.1(d)","first":33,"last":33}]},{"id":"FV-12","title":"Coordinate media, digital and conference sponsorships","section":"Marketing","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 4.1(a)–(b)","first":31,"last":32},{"label":"Schedule 1 · 1.3 · item 4.1(c)","first":32,"last":33}]},{"id":"FV-13","title":"Prepare and facilitate the executive offsite","section":"Marketing","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 4.1(g)(i)","first":33,"last":33}]},{"id":"FV-14","title":"Get approval before publishing marketing content","section":"Marketing","role":"R","refs":[{"label":"Clause 8.1(a)","first":12,"last":13},{"label":"Clause 7.2(a)–(d)","first":12,"last":12},{"label":"Clause 15","first":17,"last":17}]},{"id":"FV-15","title":"Coordinate kiosk installation and hardware approvals","section":"Hardware","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 5","first":34,"last":34},{"label":"Schedule 1 · Part 2 · (c)","first":37,"last":38},{"label":"Schedule 1 · Part 2 · (d)","first":38,"last":39}]},{"id":"FV-16","title":"Manage transaction receipts","section":"Money","role":"A/R","refs":[{"label":"Clause 4.3","first":9,"last":9}]},{"id":"FV-17","title":"Manage settlements and reconciliation reporting","section":"Money","role":"A/R","refs":[{"label":"Clause 5.1(i)","first":9,"last":10},{"label":"Clause 5.6","first":10,"last":10}]},{"id":"FV-18","title":"Prepare invoices","section":"Money","role":"A/R","refs":[{"label":"Clause 5.1(ii)","first":9,"last":9},{"label":"Contract Schedule · item 11","first":3,"last":3}]},{"id":"FV-19","title":"Process guest refunds","section":"Money","role":"R","refs":[{"label":"Clause 5A.1","first":10,"last":10}]},{"id":"FV-20","title":"Coordinate funding administration","section":"Money","role":"A/R","refs":[{"label":"Schedule 6 · 1","first":58,"last":58}]},{"id":"FV-21","title":"Support payment processing reviews","section":"Money","role":"R","refs":[{"label":"Schedule 1 · Part 2 · (a)(B)","first":35,"last":36}]},{"id":"FV-22","title":"Support transaction audits","section":"Assurance","role":"R","refs":[{"label":"Clause 5.7","first":10,"last":10}]},{"id":"FV-23","title":"Maintain independent controls reporting","section":"Assurance","role":"A/R","refs":[{"label":"Clause 5.7","first":10,"last":10}]},{"id":"FV-24","title":"Provide commercial assurance documentation","section":"Assurance","role":"A/R","refs":[{"label":"Clause 1.4.3.5","first":6,"last":6}]},{"id":"FV-25","title":"Review commercial commitments before new partnerships","section":"Commercial","role":"A/R","refs":[{"label":"Clause 6.2(d)","first":12,"last":12}]},{"id":"FV-26","title":"Manage service performance commitments","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 1.1","first":39,"last":41},{"label":"Schedule 1 · Part 3 · 2.1–2.3","first":41,"last":41}]},{"id":"FV-27","title":"Respond to and resolve incidents","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 3.1–3.4","first":42,"last":43},{"label":"Schedule 1 · Part 3 · 3.5","first":43,"last":43}]},{"id":"FV-28","title":"Monitor services and notify affected teams","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 4 · 4.2(c)–(e)","first":44,"last":44}]},{"id":"FV-29","title":"Prepare service improvement plans","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 2.5","first":41,"last":42}]},{"id":"FV-30","title":"Communicate planned and emergency maintenance","section":"Service levels","role":"R","refs":[{"label":"Schedule 1 · Part 3 · 2.4","first":41,"last":41}]},{"id":"FV-31","title":"Nominate an executive to the steering committee","section":"Governance","role":"R","refs":[{"label":"Clause 6.2(f)","first":12,"last":12},{"label":"Schedule 2 · 3.2(b)","first":46,"last":46}]},{"id":"FV-32","title":"Report on operations, service and support","section":"Governance","role":"A/R","refs":[{"label":"Schedule 2 · 8.1","first":48,"last":49}]},{"id":"FV-33","title":"Share roadmap updates and respond to requests","section":"Governance","role":"R","refs":[{"label":"Schedule 2 · 5.2 \u0026 5.4","first":47,"last":47},{"label":"Schedule 2 · 5.5","first":48,"last":48}]},{"id":"FV-34","title":"Record decisions and complete agreed actions","section":"Governance","role":"R (joint)","refs":[{"label":"Schedule 2 · 11.1–11.2","first":49,"last":49}]},{"id":"FV-35","title":"Maintain security and compliance standards","section":"Data and security","role":"A/R","refs":[{"label":"Clause 16.1","first":17,"last":17},{"label":"Clause 16.18","first":20,"last":20},{"label":"Schedule 8","first":73,"last":76}]},{"id":"FV-36","title":"Manage guest consent and communication preferences","section":"Data and security","role":"A/R","refs":[{"label":"Clause 16.3(c)","first":18,"last":18}]},{"id":"FV-37","title":"Coordinate security incident notifications","section":"Data and security","role":"R (mutual)","refs":[{"label":"Clause 16.9","first":19,"last":19}]},{"id":"FV-38","title":"Keep data processing partners up to date","section":"Data and security","role":"R","refs":[{"label":"Clause 16.7A","first":19,"last":19}]},{"id":"FV-39","title":"Maintain insurance coverage","section":"Insurance","role":"A/R","refs":[{"label":"Schedule 1 · Part 5(c)–(d)","first":45,"last":45},{"label":"Clause 13","first":16,"last":16}]},{"id":"FV-40","title":"Prepare and maintain the transition plan","section":"Exit","role":"A/R","refs":[{"label":"Schedule 3 · 8","first":52,"last":52}]},{"id":"FV-41","title":"Support the transition and return of data","section":"Exit","role":"A/R","refs":[{"label":"Clause 18.6","first":22,"last":22},{"label":"Clause 16.12B","first":19,"last":20},{"label":"Schedule 3 · 1–3","first":51,"last":51}]}]</script>
   <script>// Same interactive register in both builds. Only the private edition receives
 // the original clause text, directory and report storage adapter.
 const FeverRaci=(()=>{
@@ -680,6 +708,18 @@ const FeverRaci=(()=>{
   const titles={A:'Answerable',R:'Responsible',C:'Consulted',I:'Informed'};
   const bases={AU:'Australia',ES:'Spain'};
   const store='fever-funlab:owners:1';
+  const agreementHash='2fbf7e1049edb45fc083a70e7e678b26286b58dfe98a8528b2e8bfdb7c978680';
+  // Keep the selected PDF in memory for this tab, never in the owner register.
+  let embeddedURL='';
+  const pages=ref=>ref.first===ref.last?`p. ${ref.first}`:`pp. ${ref.first}–${ref.last}`;
+  const citation=r=>`${r.label} · PDF ${pages(r)}`;
+  async function attachAgreement(file){
+    if(!file||file.size>30000000)throw Error('Select the signed 82-page agreement.');
+    const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    const id=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+    if(id!==agreementHash)throw Error('This is a different file. Choose the original signed COMMERCIAL AGREEMENT.pdf so the page numbers match.');
+    return URL.createObjectURL(file);
+  }
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const normal=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
   const fold=s=>normal(s).normalize('NFD').replace(/\p{Diacritic}/gu,'');
@@ -745,6 +785,7 @@ const FeverRaci=(()=>{
     const get=s=>root.querySelector(s);
     const all=s=>[...root.querySelectorAll(s)];
     const local=!adapter;
+    let agreementURL=local?'':embeddedURL;
     let owners=adapter?.initial||{},section='',filter='',message='';
     if(local){
       try{
@@ -767,7 +808,7 @@ const FeverRaci=(()=>{
         <aside class="card fr-side"><div class="fr-side-head">Sections <span>Assigned</span></div><div class="fr-sections"></div></aside>
         <section class="card fr-register" aria-label="Obligations">
           <div class="fr-filter">
-            <label class="search">${icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')}<input type="search" aria-label="Search obligations and owners" placeholder="Search obligations${local?'':', clauses'} or owners"></label>
+            <label class="search">${icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')}<input type="search" aria-label="Search obligations, clauses or owners" placeholder="Search obligations, clauses or owners"></label>
             <select aria-label="Section" class="fr-group"><option value="">All sections</option>${sections.map(s=>`<option>${esc(s)}</option>`).join('')}</select>
             <select aria-label="Filter by ownership" class="fr-filter-owner"><option value="">All obligations</option><option value="empty">Unassigned</option><option value="assigned">Assigned</option><option value="AU">Australia</option><option value="ES">Spain</option></select>
             <button class="text" data-fr="reset" hidden>Clear</button>
@@ -802,7 +843,7 @@ const FeverRaci=(()=>{
         if(section&&x.section!==section)return false;
         if(filter==='empty'&&people.length||filter==='assigned'&&!people.length)return false;
         if(bases[filter]&&!people.some(p=>p.country===filter))return false;
-        return !q||fold([x.id,x.section,x.title,x.clause,x.activity,...people.map(p=>p.name)].join(' ')).includes(q);
+        return !q||fold([x.id,x.section,x.title,x.clause,x.activity,...x.refs.map(citation),...people.map(p=>p.name)].join(' ')).includes(q);
       });
       get('[data-fr=reset]').hidden=!q&&!section&&!filter;
       get('.fr-list').innerHTML=sections.map((s,i)=>{
@@ -848,6 +889,48 @@ const FeverRaci=(()=>{
         <p>One owner counts as assigned. An obligation with owners in both countries counts once for each country.</p>
         ${local?'':'<small>Source: Fever RACI (to be populated) · Agreement effective 26 October 2026. “Hypercare” sits between 1.1.6 and 1.1.7. The fee schedule is Schedule 1, Part 2. “Contract Year” is not defined; clause 18.4.1(c) suggests it starts on the effective date.</small>'}`);
     }
+    function agreementPanel(x){
+      const area=get('.fr-agreement');
+      if(adapter?.agreement&&!agreementURL){
+        const bytes=Uint8Array.from(atob(adapter.agreement.textContent),c=>c.charCodeAt(0));
+        embeddedURL=agreementURL=URL.createObjectURL(new Blob([bytes],{type:adapter.agreement.type}));
+      }
+      function renderReferences(){
+        const links=x.refs.map(ref=>{
+          const text=`<b>${esc(ref.label)}</b><span>PDF ${pages(ref)}${agreementURL?icon('M14 4h6v6m0-6L10 14M9 5H4v15h15v-5',14):''}</span>`;
+          const header=agreementURL?`<a href="${agreementURL}#page=${ref.first}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(citation(ref))} in a new tab">${text}</a>`:`<div>${text}</div>`;
+          return `<article>${header}${ref.excerpt?`<blockquote>${esc(ref.excerpt)}</blockquote>`:''}</article>`;
+        }).join('');
+        area.innerHTML=`<header>${note}<div><b>Agreement clauses</b><small>Funlab × Fever Ticketing &amp; Media Services Agreement</small></div></header>
+          ${links}
+          ${local&&!agreementURL?`<div class="fr-pdf-picker">
+            <button type="button" class="btn">${icon('M12 16V4M7 9l5-5 5 5M4 15v5h16v-5')} Choose agreement PDF</button>
+            <input type="file" accept=".pdf" hidden aria-label="Select signed agreement">
+            <small>Select your signed copy once per tab to open the cited pages. It stays on your device.</small>
+            <small role="alert"></small>
+          </div>`:`<small>${local?'Your copy is linked for this tab.':'Selected excerpts only. Check the full clauses for conditions and exceptions.'} ${agreementURL?'Select a reference to open the PDF in a new tab.':''}</small>`}`;
+        const input=area.querySelector('input');
+        if(!input)return;
+        const choose=area.querySelector('button'),alert=area.querySelector('[role=alert]');
+        choose.onclick=()=>input.click();
+        input.onchange=async()=>{
+          const file=input.files[0];
+          if(!file)return;
+          choose.disabled=true;
+          try{
+            agreementURL=await attachAgreement(file);
+            if(area.isConnected){
+              renderReferences();
+              area.querySelector('a').focus({preventScroll:true});
+            }
+          }catch(err){
+            alert.textContent=err.message;
+            input.value='';choose.disabled=false;
+          }
+        };
+      }
+      renderReferences();
+    }
     function edit(id){
       const x=rows.find(r=>r.id===id);
       const draft=[0,1].map(i=>({...blank(),...assigned(id)[i]}));
@@ -869,13 +952,18 @@ const FeverRaci=(()=>{
           <button type="button" class="fr-clear" aria-label="Remove owner ${i+1}" title="Remove owner">${icon('M6 6l12 12M6 18 18 6')}</button>
         </div>
       </fieldset>`).join('');
-      panel('Assign Fever owners',`<div class="fr-context">
+      panel('Assign Fever owners',`<div class="fr-assignment">
+        <div class="fr-context">
           <div>${role(x.role)} <span>${esc(x.section)} · ${id}</span></div><h3>${esc(x.title)}</h3>
-          ${x.clause?`<details><summary>${esc(x.clause)}</summary><p>${esc(x.activity)}</p><small>Template summary. Check the cited clause for conditions and exceptions.</small></details>`:''}
+          <section class="fr-agreement" aria-label="Agreement clauses"></section>
         </div>
-        <form id="fr-edit">${fields}<datalist id="fr-names">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist></form>
-        <small>Choose a base for each person when known. Photos are optional; initials appear until you add one.${local?' Changes stay in this browser.':''}</small>`,
+        <div>
+          <form id="fr-edit">${fields}<datalist id="fr-names">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist></form>
+          <small>Choose a base for each person when known. Photos are optional; initials appear until you add one.${local?' Changes stay in this browser.':''}</small>
+        </div>
+      </div>`,
         `<button data-fr="close" class="btn">Cancel</button><button form="fr-edit" class="btn primary" type="submit">Save owners</button>`);
+      agreementPanel(x);
       const save=get('button[form=fr-edit]'),error=get('.error');
       const pending=new Set();
       all('.fr-field').forEach((field,i)=>{
