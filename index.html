@@ -527,12 +527,11 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 
   .program-name{font-size:14px;color:var(--muted);margin-left:8px;border-left:1px solid #d1d9e8;padding:4px 0 4px 20px}
   .top{justify-content:space-between}
-  .top a{color:var(--ink);display:inline-flex}
   .top .tools{gap:20px}
   .top .tools .text{color:#40516e}
   #brief-nav{display:flex;gap:24px;align-self:stretch}
   #brief-nav [aria-current]{color:var(--blue)}
-  body.show-raci .top .tools a,body.show-raci .top [data-do=present]{display:none}
+  body.show-raci .top [data-do=present]{display:none}
   body.show-raci .top .print{display:inline-flex}
   @media(max-width:1100px){.top .program-name{display:none}}
   @media(max-width:970px){
@@ -577,7 +576,6 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   }
   @media(max-width:720px){
     .top .tools{gap:9px}
-    .top .tools a{display:none}
     .top .tools .print{padding-inline:6px}
     .heading .muted{font-size:13px}
     .slide .market{grid-template-columns:1fr 1fr}
@@ -611,8 +609,6 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
         <button data-do="raci" title="Contractual Obligations | Fever RACI">Fever RACI</button>
       </nav>
       <div class="tools">
-        <a class="text" href="#decisions">Decisions</a>
-        <a class="text" href="#next-steps">Next steps</a>
         <button class="text print" data-do="print">Print</button>
         <button class="btn primary" data-do="present"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18v13H3zM10 8l5 2.5-5 2.5zM12 17v4m-4 0h8"/></svg>Present</button>
       </div>
