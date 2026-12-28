@@ -319,11 +319,180 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   .panels{grid-template-columns:1fr}
 }
 
+  /* Ownership register, shared by the audience and meeting editions. */
+#raci{--fr-border:#e3eaf4;--fr-accent:#1559d9;--fr-gap:20px;--fr-quiet:#576a88}
+.fr-heading h1{font-size:clamp(25px,2.4vw,34px)}
+.fr-heading h1 span{color:#a8b6d0;font-weight:350;margin:0 4px}
+.fr-metrics{display:grid;grid-template-columns:1.28fr repeat(3,1fr);padding:0}
+.fr-metrics button{display:flex;align-items:center;gap:17px;position:relative;padding:23px clamp(14px,2.1vw,34px);min-width:0}
+.fr-metrics button+button:before{content:"";position:absolute;top:24%;bottom:24%;width:1px;left:0;background:var(--fr-border)}
+.fr-metrics button:hover,.fr-metrics button[aria-pressed=true]{background-color:#f4f8ff}
+.fr-metrics button[aria-pressed=true]{box-shadow:inset 0 -4px #2065ee}
+.fr-metrics button.fr-coverage{color:#fff;background:radial-gradient(ellipse 210px 190px at 106% -15%,#3159d9,transparent),linear-gradient(120deg,#0c1e46,#122f82)}
+.fr-coverage:after{content:"";position:absolute;right:-72px;bottom:-120px;width:180px;height:180px;border-radius:50%;border:1px solid #9ab7ff4d;box-shadow:0 0 0 12px #668ffc17,0 0 0 25px #668ffc12,0 0 0 39px #668ffc12;pointer-events:none}
+.fr-coverage{overflow:hidden}
+.fr-coverage[aria-pressed=true]{box-shadow:inset 0 -4px #5be5ff!important}
+.fr-ring,.fr-missing,.fr-flag,.fr-avatar,.fr-add,.fr-extra,.fr-badge,.fr-clear{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fr-flag{border-radius:50%;box-shadow:0 0 0 1px #0e264314;width:23px;height:23px;overflow:hidden}
+.fr-metrics .fr-flag,.fr-missing{width:40px;height:40px;box-shadow:0 0 0 5px #f1f5fc}
+.fr-ring{width:68px;height:68px;border-radius:50%;background:conic-gradient(#57e5cf var(--portion),#ffffff35 0)}
+.fr-ring b{display:grid;place-items:center;border-radius:50%;background:#102764;width:60px;height:60px;font-size:16px}
+.fr-missing{border-radius:50%;color:#7251cf;background:#ece7ff;box-shadow:0 0 0 5px #f5f2ff}
+.fr-metrics strong{font-size:31px;letter-spacing:-.045em;line-height:1.15;display:block;font-variant-numeric:tabular-nums}
+.fr-metrics strong em{font-size:20px;font-style:normal;color:#b9d1ff}
+.fr-metrics button>span:last-child>span{font-weight:500;display:block;margin-top:4px;color:var(--fr-quiet);font-size:14px}
+.fr-metrics .fr-coverage>span:last-child>span{color:#e3eeff}
+.fr-notice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--fr-quiet);padding:14px 2px 18px}
+.fr-notice svg{margin-right:4px}
+.fr-state{font-weight:600;color:#116456}
+.fr-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:var(--fr-gap);align-items:start}
+.fr-side{position:sticky;top:10px;padding:10px;max-height:calc(100dvh - 20px);overflow:auto}
+.fr-side-head,.fr-sections button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.fr-side-head{padding:10px 10px 15px;font-weight:700;letter-spacing:-.02em;font-size:17px}
+.fr-side-head span{font-size:12px;font-weight:500;color:var(--fr-quiet);letter-spacing:0}
+.fr-sections button{border-radius:9px;padding:11px;color:#3f506e;font-size:14px;font-weight:550}
+.fr-sections small,.fr-group-title small{font-variant-numeric:tabular-nums;font-size:12px;font-weight:600}
+.fr-sections button:hover{background:#f6f8fc}
+.fr-sections button[aria-pressed=true]{color:var(--fr-accent);background:#ebf2ff;font-weight:650}
+.fr-sections button[aria-pressed=true] small{color:inherit}
+.fr-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:17px var(--pad)}
+.fr-filter .search{min-width:160px}
+.fr-filter input,.fr-filter select{min-height:42px}
+.fr-filter .fr-group{display:none}
+.fr-columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(110px,.4fr) minmax(240px,1fr);align-items:center;width:100%;gap:14px;padding:14px var(--pad)}
+.fr-labels{font-weight:650;text-transform:uppercase;color:var(--fr-quiet);font-size:11px;letter-spacing:.09em;border-top:1px solid var(--fr-border);padding-block:12px}
+.fr-group-title{display:flex;align-items:center;gap:11px;padding:12px var(--pad);background:#eff4fd;color:#243d71;letter-spacing:-.01em;font-size:16px;border-block:1px solid var(--fr-border)}
+.fr-group-title>span{font-size:12px;color:#4270b7;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.fr-group-title small{padding:3px 8px;border-radius:7px;background:#fff;color:#536991}
+.fr-item{min-height:82px;text-align:left}
+.fr-item+.fr-item{border-top:1px solid #ebeff6}
+.fr-item:hover{background:#f8fbff}
+.fr-item:focus-visible,.fr-metrics button:focus-visible{outline-offset:-4px}
+.fr-task b{display:block;line-height:1.35;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.fr-task small{font-size:12px;color:var(--fr-quiet);margin-top:4px}
+.fr-role{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.fr-role small{padding-left:3px;font-size:12px;color:var(--fr-quiet)}
+.fr-badge{width:26px;height:26px;border-radius:8px;font-size:13px;font-weight:700}
+.fr-A{color:#6638ba;background:#f0e9ff}
+.fr-R{color:#125ac2;background:#e2efff}
+.fr-C{color:#076b58;background:#d8f5ec}
+.fr-I{color:#924f00;background:#fff0cf}
+.fr-slots{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;padding-right:26px}
+.fr-slots>svg{position:absolute;right:0;color:#7587a3}
+.fr-add{border-radius:10px;background:#f5f9ff;color:var(--fr-accent);font-size:13px;font-weight:600;padding:8px 11px;gap:6px;border:1px dashed #acc8f8}
+.fr-item:hover .fr-add,.fr-item:hover .fr-extra{border-color:var(--blue);background:#eaf2ff}
+.fr-extra{border-radius:50%;height:28px;width:28px;border:1px dashed #b4c4de;color:#4f70a1}
+.fr-owner{display:flex;gap:13px;align-items:center;min-width:0;flex:1 1 100px;font-size:13px;line-height:1.25}
+.fr-owner small{margin-top:4px;font-size:12px}
+.fr-avatar{width:38px;height:38px;border-radius:50%;background:#deecff;color:#1559c8;font-weight:650;position:relative}
+.fr-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.fr-avatar .fr-flag{position:absolute;right:-4px;bottom:-3px;height:17px;width:17px;box-shadow:0 0 0 2px white}
+.fr-dialog{width:min(625px,94vw)}
+.fr-dialog .dialogbody{gap:15px;padding-block:18px}
+.fr-dialog .dialogtop h2{font-size:21px}
+.fr-context>div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.fr-context h3{margin:12px 0 0;font-size:19px;letter-spacing:-.025em}
+.fr-context details{font-size:14px;margin-top:8px}
+.fr-context summary{cursor:pointer;color:var(--blue);font-weight:550}
+.fr-context p{margin:8px 0}
+.fr-field{border:1px solid #e2e9f4;background:#f8fafe;border-radius:15px;margin:0;min-width:0;padding:11px 14px 16px}
+.fr-field+.fr-field{margin-top:16px}
+.fr-field legend{font-size:13px;padding-inline:5px;font-weight:650}
+.fr-field-grid{display:grid;grid-template-columns:100px minmax(0,1fr) 24px;gap:12px;align-items:center}
+.fr-photo,.fr-identity{display:grid;gap:9px;min-width:0}
+.fr-photo{justify-items:center;gap:5px}
+.fr-photo button{font-size:12px}
+.fr-photo .fr-avatar{width:66px;height:66px;font-size:20px}
+.fr-photo .fr-flag{width:23px;height:23px}
+.fr-remove-photo,.fr-clear{color:#53698b}
+.fr-clear{align-self:start;height:35px}
+.fr-base{display:flex;gap:8px}
+.fr-base button{display:flex;gap:7px;align-items:center;justify-content:center;flex:1;font-size:13px;font-weight:600;min-height:39px;border:1px solid #d9e1ee;background:white;border-radius:9px}
+.fr-base button[aria-pressed=true]{color:#104ab0;background:#e8f1ff;border-color:#417fef;box-shadow:inset 0 0 0 1px #417fef}
+.fr-guide{display:grid;gap:12px}
+.fr-guide>div{display:flex;align-items:center;gap:10px}
+.fr-dialog .error:empty{display:none}
+@media(max-width:1260px){
+  #bar .top nav:not(#brief-nav){gap:16px}
+  #bar .top nav:not(#brief-nav) button svg{display:none}
+  .fr-layout{grid-template-columns:212px minmax(0,1fr)}
+  .fr-columns{grid-template-columns:minmax(0,1.5fr) 100px minmax(170px,1fr)}
+}
+@media(max-width:1050px){
+  #bar .top:has(nav:not(#brief-nav)){flex-wrap:wrap;padding-top:10px;gap:6px}
+  #bar nav:not(#brief-nav){order:3;justify-content:space-between;width:100%}
+  #bar nav:not(#brief-nav) button{padding:11px 0}
+  .fr-layout{display:block}
+  .fr-side{display:none}
+  .fr-filter .fr-group{display:block}
+  .fr-metrics button{gap:12px;padding:18px 14px}
+  .fr-metrics button>span:last-child>span{font-size:13px}
+  .fr-ring{width:52px;height:52px}
+  .fr-ring b{width:45px;height:45px;font-size:14px}
+}
+@media(max-width:780px){
+  .fr-metrics{grid-template-columns:1fr 1fr}
+  .fr-metrics button:nth-child(n+3){border-top:1px solid var(--fr-border)}
+  .fr-metrics button:nth-child(3):before{display:none}
+  .fr-metrics strong{font-size:25px}
+  .fr-metrics button>span:last-child>span{font-size:12px}
+  .fr-metrics .fr-flag,.fr-missing{width:32px;height:32px}
+  .fr-columns{grid-template-columns:minmax(0,1fr) 90px 158px;gap:9px}
+  .fr-filter .search{min-width:100%}
+  .fr-filter select{flex:1;width:40%;font-size:13px}
+  .fr-filter{gap:8px}
+  .fr-filter input{font-size:14px}
+}
+@media(max-width:640px){
+  #bar .top nav:not(#brief-nav){display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  #bar .top nav:not(#brief-nav) button{justify-content:center;font-size:12px;white-space:nowrap;padding:8px 0}
+  .fr-metrics button{padding:14px 11px;gap:10px}
+  .fr-metrics .fr-flag,.fr-missing{width:29px;height:29px}
+  .fr-ring{width:40px;height:40px}
+  .fr-ring b{width:34px;height:34px;font-size:11px}
+  .fr-metrics strong em{font-size:15px}
+  .fr-labels{display:none}
+  .fr-columns{grid-template-columns:1fr auto;gap:12px}
+  .fr-task{grid-column:1/-1}
+  .fr-item>.fr-role{grid-area:2/2;justify-content:end;max-width:96px}
+  .fr-slots{padding:0}
+  .fr-slots>svg{display:none}
+  .fr-extra{display:none}
+  .fr-add{font-size:12px;padding:7px 9px}
+  .fr-heading h1 span{font-size:0;display:block;margin:4px}
+  .fr-notice{font-size:12px}
+  .fr-filter select{padding:9px 5px;font-size:12px}
+  .fr-field-grid{grid-template-columns:72px minmax(0,1fr);gap:9px}
+  .fr-field{padding:9px;position:relative}
+  .fr-clear{position:absolute;top:-25px;right:6px;background:white;border-radius:50%;height:23px;width:23px}
+  .fr-base button{font-size:11px;gap:4px}
+  .fr-base .fr-flag{width:17px;height:17px}
+  .fr-base{gap:4px;flex-wrap:wrap}
+  .fr-photo .fr-avatar{width:51px;height:51px}
+  .fr-photo button{font-size:11px}
+  .fr-dialog .dialogbody{padding:12px}
+}
+@media print{
+  .fr-filter,.fr-heading .tools,.fr-side,.fr-notice,.fr-extra,.fr-slots>svg{display:none}
+  .fr-layout,.fr-register{display:block;overflow:visible;break-inside:auto}
+  .fr-item{break-inside:avoid;min-height:0;padding-block:8px}
+  .fr-group-title{break-after:avoid}
+}
+
   .program-name{font-size:14px;color:var(--muted);margin-left:8px;border-left:1px solid #d1d9e8;padding:4px 0 4px 20px}
   .top{justify-content:space-between}
   .top a{color:var(--ink);display:inline-flex}
   .top .tools{gap:20px}
   .top .tools .text{color:#40516e}
+  #brief-nav{display:flex;gap:24px;align-self:stretch}
+  #brief-nav [aria-current]{color:var(--blue)}
+  body.show-raci .top .tools a,body.show-raci .top [data-do=present]{display:none}
+  body.show-raci .top .print{display:inline-flex}
+  @media(max-width:1100px){.top .program-name{display:none}}
+  @media(max-width:970px){
+    #brief-nav{display:flex;order:3;width:100%;gap:24px;justify-content:start}
+    #brief-nav button{padding:9px 7px}
+  }
   .heading .muted{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
   .heading .muted svg{color:#60789b}
   .timeline button{padding-block:10px}
@@ -391,6 +560,10 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   <header id="bar">
     <div class="wrap top">
       <div class="inline"><span class="brand" aria-label="Fever and Funlab"><b>fever</b><span>×</span><strong>FUNLAB</strong></span><b class="program-name">Weekly program brief</b></div>
+      <nav id="brief-nav" aria-label="Dashboard views">
+        <button data-do="overview" aria-current="page">Overview</button>
+        <button data-do="raci" title="Contractual Obligations | Fever RACI">Fever RACI</button>
+      </nav>
       <div class="tools">
         <a class="text" href="#decisions">Decisions</a>
         <a class="text" href="#next-steps">Next steps</a>
@@ -492,10 +665,311 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
     </div>
     <noscript>Enable JavaScript to view this dashboard.</noscript>
   </main>
+  <main id="raci" class="wrap" tabindex="-1" hidden></main>
   <footer id="foot"><div class="wrap"><span>Fever × Funlab · Weekly program update</span><a href="#bar" class="text">Back to top ↑</a></div></footer>
   <section id="deck" hidden aria-label="Meeting presentation"></section>
   <dialog aria-labelledby="detail-title"></dialog>
   <script type="application/json" id="brief">{"week":"2026-12-27","asOf":"2026-12-23","headline":"Which 10 items are essential for launch?","summary":"Five priorities have been proposed. Agree the remaining five so the teams can focus on what each venue needs to open.","focus":1,"streams":[{"name":"Partnership Management","rag":"Unrated","update":"The rollout sequence needs joint confirmation.","pending":true,"decision":"Agree one rollout schedule","why":"Venue teams need the same dates to plan training, testing and support.","plan":"Confirm the order of markets together. Record the agreed sequence and distinguish review dates from launch approvals.","when":"Before launch"},{"name":"Product","rag":"Red","update":"Five of ten proposed launch priorities identified.","pending":true,"decision":"Agree the ten launch priorities","why":"Separating essential features from improvements keeps the team focused on opening venues.","plan":"Check the Events requirements, identify what would stop a venue opening and agree which requests can wait. Bring the final list for sign-off.","when":"Week of 4 Jan"},{"name":"Operations","rag":"Amber","update":"Support plan ready. Local champions still needed.","pending":true,"decision":"Confirm the venue champion model","why":"Staff need a trained colleague on site to answer questions as each venue opens.","plan":"Start with Victoria. Confirm a champion for each venue, arrange training and check where additional support is needed.","when":"Week of 4 Jan"},{"name":"Plan Building","rag":"Green","update":"10 of 12 Victoria catalogue plans built.","pending":true,"decision":"Test Victoria before starting New South Wales","why":"Testing the first group of venues helps prevent the same setup errors in the next group.","plan":"Finish the remaining catalogue plans and party packages. Test them in Victoria and apply the fixes before the next build.","when":"Before 11 Jan"},{"name":"Growth \u0026 Marketing","rag":"Red","update":"The online party booking experience needs attention.","pending":true,"decision":"Confirm who approves offer changes","why":"Guests need clear, consistent options from the first page through checkout.","plan":"Review the customer journey, agree the approval process and test changes to the party booking flow.","when":"Next review"}],"steps":[{"stream":1,"when":"Week of 28 Dec","title":"Validate Events priorities"},{"stream":3,"when":"29 Dec","title":"Finish Victoria plans"},{"stream":2,"when":"Week of 4 Jan","title":"Name Victoria champions"},{"stream":3,"when":"11 Jan","title":"Start New South Wales builds"},{"stream":4,"when":"Second half of Jan","title":"Prepare school holiday tests"}]}</script>
+  <script id="raci-catalog" type="application/json">[{"id":"FV-01","title":"Deliver each phase of the rollout on schedule","section":"Deployment","role":"A/R"},{"id":"FV-02","title":"Run user acceptance testing with Funlab","section":"Deployment","role":"R (joint)"},{"id":"FV-03","title":"Confirm readiness and approve each venue launch","section":"Deployment","role":"A (joint)"},{"id":"FV-04","title":"Coordinate support and incident triage after launch","section":"Deployment","role":"A/R"},{"id":"FV-05","title":"Deliver the function booking experience","section":"Deployment","role":"A/R"},{"id":"FV-06","title":"Operate ticketing, inventory and point of sale","section":"Services","role":"A/R"},{"id":"FV-07","title":"Maintain and update the platform","section":"Services","role":"A/R"},{"id":"FV-08","title":"Consult Funlab before changing branded booking pages","section":"Services","role":"R"},{"id":"FV-09","title":"Provide reporting tools and data access","section":"Services","role":"A/R"},{"id":"FV-10","title":"Provide customer support across channels","section":"Services","role":"A/R"},{"id":"FV-11","title":"Deliver the agreed marketing strategy","section":"Marketing","role":"R (strategy is joint A)"},{"id":"FV-12","title":"Coordinate media, digital and conference sponsorships","section":"Marketing","role":"A/R"},{"id":"FV-13","title":"Prepare and facilitate the executive offsite","section":"Marketing","role":"A/R"},{"id":"FV-14","title":"Get approval before publishing marketing content","section":"Marketing","role":"R"},{"id":"FV-15","title":"Coordinate kiosk installation and hardware approvals","section":"Hardware","role":"A/R"},{"id":"FV-16","title":"Manage transaction receipts","section":"Money","role":"A/R"},{"id":"FV-17","title":"Manage settlements and reconciliation reporting","section":"Money","role":"A/R"},{"id":"FV-18","title":"Prepare invoices","section":"Money","role":"A/R"},{"id":"FV-19","title":"Process guest refunds","section":"Money","role":"R"},{"id":"FV-20","title":"Coordinate funding administration","section":"Money","role":"A/R"},{"id":"FV-21","title":"Support payment processing reviews","section":"Money","role":"R"},{"id":"FV-22","title":"Support transaction audits","section":"Assurance","role":"R"},{"id":"FV-23","title":"Maintain independent controls reporting","section":"Assurance","role":"A/R"},{"id":"FV-24","title":"Provide commercial assurance documentation","section":"Assurance","role":"A/R"},{"id":"FV-25","title":"Review commercial commitments before new partnerships","section":"Commercial","role":"A/R"},{"id":"FV-26","title":"Manage service performance commitments","section":"Service levels","role":"A/R"},{"id":"FV-27","title":"Respond to and resolve incidents","section":"Service levels","role":"A/R"},{"id":"FV-28","title":"Monitor services and notify affected teams","section":"Service levels","role":"A/R"},{"id":"FV-29","title":"Prepare service improvement plans","section":"Service levels","role":"A/R"},{"id":"FV-30","title":"Communicate planned and emergency maintenance","section":"Service levels","role":"R"},{"id":"FV-31","title":"Nominate an executive to the steering committee","section":"Governance","role":"R"},{"id":"FV-32","title":"Report on operations, service and support","section":"Governance","role":"A/R"},{"id":"FV-33","title":"Share roadmap updates and respond to requests","section":"Governance","role":"R"},{"id":"FV-34","title":"Record decisions and complete agreed actions","section":"Governance","role":"R (joint)"},{"id":"FV-35","title":"Maintain security and compliance standards","section":"Data and security","role":"A/R"},{"id":"FV-36","title":"Manage guest consent and communication preferences","section":"Data and security","role":"A/R"},{"id":"FV-37","title":"Coordinate security incident notifications","section":"Data and security","role":"R (mutual)"},{"id":"FV-38","title":"Keep data processing partners up to date","section":"Data and security","role":"R"},{"id":"FV-39","title":"Maintain insurance coverage","section":"Insurance","role":"A/R"},{"id":"FV-40","title":"Prepare and maintain the transition plan","section":"Exit","role":"A/R"},{"id":"FV-41","title":"Support the transition and return of data","section":"Exit","role":"A/R"}]</script>
+  <script>// Same interactive register in both builds. Only the private edition receives
+// the original clause text, directory and report storage adapter.
+const FeverRaci=(()=>{
+  'use strict';
+  const rows=JSON.parse(document.getElementById('raci-catalog').textContent);
+  const sections=[...new Set(rows.map(x=>x.section))];
+  const titles={A:'Answerable',R:'Responsible',C:'Consulted',I:'Informed'};
+  const bases={AU:'Australia',ES:'Spain'};
+  const store='fever-funlab:owners:1';
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const normal=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+  const fold=s=>normal(s).normalize('NFD').replace(/\p{Diacritic}/gu,'');
+  const icon=(path,n=18)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+  const plus=icon('M12 5v14M5 12h14',16);
+  const arrow=icon('m9 6 6 6-6 6',16);
+  const person=icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',24);
+  const note=icon('M4 3h16v18H4zM8 8h8M8 12h3m1 4 2 2 4-5');
+  const star=(x,y,r,n=7)=>`<polygon fill="white" points="${Array.from({length:2*n},(_,i)=>{
+    const a=i*Math.PI/n,b=i%2?r*.43:r;
+    return `${(x+Math.sin(a)*b).toFixed(2)},${(y-Math.cos(a)*b).toFixed(2)}`;
+  }).join(' ')}"/>`;
+  const flags={
+    AU:`<rect width="48" height="48" fill="#08267e"/>
+      <path d="M-4 5 24 23M-4 23 24 5M9 3v21M-4 14h28" stroke="white" stroke-width="5"/>
+      <path d="M-4 5 24 23M-4 23 24 5" stroke="#e92a43" stroke-width="1.5"/>
+      <path d="M9 3v21M-4 14h28" stroke="#e92a43" stroke-width="3"/>
+      ${star(14,33,6)}${star(34,11,3.7)}${star(28,22,3.6)}${star(41,20,3.6)}${star(34,36,3.8)}${star(37,26,2.2,5)}`,
+    ES:`<rect width="48" height="48" fill="#c90e27"/><path fill="#ffce27" d="M0 12h48v24H0z"/>
+      <path fill="#bd1732" d="M12 20h10v7q-5 8-10 0zM12 16l3 1 2-3 2 3 3-1-1 3h-8z"/>
+      <path fill="#fff3d1" d="M17 21h4v4h-4zM13 25h4v4h-3zM9 20h2v10H9zM23 20h2v10h-2z"/>
+      <path stroke="#ae213a" stroke-width="1.5" d="m8 23 4 2m10 0 4-2"/><circle fill="#17398a" cx="17" cy="25" r="1.6"/>`
+  };
+  const flag=code=>`<svg class="fr-flag" viewBox="0 0 48 48" role="img" aria-label="${bases[code]}">${flags[code]}</svg>`;
+  const badge=k=>`<span class="fr-badge fr-${k}" title="${titles[k]}">${k}</span>`;
+  function role(s){
+    const joint=s.includes('strategy')?'Strategy: joint A':s.includes('joint')?'Joint':s.includes('mutual')?'Mutual':'';
+    return `<span class="fr-role" aria-label="${esc(s)}">${s.split(' ')[0].split('/').map(badge).join('')}${joint?`<small>${joint}</small>`:''}</span>`;
+  }
+  const blank=()=>({name:'',country:'',photo:''});
+  function avatar(p){
+    const names=p.name.trim().split(/\s+/);
+    const initials=names[0]?esc((names[0][0]+(names.length>1?names.at(-1)[0]:'')).toUpperCase()):person;
+    return `<span class="fr-avatar">${p.photo?`<img src="${esc(p.photo)}" alt="">`:initials}${p.country?flag(p.country):''}</span>`;
+  }
+  function validate(map){
+    if(!map||Array.isArray(map)||typeof map!=='object')throw Error('Invalid owner list.');
+    for(const [id,people] of Object.entries(map)){
+      if(!rows.some(x=>x.id===id)||!Array.isArray(people)||!people.length||people.length>2)throw Error('Choose one or two owners per obligation.');
+      const names=new Set();
+      for(const p of people){
+        if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>90||!['','ES','AU'].includes(p.country)||
+          typeof p.photo!=='string'||p.photo.length>36000||(p.photo&&!/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+={0,2}$/.test(p.photo))||
+          Object.keys(p).some(k=>!['name','country','photo'].includes(k)))throw Error('Check the owner names, locations and headshots.');
+        if(names.has(normal(p.name)))throw Error('Choose two different people or leave the second owner blank.');
+        names.add(normal(p.name));
+      }
+    }
+  }
+  async function thumbnail(file){
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12582912)throw Error('Use a PNG, JPEG or WebP up to 12 MB.');
+    const image=await createImageBitmap(file);
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=144;
+    const ctx=canvas.getContext('2d'),side=Math.min(image.width,image.height);
+    ctx.fillStyle='#edf3ff';
+    ctx.fillRect(0,0,144,144);
+    ctx.drawImage(image,(image.width-side)/2,(image.height-side)/2,side,side,0,0,144,144);
+    image.close();
+    return canvas.toDataURL('image/jpeg',.82);
+  }
+  function mount(root,adapter){
+    const get=s=>root.querySelector(s);
+    const all=s=>[...root.querySelectorAll(s)];
+    const local=!adapter;
+    let owners=adapter?.initial||{},section='',filter='',message='';
+    if(local){
+      try{
+        const saved=JSON.parse(localStorage.getItem(store)||'{}');
+        validate(saved);owners=saved;
+      }catch{message='Browser data unavailable. Restore an owner backup or save a new one.'}
+    }
+    root.innerHTML=`
+      <div class="heading fr-heading"><h1>Contractual Obligations <span>|</span> Fever RACI</h1>
+        <div class="tools">
+          <button class="btn" data-fr="guide">${note} Role guide</button>
+          <button class="btn" data-fr="backup">${icon('M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5')} Owner backup</button>
+        </div>
+      </div>
+      <div class="fr-metrics card"></div>
+      <div class="fr-notice"><span>${icon('M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',15)} ${local?'Names and photos stay in this browser. Use Owner backup to move them.':'Current owner register · applies across reporting weeks.'}</span>
+        <span role="status" class="fr-state">${esc(message)}</span>
+      </div>
+      <div class="fr-layout">
+        <aside class="card fr-side"><div class="fr-side-head">Sections <span>Assigned</span></div><div class="fr-sections"></div></aside>
+        <section class="card fr-register" aria-label="Obligations">
+          <div class="fr-filter">
+            <label class="search">${icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')}<input type="search" aria-label="Search obligations and owners" placeholder="Search obligations${local?'':', clauses'} or owners"></label>
+            <select aria-label="Section" class="fr-group"><option value="">All sections</option>${sections.map(s=>`<option>${esc(s)}</option>`).join('')}</select>
+            <select aria-label="Filter by ownership" class="fr-filter-owner"><option value="">All obligations</option><option value="empty">Unassigned</option><option value="assigned">Assigned</option><option value="AU">Australia</option><option value="ES">Spain</option></select>
+            <button class="text" data-fr="reset" hidden>Clear</button>
+          </div>
+          <div class="fr-columns fr-labels"><span>Obligation</span><span>Fever role</span><span>Fever owners · 1–2</span></div>
+          <div class="fr-list"></div>
+        </section>
+      </div>
+      <dialog class="fr-dialog" aria-labelledby="fr-title"></dialog>`;
+    const modal=get('.fr-dialog');
+    const assigned=id=>owners[id]||[];
+    function summary(){
+      const total=rows.length,done=Object.keys(owners).length,percent=Math.round(100*done/total);
+      const count=code=>rows.filter(r=>assigned(r.id).some(p=>p.country===code)).length;
+      get('.fr-metrics').innerHTML=`<button data-fr="filter" data-value="assigned" aria-pressed="${filter==='assigned'}" class="fr-coverage">
+        <span class="fr-ring" style="--portion:${percent}%"><b>${percent}%</b></span>
+        <span><strong>${done} <em>/ ${total}</em></strong><span>Obligations assigned</span></span></button>
+        <button data-fr="filter" data-value="empty" aria-pressed="${filter==='empty'}">
+          <span class="fr-missing">${person}</span><span><strong>${total-done}</strong><span>Unassigned</span></span></button>
+        ${Object.keys(bases).map(c=>`<button data-fr="filter" data-value="${c}" aria-pressed="${filter===c}">
+          ${flag(c)}<span><strong>${count(c)}</strong><span>Owner in ${bases[c]}</span></span></button>`).join('')}`;
+      get('.fr-sections').innerHTML=['',...sections].map((s,i)=>{
+        const group=rows.filter(x=>!s||x.section===s);
+        const n=group.filter(x=>assigned(x.id).length).length;
+        return `<button data-fr="section" data-value="${esc(s)}" aria-pressed="${section===s}"><span>${i?esc(s):'All sections'}</span><small>${n}/${group.length}</small></button>`;
+      }).join('');
+    }
+    function list(){
+      const q=fold(get('input[type=search]').value);
+      const visible=rows.filter(x=>{
+        const people=assigned(x.id);
+        if(section&&x.section!==section)return false;
+        if(filter==='empty'&&people.length||filter==='assigned'&&!people.length)return false;
+        if(bases[filter]&&!people.some(p=>p.country===filter))return false;
+        return !q||fold([x.id,x.section,x.title,x.clause,x.activity,...people.map(p=>p.name)].join(' ')).includes(q);
+      });
+      get('[data-fr=reset]').hidden=!q&&!section&&!filter;
+      get('.fr-list').innerHTML=sections.map((s,i)=>{
+        const group=visible.filter(x=>x.section===s);
+        if(!group.length)return '';
+        return `<section><h2 class="fr-group-title"><span>${String(i+1).padStart(2,'0')}</span>${esc(s)}<small>${group.length}</small></h2>`+
+          group.map(x=>{
+            const people=assigned(x.id);
+            const slots=people.map(p=>`<span class="fr-owner">${avatar(p)}<span><b>${esc(p.name)}</b><small>${bases[p.country]||'Base unconfirmed'}</small></span></span>`).join('');
+            return `<button class="fr-columns fr-item" data-fr="edit" data-value="${x.id}">
+              <span class="fr-task"><b>${esc(x.title)}</b><small>${x.id}${x.clause?' · '+esc(x.clause):''}</small></span>
+              ${role(x.role)}<span class="fr-slots">${slots||`<span class="fr-add">${plus} Assign owner</span>`}${people.length===1?`<span class="fr-extra" title="Add co-owner">${plus}</span>`:''}${arrow}</span>
+            </button>`;
+          }).join('')+'</section>';
+      }).join('')||'<div class="empty">No matching obligations. <button data-fr="reset" class="text">Clear filters</button></div>';
+    }
+    function refresh(){
+      get('.fr-group').value=section;
+      get('.fr-filter-owner').value=filter;
+      summary();list();
+    }
+    function panel(title,body,buttons=''){
+      modal.innerHTML=`<div class="dialogtop"><h2 id="fr-title">${esc(title)}</h2><button data-fr="close" class="btn square" aria-label="Close">${icon('M6 6l12 12M6 18 18 6')}</button></div>
+        <div class="dialogbody">${body}<div role="alert" class="error"></div></div>
+        ${buttons?`<div class="dialogfoot">${buttons}</div>`:''}`;
+      modal.showModal();modal.scrollTop=0;
+    }
+    function commit(next){
+      validate(next);
+      let saved=false;
+      if(local){
+        try{localStorage.setItem(store,JSON.stringify(next));saved=true}catch{/* Keep the working map for download. */}
+      }else saved=adapter.save(next);
+      owners=next;
+      modal.close();
+      get('.fr-state').textContent=saved?'Saved in this browser':'Storage unavailable — download an owner backup before leaving.';
+      refresh();
+    }
+    function guide(){
+      panel('Fever role guide',`<p>These roles describe Fever’s responsibilities, not individual job titles. The register interprets the agreement; the clauses themselves take precedence.</p>
+        <div class="fr-guide">${['Answerable for the obligation','Responsible for doing the work','Consulted or asked to approve','Informed of the outcome'].map((s,i)=>`<div>${badge('ARCI'[i])}${s}</div>`).join('')}</div>
+        <p><b>A/R</b> means Fever holds both roles. <b>Joint</b> means Fever and Funlab share a role. <b>Mutual</b> means each side has a duty to the other. Only Fever owners belong in the two slots.</p>
+        <p>One owner counts as assigned. An obligation with owners in both countries counts once for each country.</p>
+        ${local?'':'<small>Source: Fever RACI (to be populated) · Agreement effective 26 October 2026. “Hypercare” sits between 1.1.6 and 1.1.7. The fee schedule is Schedule 1, Part 2. “Contract Year” is not defined; clause 18.4.1(c) suggests it starts on the effective date.</small>'}`);
+    }
+    function edit(id){
+      const x=rows.find(r=>r.id===id);
+      const draft=[0,1].map(i=>({...blank(),...assigned(id)[i]}));
+      const known=Object.values(owners).flat();
+      const names=[...new Set([...(adapter?.roster||[]),...known.map(p=>p.name)])].sort();
+      const fields=draft.map((p,i)=>`<fieldset class="fr-field" data-idx="${i}">
+        <legend>${i?'Co-owner · optional':'Fever owner'}</legend>
+        <div class="fr-field-grid">
+          <div class="fr-photo">
+            <button type="button" class="fr-face" aria-label="Choose headshot for owner ${i+1}">${avatar(p)}</button>
+            <input type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Headshot ${i+1}">
+            <button type="button" class="fr-photo-action text">${p.photo?'Change photo':'Add photo'}</button>
+            <button type="button" class="fr-remove-photo" ${p.photo?'':'hidden'}>Remove photo</button>
+          </div>
+          <div class="fr-identity">
+            <input type="text" maxlength="90" list="fr-names" value="${esc(p.name)}" placeholder="Full name" aria-label="Full name for owner ${i+1}" autocomplete="off">
+            <div class="fr-base" role="group" aria-label="Based in">${Object.keys(bases).map(c=>`<button type="button" data-country="${c}" aria-pressed="${c===p.country}">${flag(c)}${bases[c]}</button>`).join('')}</div>
+          </div>
+          <button type="button" class="fr-clear" aria-label="Remove owner ${i+1}" title="Remove owner">${icon('M6 6l12 12M6 18 18 6')}</button>
+        </div>
+      </fieldset>`).join('');
+      panel('Assign Fever owners',`<div class="fr-context">
+          <div>${role(x.role)} <span>${esc(x.section)} · ${id}</span></div><h3>${esc(x.title)}</h3>
+          ${x.clause?`<details><summary>${esc(x.clause)}</summary><p>${esc(x.activity)}</p><small>Template summary. Check the cited clause for conditions and exceptions.</small></details>`:''}
+        </div>
+        <form id="fr-edit">${fields}<datalist id="fr-names">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist></form>
+        <small>Choose a base for each person when known. Photos are optional; initials appear until you add one.${local?' Changes stay in this browser.':''}</small>`,
+        `<button data-fr="close" class="btn">Cancel</button><button form="fr-edit" class="btn primary" type="submit">Save owners</button>`);
+      const save=get('button[form=fr-edit]'),error=get('.error');
+      const pending=new Set();
+      all('.fr-field').forEach((field,i)=>{
+        const p=draft[i],name=field.querySelector('[type=text]'),file=field.querySelector('[type=file]');
+        const face=field.querySelector('.fr-face'),photo=field.querySelector('.fr-photo-action'),remove=field.querySelector('.fr-remove-photo');
+        const countries=field.querySelectorAll('[data-country]');
+        function redraw(){
+          face.innerHTML=avatar(p);
+          countries.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.country===p.country)));
+          remove.hidden=!p.photo;
+          photo.textContent=p.photo?'Change photo':'Add photo';
+        }
+        name.oninput=()=>{
+          const wasKnown=known.some(o=>normal(o.name)===normal(p.name));
+          if(wasKnown&&normal(name.value)!==normal(p.name))Object.assign(p,blank());
+          p.name=name.value;
+          const match=known.find(o=>normal(o.name)===normal(p.name));
+          if(match)Object.assign(p,match);
+          redraw();
+        };
+        countries.forEach(b=>b.onclick=()=>{p.country=p.country===b.dataset.country?'':b.dataset.country;redraw()});
+        face.onclick=photo.onclick=()=>file.click();
+        file.onchange=async()=>{
+          if(!file.files[0])return;
+          pending.add(i);save.disabled=true;field.disabled=true;error.textContent='';
+          try{p.photo=await thumbnail(file.files[0]);redraw()}
+          catch{error.textContent='Choose a valid JPEG, PNG or WebP photo up to 12 MB.'}
+          finally{file.value='';pending.delete(i);field.disabled=false;save.disabled=!!pending.size}
+        };
+        remove.onclick=()=>{p.photo='';redraw()};
+        field.querySelector('.fr-clear').onclick=()=>{Object.assign(p,blank());name.value='';redraw();name.focus()};
+      });
+      get('#fr-edit').onsubmit=e=>{
+        e.preventDefault();
+        if(pending.size)return;
+        try{
+          const next={...owners};
+          const people=draft.map(p=>({...p,name:p.name.trim().replace(/\s+/g,' ')}));
+          if(people.some(p=>!p.name&&(p.photo||p.country)))throw Error('Add a name or clear the unused owner.');
+          const selected=people.filter(p=>p.name);
+          if(selected.length)next[id]=selected;
+          else if(assigned(id).length)delete next[id];
+          else throw Error('Enter a Fever owner’s name.');
+          commit(next);
+        }catch(err){error.textContent=err.message}
+      };
+    }
+    function backup(){
+      panel('Owner backup',`<p>Save names, bases and photos for all sections in one file. Keep it private. Restore it in another browser or the other dashboard edition.</p>
+        <button class="btn primary" id="fr-download">Download owner backup</button>
+        <label>Restore from a backup<input type="file" accept=".json" id="fr-file"></label><p id="fr-confirm"></p>`,
+        `<button class="btn" data-fr="close">Cancel</button><button class="btn primary" id="fr-restore" disabled>Replace owners</button>`);
+      get('#fr-download').onclick=()=>{
+        const link=document.createElement('a');
+        link.download='Fever-RACI-owners.json';
+        link.href=URL.createObjectURL(new Blob([JSON.stringify({format:'fever-raci-1',owners})],{type:'application/json'}));
+        link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      };
+      const restore=get('#fr-restore'),confirm=get('#fr-confirm');
+      get('#fr-file').onchange=async e=>{
+        const file=e.target.files[0];
+        restore.disabled=true;
+        if(!file)return;
+        try{
+          if(file.size>4000000)throw Error();
+          const parsed=JSON.parse(await file.text());
+          if(parsed.format!=='fever-raci-1')throw Error();
+          validate(parsed.owners);
+          confirm.textContent=`Replace the current register with ${Object.keys(parsed.owners).length} assigned obligations?`;
+          restore.disabled=false;restore.onclick=()=>commit(parsed.owners);
+        }catch{confirm.textContent='Invalid owner backup. Nothing has been replaced.'}
+      };
+    }
+    root.onclick=e=>{
+      const button=e.target.closest('[data-fr]');
+      if(!button)return;
+      const {fr,value}=button.dataset;
+      if(fr==='edit')return edit(value);
+      if(fr==='close')return modal.close();
+      if(fr==='guide')return guide();
+      if(fr==='backup')return backup();
+      if(fr==='section')section=value;
+      if(fr==='filter')filter=filter===value?'':value;
+      if(fr==='reset'){section='';filter='';get('input[type=search]').value=''}
+      refresh();
+    };
+    get('input[type=search]').oninput=list;
+    get('.fr-group').onchange=e=>{section=e.target.value;refresh()};
+    get('.fr-filter-owner').onchange=e=>{filter=e.target.value;refresh()};
+    refresh();
+  }
+  return {mount,validate};
+})();
+</script>
   <script>
   'use strict';
   const $=s=>document.querySelector(s);
@@ -572,11 +1046,30 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
     document.body.classList.remove('presenting');
     $('[data-do=present]').focus();
   }
-  const actions={focus:()=>detail(report.focus),health:()=>detail(-1),close:()=>dialog.close(),present:()=>show(0),next:()=>show(slide+1),back:()=>show(slide-1),print:()=>window.print(),exit};
+  function openRaci(on){
+    const target=on?'raci':'overview';
+    if(on&&!$('#raci').childElementCount)FeverRaci.mount($('#raci'));
+    $('#overview').hidden=on;
+    $('#raci').hidden=!on;
+    document.body.classList.toggle('show-raci',on);
+    document.title=on?'Contractual Obligations | Fever RACI':'Fever × Funlab | Weekly program dashboard';
+    $('.skip').href='#'+target;
+    $('#brief-nav [aria-current]')?.removeAttribute('aria-current');
+    $(`[data-do="${target}"]`).setAttribute('aria-current','page');
+    $('#foot a').href=on?'#raci':'#bar';
+    scrollTo(0,0);
+  }
+  function switchView(on){
+    if(location.protocol==='https:')history.pushState(null,'',on?'#raci':location.pathname);
+    openRaci(on);
+  }
+  if(location.hash==='#raci')openRaci(true);
+  window.addEventListener('hashchange',()=>openRaci(location.hash==='#raci'));
+  const actions={overview:()=>switchView(false),raci:()=>switchView(true),focus:()=>detail(report.focus),health:()=>detail(-1),close:()=>dialog.close(),present:()=>show(0),next:()=>show(slide+1),back:()=>show(slide-1),print:()=>window.print(),exit};
   document.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button)return;
     if(button.hasAttribute('data-stream'))detail(Number(button.dataset.stream));
-    else actions[button.dataset.do]();
+    else if(button.dataset.do)actions[button.dataset.do]();
   });
   document.addEventListener('keydown',e=>{
     if(deck.hidden||dialog.open)return;
@@ -587,14 +1080,14 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   if(location.protocol==='https:'){
     let version='';
     async function checkUpdate(){
-      if(document.hidden||dialog.open||!deck.hidden)return;
+      if(document.hidden||dialog.open||!deck.hidden||!$('#raci').hidden)return;
       try{
         const response=await fetch('./',{cache:'no-store',credentials:'omit'});
         if(!response.ok)return;
         const html=await response.text();
         const latest=new DOMParser().parseFromString(html,'text/html').querySelector('#brief');
         if(!latest||latest.textContent===$('#brief').textContent)return;
-        if(dialog.open||!deck.hidden||version)return;
+        if(dialog.open||!deck.hidden||!$('#raci').hidden||version)return;
         version='new';
         location.reload();
       }catch{/* Leave the displayed report available when offline. */}
