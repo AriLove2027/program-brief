@@ -525,14 +525,138 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   .fr-group-title{break-after:avoid}
 }
 
+  /* Program calendar */
+.pc-heading{padding-bottom:20px}
+.pc-range,.pc-switch,.pc-controls,.pc-months,.pc-filter,.pc-head,.pc-legend,.pc-tag,.pc-line{display:flex;align-items:center;gap:10px}
+.pc-range{margin-top:7px;color:#546782;font-size:14px;font-weight:500;gap:7px}
+.pc-switch{background:#e8edf6;border-radius:12px;padding:4px;gap:2px}
+.pc-switch button,.pc-months button{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:9px;color:#526483}
+.pc-switch button{font-size:14px;padding:9px 17px}
+.pc-switch [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #1e335a1c}
+.pc-controls,.pc-head,.pc-line{justify-content:space-between}
+.pc-controls{margin-bottom:20px;flex-wrap:wrap}
+.pc-months{gap:7px}
+.pc-months button{min-height:42px;padding:8px 15px;color:#475979}
+.pc-months b{font-size:12px;line-height:21px;min-width:23px;border-radius:7px;background:#e6ecf6;padding-inline:5px}
+.pc-months button:hover,.pc-switch button:hover{background:#fff;color:#165cd8}
+.pc-months [aria-pressed=true],.pc-months [aria-pressed=true]:hover{color:#fff;background:var(--blue);box-shadow:0 3px 6px #1654d221}
+.pc-months [aria-pressed=true] b{background:#ffffff30}
+.pc-filter{margin-left:auto}
+.pc-filter select{font-weight:500;color:#344866;min-height:42px}
+.pc-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(366px,29vw,407px);gap:var(--gap);align-items:start}
+.pc-layout.pc-wide{grid-template-columns:1fr}
+.pc-head{padding:20px var(--pad);align-items:baseline}
+.pc-head h2{font-size:24px;white-space:nowrap}
+.pc-legend{flex-wrap:wrap;justify-content:end;gap:8px 14px}
+.pc-tag{font-weight:600;font-size:13px;gap:7px;color:#465574}
+.pc-tag:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--event);flex:none}
+.pc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.66fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.pc-weekday{background:#f5f8fd;text-align:center;color:#586887;font-weight:650;font-size:12px;padding:10px 0;letter-spacing:.06em;text-transform:uppercase}
+.pc-day{display:flex;flex-direction:column;align-items:stretch;min-height:110px;background:white;padding:9px 7px;text-align:left;gap:7px;color:#394867}
+.pc-day:nth-child(7n),.pc-day:nth-child(7n-1),.pc-pad{background:#f9fafc;color:#8591a7}
+.pc-day time{display:inline-grid;place-items:center;width:27px;height:27px;font-size:14px;font-weight:600;border-radius:50%}
+.pc-busy time{background:#eef3ff;color:#1155cd;font-weight:700}
+.pc-busy:hover,.pc-busy:focus-visible{background:#f5f9ff;outline:2px solid #7da7f6;outline-offset:-2px}
+.pc-entries{display:grid;gap:4px}
+.pc-event{display:flex;align-items:center;justify-content:space-between;gap:3px;border-radius:5px;border-left:3px solid var(--event);background:color-mix(in srgb,var(--event) 11%,white);color:color-mix(in srgb,var(--event) 76%,black);font-size:12px;font-weight:550;padding:5px 7px}
+.pc-event b{font-weight:750}
+.pc-side{position:sticky;top:14px}
+.pc-banner{position:relative;isolation:isolate;padding:23px var(--pad);background:radial-gradient(ellipse 75% 170% at 96% 107%,#5443ed,transparent 78%),linear-gradient(115deg,#0a1c43,#15338e);color:#fff}
+.pc-art{position:absolute;right:0;top:50%;width:35%;transform:translateY(-50%);z-index:-1}
+.pc-banner .pc-tag{color:#edf2ff}
+.pc-banner .pc-tag:before{background:color-mix(in srgb,var(--event) 48%,white)}
+.pc-banner h2{font-size:24px;margin:11px 0 7px;max-width:70%;text-wrap:balance}
+.pc-banner p{color:#dbe6ff;font-size:14px}
+.pc-side table{width:100%;border-spacing:0;text-align:center;font-size:13px;table-layout:fixed}
+.pc-side th:first-child{text-align:left;width:26%;padding-left:16px}
+.pc-side thead{color:#60718b;background:#f7f9fd;font-size:12px}
+.pc-side th,.pc-side td{padding:10px 1px;border-bottom:1px solid #e9edf6}
+.pc-side button{padding:7px 2px;min-width:93%;border-radius:7px;color:#39506e;white-space:nowrap;font-weight:550}
+.pc-side button span{font-size:.88em;font-weight:450}
+.pc-side button .pc-exception{font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.pc-side .pc-current{background:#efeaff;color:#5f31b7;font-weight:700}
+.pc-side button:hover{text-decoration:underline;background:#e8efff;color:var(--blue)}
+.pc-tbc{color:#855400;font-weight:600}
+.pc-foot,.pc-empty{padding:15px var(--pad);color:var(--muted);font-size:13px}
+.pc-empty{text-align:center}
+.pc-mobile{display:none}
+.pc-agenda h2{padding:18px var(--pad);color:#142958;background:#f1f5ff;border-bottom:1px solid var(--line)}
+.pc-date-group h3{font-size:14px;letter-spacing:0;color:#50627c;padding:17px var(--pad) 4px}
+.pc-date-group{border-bottom:1px solid var(--line)}
+.pc-line{margin:13px var(--pad);padding:3px 0 3px 12px;border-left:3px solid var(--event);font-size:15px}
+.pc-line small{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pc-line .pc-tag{font-weight:450}
+.pc-line strong{color:color-mix(in srgb,var(--event) 75%,black);background:color-mix(in srgb,var(--event) 10%,white);white-space:nowrap;padding:5px 10px;font-size:13px;border-radius:7px}
+.pc-day-list{padding-block:6px}
+@media(max-width:1220px){
+  .pc-day{padding-inline:4px}
+  .pc-event{font-size:11px;padding-inline:4px}
+}
+@media(max-width:1120px){
+  .pc-layout{grid-template-columns:1fr}
+  .pc-side{position:static}
+  .pc-banner h2{max-width:80%}
+  .pc-art{max-width:145px}
+  .pc-side table{font-size:15px}
+  .pc-months button{padding-inline:10px}
+}
+@media(max-width:850px){
+  .pc-months{width:100%;justify-content:space-between;gap:4px}
+  .pc-filter{width:100%}
+  .pc-filter select{flex:1}
+  .pc-day{min-height:90px}
+}
+@media(max-width:720px){
+  .pc-heading{gap:16px}
+  .pc-switch button{font-size:13px;padding:8px 12px}
+  .pc-months button{flex:1;padding:8px 0;flex-direction:column;gap:4px;font-size:14px}
+  .pc-months button>span span{display:none}
+  .pc-months b{font-size:11px;line-height:18px}
+  .pc-controls{margin-bottom:14px}
+  .pc-head{flex-wrap:wrap;gap:8px;padding-block:15px}
+  .pc-legend{justify-content:start}
+  .pc-head h2,.pc-banner h2{font-size:21px}
+  .pc-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .pc-weekday{font-size:10px}
+  .pc-day{min-height:58px;padding:6px 1px;align-items:center;gap:5px}
+  .pc-entries{display:flex;align-items:center;justify-content:center;gap:2px}
+  .pc-event{font-size:0;width:6px;height:6px;padding:0;border:0;background:var(--event)}
+  .pc-entries small{font-size:0}
+  .pc-entries small:after{content:'+';font-size:10px}
+  .pc-mobile{display:block}
+  .pc-side table{font-size:12px}
+  .pc-side th:first-child{padding-left:8px;width:28%}
+  .pc-side th,.pc-side td{padding-block:6px}
+  .pc-side thead{font-size:11px}
+  .pc-line{font-size:14px;padding-left:9px}
+  .pc-line strong,.pc-tag{font-size:12px}
+  .pc-line strong{padding:4px 6px}
+}
+@media(max-width:380px){
+  .pc-side button span{display:block}
+  .pc-side th:first-child{font-size:11px}
+}
+@media print{
+  .pc-switch,.pc-controls{display:none}
+  .pc-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:15px}
+  .pc-side{position:static}
+  .pc-day{min-height:72px;padding:3px}
+  .pc-event{padding:3px;font-size:10px}
+  .pc-heading,.pc-head{padding-block:9px}
+  .pc-side td,.pc-side th{padding-block:6px}
+  .pc-main{break-inside:auto;overflow:visible}
+  .pc-date-group{break-inside:avoid}
+  .pc-agenda h2{break-after:avoid}
+}
+
   .program-name{font-size:14px;color:var(--muted);margin-left:8px;border-left:1px solid #d1d9e8;padding:4px 0 4px 20px}
   .top{justify-content:space-between}
   .top .tools{gap:20px}
   .top .tools .text{color:#40516e}
   #brief-nav{display:flex;gap:24px;align-self:stretch}
   #brief-nav [aria-current]{color:var(--blue)}
-  body.show-raci .top [data-do=present]{display:none}
-  body.show-raci .top .print{display:inline-flex}
+  body:has(#overview[hidden]) .top [data-do=present]{display:none}
+  body:has(#overview[hidden]) .top .print{display:inline-flex}
   @media(max-width:1100px){.top .program-name{display:none}}
   @media(max-width:970px){
     #brief-nav{display:flex;order:3;width:100%;gap:24px;justify-content:start}
@@ -606,6 +730,7 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
       <div class="inline"><span class="brand" aria-label="Fever and Funlab"><b>fever</b><span>×</span><strong>FUNLAB</strong></span><b class="program-name">Weekly program brief</b></div>
       <nav id="brief-nav" aria-label="Dashboard views">
         <button data-do="overview" aria-current="page">Overview</button>
+        <button data-do="calendar">Calendar</button>
         <button data-do="raci" title="Contractual Obligations | Fever RACI">Fever RACI</button>
       </nav>
       <div class="tools">
@@ -707,6 +832,7 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
     </div>
     <noscript>Enable JavaScript to view this dashboard.</noscript>
   </main>
+  <main id="calendar" class="wrap" tabindex="-1" hidden></main>
   <main id="raci" class="wrap" tabindex="-1" hidden></main>
   <footer id="foot"><div class="wrap"><span>Fever × Funlab · Weekly program update</span><a href="#bar" class="text">Back to top ↑</a></div></footer>
   <section id="deck" hidden aria-label="Meeting presentation"></section>
@@ -1139,6 +1265,171 @@ const FeverRaci=(()=>{
   return {mount,validate};
 })();
 </script>
+  <script id="calendar-data" type="application/json">{"start":"2027-01-04","end":"2027-05-07","categories":{"external":{"label":"External Meetings","colour":"#7042CE"}},"reviews":{"category":"external","title":"Hypercare Service Review","regions":{"VIC":["2027-02-08","2027-02-15","2027-02-22"],"NSW":["2027-02-15","2027-02-22","2027-03-01"],"WA":["2027-02-22","2027-03-01","2027-03-08"],"QLD":["2027-03-01","2027-03-08","2027-03-15"],"NZ":["2027-03-08","2027-03-15","2027-03-22"],"USA":["2027-03-30","2027-04-05","2027-04-12"],"Full Deployment":[null,null,null]}},"events":[]}</script>
+  <script>// Use UTC throughout: a venue's meeting day must not move with the viewer's timezone.
+const ProgramCalendar=(()=>{
+  const source=JSON.parse(document.getElementById('calendar-data').textContent);
+  const stamp=d=>new Date(d).toISOString().slice(0,10);
+  const fmt=(d,options)=>new Intl.DateTimeFormat('en-AU',{...options,timeZone:'UTC'}).format(new Date(d));
+  const short=d=>fmt(d,{day:'numeric',month:'short'});
+  const weekday=d=>fmt(d,{weekday:'short'});
+  const monthName=m=>fmt(m+'-01',{month:'long'});
+  const full=d=>fmt(d,{dateStyle:'full'});
+  const safe=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon=path=>`<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+  const book=icon('M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 15h2m3 0h2');
+  const close=icon('M6 6l12 12M6 18 18 6');
+  const list=icon('M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11');
+  const artwork=`<svg class="pc-art" aria-hidden="true" viewBox="0 0 150 130">
+    <g fill="none" stroke="#a1caff" opacity=".36"><circle cx="103" cy="65" r="50"/><circle cx="103" cy="65" r="61" stroke-dasharray="2 5"/><path d="M0 112 Q96 103 150 9"/></g>
+    <g transform="translate(101 65) rotate(12)">
+      <rect x="-33" y="-23" width="68" height="61" rx="10" fill="#778dff"/>
+      <rect x="-34" y="-29" width="68" height="61" rx="10" fill="#f7fbff"/>
+      <path d="M-34-8v-11q0-10 10-10h48q10 0 10 10v11" fill="#ac92ff"/>
+      <path d="M-17-34v14M17-34v14" stroke="#c6f8ff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-13 10l9 9L13 2" fill="none" stroke="#5536c7" stroke-linecap="round" stroke-width="6"/>
+    </g>
+    <path fill="#84fbfa" d="m38 35 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM126 98l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  </svg>`;
+
+  function mount(root,config=source){
+    const {start,end,categories,reviews}=config;
+    const days=[];
+    for(let t=Date.parse(start);t<=Date.parse(end);t+=86400000)days.push(stamp(t));
+    const months=[...new Set(days.map(d=>d.slice(0,7)))];
+    const series=Object.entries(reviews.regions).flatMap(([region,dates])=>dates.map((date,i)=>({
+      date,region,category:reviews.category,title:`${reviews.title} - ${region}`,review:i+1
+    })));
+    const events=[...series,...config.events].sort((a,b)=>(a.date||'z').localeCompare(b.date||'z'));
+    const groups=Object.entries(categories);
+    const regions=[...new Set(events.map(e=>e.region).filter(Boolean))];
+    const monthOf=e=>e.date?.slice(0,7);
+    const colour=e=>`style="--event:${categories[e.category].colour}"`;
+    const tag=e=>`<span class="pc-tag" ${colour(e)}>${safe(categories[e.category].label)}</span>`;
+    const title=e=>safe(e.title)+(e.review?` · Review ${e.review}`:'');
+    const get=s=>root.querySelector(s);
+    let month=monthOf(events.find(e=>e.date)||{})||months[0],mode='month',category='',region='';
+    const filtered=()=>events.filter(e=>(!category||e.category===category)&&(!region||e.region===region));
+    const options=values=>values.map(v=>`<option>${safe(v)}</option>`).join('');
+    root.innerHTML=`
+      <div class="heading pc-heading">
+        <div><h1>Program calendar</h1><div class="pc-range">${book} ${short(start)} – ${short(end)} ${end.slice(0,4)}</div></div>
+        <div class="pc-switch" role="group" aria-label="Calendar view">
+          <button data-mode="month">${book} Month</button><button data-mode="agenda">${list} Agenda</button>
+        </div>
+      </div>
+      <div class="pc-controls">
+        <div class="pc-months" role="group" aria-label="Choose month"></div>
+        <div class="pc-filter">
+          ${groups.length>1?`<select aria-label="Category"><option value="">All categories</option>${groups.map(([k,c])=>`<option value="${safe(k)}">${safe(c.label)}</option>`).join('')}</select>`:''}
+          <select aria-label="Region"><option value="">All regions</option>${options(regions)}</select>
+        </div>
+      </div>
+      <div class="pc-layout">
+        <section class="pc-main card" aria-label="Calendar dates"></section>
+        <aside class="pc-side card" aria-label="Review schedule"></aside>
+      </div>
+      <dialog aria-labelledby="pc-day-title" class="pc-dialog"></dialog>`;
+    const dialog=get('dialog');
+
+    function eventLine(e){
+      return `<div class="pc-line" ${colour(e)}>
+        <span><b>${safe(e.title)}</b><small>${tag(e)}${!e.review&&e.region?' · '+safe(e.region):''}</small></span>
+        ${e.review?`<strong>Review ${e.review}</strong>`:''}
+      </div>`;
+    }
+    function agenda(items){
+      return [...new Set(items.map(e=>e.date))].map(date=>`<section class="pc-date-group">
+        <h3>${date?fmt(date,{weekday:'long',day:'numeric',month:'long'}):'Dates to confirm'}</h3>
+        ${items.filter(e=>e.date===date).map(eventLine).join('')}</section>`).join('');
+    }
+    function grid(dates,items){
+      const blanks=(new Date(dates[0]).getUTCDay()+6)%7;
+      const headings=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="pc-weekday">${d}</div>`).join('');
+      const cells=dates.map(d=>{
+        const same=items.filter(e=>e.date===d);
+        const day=`<time datetime="${d}">${Number(d.slice(-2))}</time>`;
+        if(!same.length)return `<div class="pc-day">${day}</div>`;
+        const entries=same.slice(0,3).map(e=>`<span class="pc-event" ${colour(e)}>${e.review?
+          `<b>${safe(e.region)}</b><span>Review ${e.review}</span>`:safe(e.short||e.title)}</span>`).join('');
+        const text=same.map(title).join('; ');
+        return `<button class="pc-day pc-busy" data-day="${d}" title="${text}" aria-label="${full(d)}: ${text}">
+          ${day}<span class="pc-entries">${entries}${same.length>3?`<small>+${same.length-3} more</small>`:''}</span></button>`;
+      }).join('');
+      const pad=n=>'<div class="pc-pad" aria-hidden="true"></div>'.repeat(n);
+      return `<div class="pc-grid">${headings}${pad(blanks)}${cells}${pad((7-(blanks+dates.length)%7)%7)}</div>`;
+    }
+    function schedule(){
+      const side=get('.pc-side');
+      const hide=category&&category!==reviews.category||region&&!Object.hasOwn(reviews.regions,region);
+      side.hidden=!!hide;
+      get('.pc-layout').classList.toggle('pc-wide',!!hide);
+      if(hide)return;
+      const meetings=series.filter(e=>!region||region===e.region);
+      const pending=meetings.filter(e=>!e.date).length;
+      const rows=Object.keys(reviews.regions).filter(r=>!region||r===region).map(r=>{
+        const dates=meetings.filter(e=>e.region===r);
+        return `<tr><th scope="row">${safe(r)}</th>${dates.map(e=>`<td>${e.date?
+          `<button data-day="${e.date}" aria-label="${title(e)}, ${full(e.date)}" class="${monthOf(e)===month&&mode==='month'?'pc-current':''}"><span class="${weekday(e.date)==='Mon'?'':'pc-exception'}">${weekday(e.date)}</span> ${short(e.date)}</button>`:
+          '<span class="pc-tbc">TBC</span>'}</td>`).join('')}</tr>`;
+      }).join('');
+      side.innerHTML=`<div class="pc-banner">${artwork}${tag(reviews)}<h2>${safe(reviews.title)}</h2>
+        <p>${meetings.length-pending} scheduled${pending?' · '+pending+' to confirm':''}</p></div>
+        <table aria-label="Hypercare service reviews by region"><thead><tr><th scope="col">Region</th>
+          ${[1,2,3].map(i=>`<th scope="col">Review ${i}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+        <p class="pc-foot">${pending?'TBC = date to be confirmed. ':''}${pending<meetings.length?'Select a date to see the day’s meetings.':''}</p>`;
+    }
+    function render(){
+      const matches=filtered();
+      const inMonth=m=>matches.filter(e=>monthOf(e)===m);
+      root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+      get('.pc-months').hidden=mode!=='month';
+      get('.pc-months').innerHTML=months.map(m=>`<button data-month="${m}" aria-pressed="${month===m}" aria-label="${monthName(m)}: ${inMonth(m).length} events">
+        <span>${monthName(m).slice(0,3)}<span>${monthName(m).slice(3)}</span></span><b>${inMonth(m).length}</b></button>`).join('');
+      const main=get('.pc-main');
+      const mTitle=m=>`${monthName(m)} ${m.slice(0,4)}`;
+      const none='<p class="pc-empty">No events scheduled this month.</p>';
+      if(mode==='agenda'){
+        main.innerHTML=months.map(m=>`<section class="pc-agenda"><h2>${mTitle(m)}</h2>${agenda(inMonth(m))||none}</section>`).join('')+
+          agenda(matches.filter(e=>!e.date));
+      }else{
+        const dates=days.filter(d=>d.startsWith(month));
+        const items=inMonth(month);
+        const legend=groups.filter(([key])=>!category||key===category).map(([key])=>tag({category:key})).join('');
+        const undatedOnly=matches.length&&!matches.some(e=>e.date);
+        main.innerHTML=`${undatedOnly?agenda(matches):''}<div class="pc-head"><h2 aria-live="polite">${mTitle(month)}</h2><div class="pc-legend">${legend}</div></div>
+          ${grid(dates,items)}${!items.length&&!undatedOnly?none:''}<div class="pc-mobile">${agenda(items)}</div>`;
+      }
+      schedule();
+    }
+    root.onclick=e=>{
+      const button=e.target.closest('button');
+      if(!button)return;
+      const {mode:nextMode,month:nextMonth,day}=button.dataset;
+      if(button.hasAttribute('data-close'))return dialog.close();
+      if(day){
+        dialog.innerHTML=`<div class="dialogtop"><h2 id="pc-day-title">${full(day)}</h2><button class="btn square" aria-label="Close" data-close>${close}</button></div>
+          <div class="pc-day-list">${filtered().filter(v=>v.date===day).map(eventLine).join('')}</div>`;
+        dialog.showModal();
+        return;
+      }
+      if(nextMode)mode=nextMode;
+      if(nextMonth)month=nextMonth;
+      render();
+      if(nextMonth)get(`[data-month="${month}"]`).focus({preventScroll:true});
+    };
+    root.onchange=()=>{
+      region=get('[aria-label="Region"]').value;
+      category=get('[aria-label="Category"]')?.value||'';
+      const withDates=filtered().filter(e=>e.date);
+      if(withDates.length&&!withDates.some(e=>monthOf(e)===month))month=monthOf(withDates[0]);
+      render();
+    };
+    render();
+  }
+  return {mount};
+})();
+</script>
   <script>
   'use strict';
   const $=s=>document.querySelector(s);
@@ -1215,29 +1506,34 @@ const FeverRaci=(()=>{
     document.body.classList.remove('presenting');
     $('[data-do=present]').focus();
   }
-  function openRaci(on){
-    const target=on?'raci':'overview';
-    if(on&&!$('#raci').childElementCount)FeverRaci.mount($('#raci'));
-    $('#overview').hidden=on;
-    $('#raci').hidden=!on;
-    document.body.classList.toggle('show-raci',on);
-    document.title=on?'Contractual Obligations | Fever RACI':'Fever × Funlab | Weekly program dashboard';
+  const views={overview:'Fever × Funlab | Weekly program dashboard',calendar:'Program calendar | Fever × Funlab',raci:'Contractual Obligations | Fever RACI'};
+  function openView(target){
+    if(target==='raci'&&!$('#raci').childElementCount)FeverRaci.mount($('#raci'));
+    if(target==='calendar'&&!$('#calendar').childElementCount)ProgramCalendar.mount($('#calendar'));
+    for(const id of Object.keys(views))$('#'+id).hidden=id!==target;
+    document.title=views[target];
     $('.skip').href='#'+target;
     $('#brief-nav [aria-current]')?.removeAttribute('aria-current');
     $(`[data-do="${target}"]`).setAttribute('aria-current','page');
-    $('#foot a').href=on?'#raci':'#bar';
+    $('#foot a').href=target==='overview'?'#bar':'#'+target;
     scrollTo(0,0);
   }
-  function switchView(on){
-    if(location.protocol==='https:')history.pushState(null,'',on?'#raci':location.pathname);
-    openRaci(on);
+  function switchView(target){
+    if(location.protocol==='https:')history.pushState(null,'',target==='overview'?location.pathname:'#'+target);
+    openView(target);
   }
-  if(location.hash==='#raci')openRaci(true);
-  window.addEventListener('hashchange',()=>openRaci(location.hash==='#raci'));
-  const actions={overview:()=>switchView(false),raci:()=>switchView(true),focus:()=>detail(report.focus),health:()=>detail(-1),close:()=>dialog.close(),present:()=>show(0),next:()=>show(slide+1),back:()=>show(slide-1),print:()=>window.print(),exit};
+  function followHash(){
+    const target=location.hash.slice(1);
+    if(Object.hasOwn(views,target))openView(target);
+    else if($('#overview').hidden)openView('overview');
+  }
+  followHash();
+  window.addEventListener('hashchange',followHash);
+  const actions={focus:()=>detail(report.focus),health:()=>detail(-1),close:()=>dialog.close(),present:()=>show(0),next:()=>show(slide+1),back:()=>show(slide-1),print:()=>window.print(),exit};
   document.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button)return;
-    if(button.hasAttribute('data-stream'))detail(Number(button.dataset.stream));
+    if(button.closest('#brief-nav'))switchView(button.dataset.do);
+    else if(button.hasAttribute('data-stream'))detail(Number(button.dataset.stream));
     else if(button.dataset.do)actions[button.dataset.do]();
   });
   document.addEventListener('keydown',e=>{
@@ -1249,14 +1545,14 @@ const FeverRaci=(()=>{
   if(location.protocol==='https:'){
     let version='';
     async function checkUpdate(){
-      if(document.hidden||dialog.open||!deck.hidden||!$('#raci').hidden)return;
+      if(document.hidden||document.querySelector('dialog[open]')||!deck.hidden||!$('#raci').hidden)return;
       try{
         const response=await fetch('./',{cache:'no-store',credentials:'omit'});
         if(!response.ok)return;
         const html=await response.text();
-        const latest=new DOMParser().parseFromString(html,'text/html').querySelector('#brief');
-        if(!latest||latest.textContent===$('#brief').textContent)return;
-        if(dialog.open||!deck.hidden||!$('#raci').hidden||version)return;
+        const latest=new DOMParser().parseFromString(html,'text/html');
+        if(!['#brief','#calendar-data'].some(id=>latest.querySelector(id)&&latest.querySelector(id).textContent!==$(id).textContent))return;
+        if(document.querySelector('dialog[open]')||!deck.hidden||!$('#raci').hidden||version)return;
         version='new';
         location.reload();
       }catch{/* Leave the displayed report available when offline. */}
