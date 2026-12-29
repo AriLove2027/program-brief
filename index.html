@@ -598,11 +598,10 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 .pc-week:hover{background:#efecff}
 .pc-week:focus-visible{outline-offset:-3px}
 .pc-disclaimer{border-top:1px solid var(--line);padding:14px var(--pad);color:var(--muted);font-size:14px}
-.pc-action{display:flex;align-items:center;gap:10px;padding:12px var(--pad);background:#fff2e9;border-top:1px solid #ffdacc;color:#633522;font-size:14px}
-.pc-action b{white-space:nowrap;color:#a03216}
-.pc-action svg{color:#ce391b;fill:#ff704c44}
+.pc-action{display:flex;align-items:center;gap:10px;padding:12px var(--pad);background:color-mix(in srgb,var(--event) 8%,white);border-top:1px solid color-mix(in srgb,var(--event) 24%,white);color:color-mix(in srgb,var(--event) 35%,#102234);font-size:14px}
+.pc-action b{white-space:nowrap;color:color-mix(in srgb,var(--event) 53%,black)}
+.pc-action svg{margin-top:2px;color:color-mix(in srgb,var(--event) 70%,black);fill:color-mix(in srgb,var(--event) 22%,transparent)}
 .pc-dialog .pc-action{align-items:start;flex-wrap:wrap;gap:5px 8px}
-.pc-action svg{margin-top:2px}
 .pc-cadences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 .pc-cadences article{padding:var(--pad);border-bottom:1px solid var(--line)}
 .pc-cadences article:nth-child(odd){border-right:1px solid var(--line)}
@@ -632,13 +631,14 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 .pc-entries{display:grid;gap:4px}
 .pc-event{position:relative;display:grid;line-height:1.32;border-radius:7px;border-left:3px solid var(--event);background:color-mix(in srgb,var(--event) 10%,white);color:color-mix(in srgb,var(--event) 69%,#0b1233);font-size:12px;font-weight:500;padding:5px 8px}
 .pc-event b{font-size:1.1em;font-weight:700;letter-spacing:-.01em}
-.pc-rollout.pc-event{border-color:#cf371b;background:linear-gradient(115deg,color-mix(in srgb,var(--event) 53%,white),#ffcb85);color:#501e14}
+.pc-rollout{--rollout-ink:color-mix(in srgb,var(--event) 33%,black)}
+.pc-rollout.pc-event{border-color:color-mix(in srgb,var(--event) 72%,black);background:linear-gradient(115deg,color-mix(in srgb,var(--event) 58%,white),color-mix(in srgb,var(--event) 30%,#edffbe));color:var(--rollout-ink)}
 .pc-rollout.pc-event b{display:flex;align-items:center;gap:4px}
 .pc-rollout.pc-event svg{width:13px;height:13px;fill:currentColor}
-.pc-rollout.pc-option{border:1.5px dashed #cc4018;background:#fff1e5;color:#862c10}
+.pc-rollout.pc-option{border:1.5px dashed color-mix(in srgb,var(--event) 72%,black);background:color-mix(in srgb,var(--event) 9%,white)}
 .pc-rollout.pc-option>span{font-weight:650}
-.pc-rollout.pc-line{background:#fff3ec;padding:10px 12px;border-radius:0 9px 9px 0}
-.pc-rollout.pc-line strong{background:#ffdcc6;color:#862c10}
+.pc-rollout.pc-line{background:color-mix(in srgb,var(--event) 7%,white);padding:10px 12px;border-radius:0 9px 9px 0}
+.pc-rollout.pc-line strong{background:color-mix(in srgb,var(--event) 18%,white);color:var(--rollout-ink)}
 @media(min-width:1320px){
   .pc-event{padding-right:19px;mask-image:radial-gradient(circle at right center,transparent 4px,black 4.6px)}
   .pc-event:after{content:"";position:absolute;right:12px;top:5px;bottom:5px;border-left:1px dashed color-mix(in srgb,var(--event) 34%,white)}
@@ -1451,7 +1451,7 @@ const FeverRaci=(()=>{
   <path d="M712 220Q718 190 700 175L729 190 728 151 747 184 766 171 760 186Q789 154 793 133L807 178 834 151 828 171 851 154V220" fill="#0f1240"/>
 </svg>
 </template>
-  <script id="calendar-data" type="application/json">{"start":"2027-01-04","end":"2027-12-31","categories":{"external":{"label":"External Meetings","colour":"#7042CE"},"rollout":{"label":"Global Rollout","colour":"#FF583D"}},"reviews":{"category":"external","title":"Hypercare Service Review","cadence":"Weekly during Hypercare","detail":"At least two weeks from each venue’s go-live and again from full deployment. Full Deployment dates are tentative.","tentativeRegions":["Full Deployment"],"regions":{"VIC":["2027-02-08","2027-02-15","2027-02-22"],"NSW":["2027-02-15","2027-02-22","2027-03-01"],"WA":["2027-02-22","2027-03-01","2027-03-08"],"QLD":["2027-03-01","2027-03-08","2027-03-15"],"NZ":["2027-03-08","2027-03-15","2027-03-22"],"USA":["2027-03-30","2027-04-05","2027-04-12"],"Full Deployment":["2027-03-30","2027-04-05","2027-04-12"]}},"forums":[{"category":"external","title":"Strategic Steering Committee","cadence":"Quarterly","detail":"The third-quarter meeting week is still to be agreed.","weeks":["2027-01-18","2027-04-19","2027-10-18"]},{"category":"external","title":"Operational Review Meetings","short":"Operational review","cadence":"Monthly review · fortnightly follow-up","detail":"Second Wednesday of each month, then two weeks later. A fifth Wednesday is skipped to keep the next review in week two.","wednesdays":[2,4]},{"category":"external","title":"Annual Strategic Review","cadence":"Annually","weeks":["2027-09-27"]},{"category":"external","title":"Payment Processing Service Fee Review","cadence":"Quarterly through October 2027","weeks":["2027-01-18","2027-04-19","2027-07-19","2027-10-18"]},{"category":"external","title":"Executive Offsite Session","cadence":"Annually · additional sessions as required","weeks":["2027-06-21"]},{"category":"external","title":"Management Meetings (Service Levels)","cadence":"On request","detail":"No fixed frequency. The parties meet as reasonably requested. The three weeks shown are proposals only.","weeks":["2027-03-01","2027-03-22","2027-04-12"]}],"decisions":{"vic-launch":"Confirm whether all VIC venues go live on 2 February or 4 February, or split the venues evenly across both dates."},"events":[{"category":"rollout","date":"2027-02-01","region":"VIC","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-02","region":"VIC","title":"Go-Live","decision":"vic-launch"},{"category":"rollout","date":"2027-02-04","region":"VIC","title":"Go-Live","decision":"vic-launch"},{"category":"rollout","date":"2027-02-09","region":"NSW","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-10","region":"NSW","title":"Go-Live"},{"category":"rollout","date":"2027-02-23","region":"QLD","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-24","region":"QLD","title":"Go-Live"},{"category":"rollout","date":"2027-03-02","region":"NZ","title":"Funstoppable Event"},{"category":"rollout","date":"2027-03-03","region":"NZ","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"CO","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"TX","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"CA","title":"Go-Live"}]}</script>
+  <script id="calendar-data" type="application/json">{"start":"2027-01-04","end":"2027-12-31","categories":{"external":{"label":"External Meetings","colour":"#7042CE"},"rollout":{"label":"Global Rollout","colour":"#00A653"}},"reviews":{"category":"external","title":"Hypercare Service Review","cadence":"Weekly during Hypercare","detail":"At least two weeks from each venue’s go-live and again from full deployment. Full Deployment dates are tentative.","tentativeRegions":["Full Deployment"],"regions":{"VIC":["2027-02-08","2027-02-15","2027-02-22"],"NSW":["2027-02-15","2027-02-22","2027-03-01"],"WA":["2027-02-22","2027-03-01","2027-03-08"],"QLD":["2027-03-01","2027-03-08","2027-03-15"],"NZ":["2027-03-08","2027-03-15","2027-03-22"],"USA":["2027-03-30","2027-04-05","2027-04-12"],"Full Deployment":["2027-03-30","2027-04-05","2027-04-12"]}},"forums":[{"category":"external","title":"Strategic Steering Committee","cadence":"Quarterly","detail":"The third-quarter meeting week is still to be agreed.","weeks":["2027-01-18","2027-04-19","2027-10-18"]},{"category":"external","title":"Operational Review Meetings","short":"Operational review","cadence":"Monthly review · fortnightly follow-up","detail":"Second Wednesday of each month, then two weeks later. A fifth Wednesday is skipped to keep the next review in week two.","wednesdays":[2,4]},{"category":"external","title":"Annual Strategic Review","cadence":"Annually","weeks":["2027-09-27"]},{"category":"external","title":"Payment Processing Service Fee Review","cadence":"Quarterly through October 2027","weeks":["2027-01-18","2027-04-19","2027-07-19","2027-10-18"]},{"category":"external","title":"Executive Offsite Session","cadence":"Annually · additional sessions as required","weeks":["2027-06-21"]},{"category":"external","title":"Management Meetings (Service Levels)","cadence":"On request","detail":"No fixed frequency. The parties meet as reasonably requested. The three weeks shown are proposals only.","weeks":["2027-03-01","2027-03-22","2027-04-12"]}],"decisions":{"vic-launch":"Confirm whether all VIC venues go live on 2 February or 4 February, or split the venues evenly across both dates."},"events":[{"category":"rollout","date":"2027-02-01","region":"VIC","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-02","region":"VIC","title":"Go-Live","decision":"vic-launch"},{"category":"rollout","date":"2027-02-04","region":"VIC","title":"Go-Live","decision":"vic-launch"},{"category":"rollout","date":"2027-02-09","region":"NSW","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-10","region":"NSW","title":"Go-Live"},{"category":"rollout","date":"2027-02-23","region":"QLD","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-24","region":"QLD","title":"Go-Live"},{"category":"rollout","date":"2027-03-02","region":"NZ","title":"Funstoppable Event"},{"category":"rollout","date":"2027-03-03","region":"NZ","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"CO","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"TX","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"CA","title":"Go-Live"}]}</script>
   <script>// Use UTC throughout: a venue's meeting day must not move with the viewer's timezone.
 const ProgramCalendar=(()=>{
   const source=JSON.parse(document.getElementById('calendar-data').textContent);
@@ -1559,8 +1559,8 @@ const ProgramCalendar=(()=>{
     };
 
     function decisionNote(items){
-      const keys=[...new Set(items.map(e=>e.decision).filter(Boolean))];
-      return keys.map(key=>`<div class="pc-action">${flag}<b>Decision needed</b><span>${safe(config.decisions[key])}</span></div>`).join('');
+      const decisions=new Map(items.filter(e=>e.decision).map(e=>[e.decision,e]));
+      return [...decisions].map(([key,e])=>`<div class="pc-action" ${colour(e)}>${flag}<b>Decision needed</b><span>${safe(config.decisions[key])}</span></div>`).join('');
     }
     function eventLine(e){
       const rollout=e.category==='rollout';
