@@ -848,6 +848,73 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   .pc-agenda h2{break-after:avoid}
 }
 
+  /* Decision register and meeting workspace */
+#decisions .section{flex-wrap:wrap}
+#decisions #decision-count{width:auto;padding-inline:8px;white-space:nowrap}
+#add-decision{margin-left:auto;color:var(--blue);background:#f5f8ff;border-color:#cfdbff}
+#add-decision:hover{background:#e9efff}
+#add-decision:disabled{background:white;color:var(--muted);border-color:var(--line)}
+#decided summary{cursor:pointer;padding:15px var(--pad);border-top:1px solid var(--line);color:var(--muted);font-weight:600}
+.row.dc-row{grid-template-columns:26px minmax(0,1fr) 88px minmax(90px,17%) 16px;gap:12px}
+.dc-row>small{text-align:end}
+.dc-row:focus-visible{outline-offset:-3px}
+#decision-editor{width:min(960px,95vw)}
+#decision-editor .dialogtop{border-top:4px solid transparent;border-image:var(--beam) 1}
+#decision-editor .dialogfoot .error{width:100%}
+.dialogbody.dc-body{grid-template-columns:1.1fr 1fr;gap:0;padding:0}
+.dc-content,.dc-fields{min-width:0}
+.dc-body>div{padding:var(--pad)}
+.dc-body>.dc-fields{background:#f7f9ff;border-left:1px solid var(--line)}
+.dc-content [data-edit]{float:right;padding:7px 0 7px 10px}
+.dc-summary .inline{margin-bottom:8px}
+.dc-summary .eyebrow{margin:21px 0 8px}
+.dc-summary h3{margin-bottom:12px}
+.dc-edit,.dc-fields{display:grid;gap:15px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.dc-edit label,.dc-fields label{min-width:0;grid-template-columns:minmax(0,1fr)}
+.dc-edit input,.dc-edit select,.dc-fields textarea,.dc-edit textarea{width:100%}
+.dc-edit [name=title]{font-size:17px;font-weight:600;min-height:65px}
+.dialogbody .dc-done{display:flex;align-items:center;gap:8px;margin-top:20px;cursor:pointer}
+.dc-done input{margin:0;accent-color:var(--blue);width:17px;height:17px}
+.dc-fields fieldset{min-width:0;border:none;padding:0;margin:0}
+.dc-fields legend{font-weight:600;font-size:13px;margin-bottom:8px;padding:0}
+.dc-priorities{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dc-priorities label{position:relative;cursor:pointer;border-radius:10px}
+.dc-priorities input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.dc-priorities span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:inherit;border:2px solid transparent}
+.dc-priorities span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.dc-priorities input:checked+span{border-color:currentColor}
+.dc-priorities input:checked+span:before{background:transparent;border:solid currentColor;border-width:0 2px 2px 0;border-radius:0;width:4px;height:9px;transform:rotate(45deg) translateY(-1px)}
+.dc-priorities input:focus-visible+span{outline:3px solid #479aff;outline-offset:2px}
+.dc-priorities label:hover{box-shadow:inset 0 0 0 1px var(--dot)}
+.dc-link{display:grid;grid-template-columns:18px minmax(0,1fr) 36px;align-items:center;gap:6px}
+.dc-link+.dc-link{margin-top:7px}
+.dc-link>span{font-size:13px;color:var(--muted);text-align:center}
+.dc-link a{display:grid;place-items:center;border-radius:9px;font-size:20px;min-height:36px;background:#e6edff}
+.dc-link a:not([href]){background:transparent;color:#98a5bc}
+.dc-link a[href]:hover{background:#d7e2ff;text-decoration:none}
+@media(max-width:850px){
+  .dialogbody.dc-body{grid-template-columns:minmax(0,1fr)}
+  #decision-editor{width:min(570px,95vw)}
+  .dc-body>.dc-fields{border-left:none;border-top:1px solid var(--line)}
+  #decision-editor .dialogfoot{padding-block:10px;gap:6px}
+  #decision-editor .dialogfoot .tools{margin-left:auto}
+}
+@media(max-width:720px){
+  .row.dc-row{grid-template-columns:22px minmax(0,1fr) 16px;gap:6px 8px}
+  .dc-row>.rag{grid-area:2/2}
+  .dc-row>small{grid-area:2/2;margin:0 0 0 84px}
+  .dc-row>svg{grid-area:1/3}
+}
+@media(max-width:440px){
+  #add-decision{width:100%}
+  .dc-priorities{grid-template-columns:repeat(2,1fr)}
+  #decision-editor .dialogfoot small{font-size:12px}
+}
+@media print{
+  #decision-editor,#decision-message,#decided{display:none!important}
+  #decisions{break-inside:auto}
+}
+
   .program-name{font-size:13px;color:#c7d2fb;margin-left:6px;border-left:1px solid #ffffff38;padding:4px 0 4px 18px}
   .top .tools{gap:12px;justify-self:end}
   #brief-nav{display:flex;gap:30px;align-self:stretch}
@@ -1026,8 +1093,11 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
         <div class="timeline" id="steps"></div>
       </section>
       <section class="card decision-card" id="decisions">
-        <div class="section"><h2>Decisions needed</h2><span class="num" id="decision-count"></span></div>
+        <div class="section"><h2>Decisions needed</h2><span class="num" id="decision-count"></span>
+          <button id="add-decision" class="btn" aria-haspopup="dialog">+ Add decision</button></div>
         <div id="asks"></div>
+        <details id="decided" hidden><summary></summary><div></div></details>
+        <small class="caption" id="decision-message" role="status">Edits, notes and links stay in this browser.</small>
       </section>
     </div>
     <noscript>Enable JavaScript to view this dashboard.</noscript>
@@ -1037,7 +1107,8 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   <footer id="foot"><div class="wrap"><span>Fever × Funlab · Weekly program update</span><a href="#bar" class="text">Back to top ↑</a></div></footer>
   <section id="deck" hidden aria-label="Meeting presentation"></section>
   <dialog aria-labelledby="detail-title"></dialog>
-  <script type="application/json" id="brief">{"week":"2026-12-27","asOf":"2026-12-23","headline":"Which 10 items are essential for launch?","summary":"Five priorities have been proposed. Agree the remaining five so the teams can focus on what each venue needs to open.","focus":1,"streams":[{"name":"Partnership Management","rag":"Unrated","update":"The rollout sequence needs joint confirmation.","pending":true,"decision":"Agree one rollout schedule","why":"Venue teams need the same dates to plan training, testing and support.","plan":"Confirm the order of markets together. Record the agreed sequence and distinguish review dates from launch approvals.","when":"Before launch"},{"name":"Product","rag":"Red","update":"Five of ten proposed launch priorities identified.","pending":true,"decision":"Agree the ten launch priorities","why":"Separating essential features from improvements keeps the team focused on opening venues.","plan":"Check the Events requirements, identify what would stop a venue opening and agree which requests can wait. Bring the final list for sign-off.","when":"Week of 4 Jan"},{"name":"Operations","rag":"Amber","update":"Support plan ready. Local champions still needed.","pending":true,"decision":"Confirm the venue champion model","why":"Staff need a trained colleague on site to answer questions as each venue opens.","plan":"Start with Victoria. Confirm a champion for each venue, arrange training and check where additional support is needed.","when":"Week of 4 Jan"},{"name":"Plan Building","rag":"Green","update":"10 of 12 Victoria catalogue plans built.","pending":true,"decision":"Test Victoria before starting New South Wales","why":"Testing the first group of venues helps prevent the same setup errors in the next group.","plan":"Finish the remaining catalogue plans and party packages. Test them in Victoria and apply the fixes before the next build.","when":"Before 11 Jan"},{"name":"Growth \u0026 Marketing","rag":"Red","update":"The online party booking experience needs attention.","pending":true,"decision":"Confirm who approves offer changes","why":"Guests need clear, consistent options from the first page through checkout.","plan":"Review the customer journey, agree the approval process and test changes to the party booking flow.","when":"Next review"}],"steps":[{"stream":1,"when":"Week of 28 Dec","title":"Validate Events priorities"},{"stream":3,"when":"29 Dec","title":"Finish Victoria plans"},{"stream":2,"when":"Week of 4 Jan","title":"Name Victoria champions"},{"stream":3,"when":"11 Jan","title":"Start New South Wales builds"},{"stream":4,"when":"Second half of Jan","title":"Prepare school holiday tests"}]}</script>
+  <dialog aria-labelledby="dc-title" id="decision-editor"></dialog>
+  <script type="application/json" id="brief">{"week":"2026-12-27","asOf":"2026-12-23","headline":"Which 10 items are essential for launch?","summary":"Five priorities have been proposed. Agree the remaining five so the teams can focus on what each venue needs to open.","focus":"shortlist","streams":[{"name":"Partnership Management","rag":"Unrated","update":"The rollout sequence needs joint confirmation."},{"name":"Product","rag":"Red","update":"Five of ten proposed launch priorities identified."},{"name":"Operations","rag":"Amber","update":"Support plan ready. Local champions still needed."},{"name":"Plan Building","rag":"Green","update":"10 of 12 Victoria catalogue plans built."},{"name":"Growth \u0026 Marketing","rag":"Red","update":"The online party booking experience needs attention."}],"decisions":[{"id":"schedule","stream":0,"priority":"Unrated","closed":false,"title":"Agree one rollout schedule","why":"Venue teams need the same dates to plan training, testing and support.","plan":"Confirm the order of markets together. Record the agreed sequence and distinguish review dates from launch approvals.","when":"Before launch"},{"id":"shortlist","stream":1,"priority":"Red","closed":false,"title":"Agree the ten launch priorities","why":"Separating essential features from improvements keeps the team focused on opening venues.","plan":"Check the Events requirements, identify what would stop a venue opening and agree which requests can wait. Bring the final list for sign-off.","when":"Week of 4 Jan"},{"id":"champions","stream":2,"priority":"Amber","closed":false,"title":"Confirm the venue champion model","why":"Staff need a trained colleague on site to answer questions as each venue opens.","plan":"Start with Victoria. Confirm a champion for each venue, arrange training and check where additional support is needed.","when":"Week of 4 Jan"},{"id":"qa","stream":3,"priority":"Green","closed":false,"title":"Test Victoria before starting New South Wales","why":"Testing the first group of venues helps prevent the same setup errors in the next group.","plan":"Finish the remaining catalogue plans and party packages. Test them in Victoria and apply the fixes before the next build.","when":"Before 11 Jan"},{"id":"prices","stream":4,"priority":"Red","closed":false,"title":"Confirm who approves offer changes","why":"Guests need clear, consistent options from the first page through checkout.","plan":"Review the customer journey, agree the approval process and test changes to the party booking flow.","when":"Next review"}],"steps":[{"stream":1,"when":"Week of 28 Dec","title":"Validate Events priorities"},{"stream":3,"when":"29 Dec","title":"Finish Victoria plans"},{"stream":2,"when":"Week of 4 Jan","title":"Name Victoria champions"},{"stream":3,"when":"11 Jan","title":"Start New South Wales builds"},{"stream":4,"when":"Second half of Jan","title":"Prepare school holiday tests"}]}</script>
   <script id="raci-catalog" type="application/json">[{"id":"FV-01","title":"Deliver each phase of the rollout on schedule","section":"Deployment","role":"A/R","refs":[{"label":"Clause 1.1","first":3,"last":3},{"label":"Schedule 1 · 1.1.1–1.1.2","first":26,"last":27}]},{"id":"FV-02","title":"Run user acceptance testing with Funlab","section":"Deployment","role":"R (joint)","refs":[{"label":"Schedule 1 · 1.1.5","first":27,"last":27}]},{"id":"FV-03","title":"Confirm readiness and approve each venue launch","section":"Deployment","role":"A (joint)","refs":[{"label":"Schedule 1 · 1.1.5(a)–(b)","first":27,"last":27},{"label":"Schedule 1 · 1.2","first":29,"last":29}]},{"id":"FV-04","title":"Coordinate support and incident triage after launch","section":"Deployment","role":"A/R","refs":[{"label":"Schedule 1 · 1.1 · Hypercare","first":28,"last":28}]},{"id":"FV-05","title":"Deliver the function booking experience","section":"Deployment","role":"A/R","refs":[{"label":"Schedule 1 · 1.1.2","first":27,"last":27},{"label":"Schedule 1 · 1.1.6","first":28,"last":28}]},{"id":"FV-06","title":"Operate ticketing, inventory and point of sale","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 1.1","first":29,"last":30},{"label":"Clause 6.2(a)–(b)","first":11,"last":12}]},{"id":"FV-07","title":"Maintain and update the platform","section":"Services","role":"A/R","refs":[{"label":"Clause 6.2(c)","first":12,"last":12},{"label":"Clause 3.3","first":8,"last":8}]},{"id":"FV-08","title":"Consult Funlab before changing branded booking pages","section":"Services","role":"R","refs":[{"label":"Clause 3.4","first":8,"last":8}]},{"id":"FV-09","title":"Provide reporting tools and data access","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 2","first":30,"last":30},{"label":"Clause 16.4","first":18,"last":18}]},{"id":"FV-10","title":"Provide customer support across channels","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 3","first":31,"last":31}]},{"id":"FV-11","title":"Deliver the agreed marketing strategy","section":"Marketing","role":"R (strategy is joint A)","refs":[{"label":"Schedule 1 · 1.3 · item 4.1","first":31,"last":31},{"label":"Schedule 1 · 1.3 · item 4.1(d)","first":33,"last":33}]},{"id":"FV-12","title":"Coordinate media, digital and conference sponsorships","section":"Marketing","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 4.1(a)–(b)","first":31,"last":32},{"label":"Schedule 1 · 1.3 · item 4.1(c)","first":32,"last":33}]},{"id":"FV-13","title":"Prepare and facilitate the executive offsite","section":"Marketing","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 4.1(g)(i)","first":33,"last":33}]},{"id":"FV-14","title":"Get approval before publishing marketing content","section":"Marketing","role":"R","refs":[{"label":"Clause 8.1(a)","first":12,"last":13},{"label":"Clause 7.2(a)–(d)","first":12,"last":12},{"label":"Clause 15","first":17,"last":17}]},{"id":"FV-15","title":"Coordinate kiosk installation and hardware approvals","section":"Hardware","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 5","first":34,"last":34},{"label":"Schedule 1 · Part 2 · (c)","first":37,"last":38},{"label":"Schedule 1 · Part 2 · (d)","first":38,"last":39}]},{"id":"FV-16","title":"Manage transaction receipts","section":"Money","role":"A/R","refs":[{"label":"Clause 4.3","first":9,"last":9}]},{"id":"FV-17","title":"Manage settlements and reconciliation reporting","section":"Money","role":"A/R","refs":[{"label":"Clause 5.1(i)","first":9,"last":10},{"label":"Clause 5.6","first":10,"last":10}]},{"id":"FV-18","title":"Prepare invoices","section":"Money","role":"A/R","refs":[{"label":"Clause 5.1(ii)","first":9,"last":9},{"label":"Contract Schedule · item 11","first":3,"last":3}]},{"id":"FV-19","title":"Process guest refunds","section":"Money","role":"R","refs":[{"label":"Clause 5A.1","first":10,"last":10}]},{"id":"FV-20","title":"Coordinate funding administration","section":"Money","role":"A/R","refs":[{"label":"Schedule 6 · 1","first":58,"last":58}]},{"id":"FV-21","title":"Support payment processing reviews","section":"Money","role":"R","refs":[{"label":"Schedule 1 · Part 2 · (a)(B)","first":35,"last":36}]},{"id":"FV-22","title":"Support transaction audits","section":"Assurance","role":"R","refs":[{"label":"Clause 5.7","first":10,"last":10}]},{"id":"FV-23","title":"Maintain independent controls reporting","section":"Assurance","role":"A/R","refs":[{"label":"Clause 5.7","first":10,"last":10}]},{"id":"FV-24","title":"Provide commercial assurance documentation","section":"Assurance","role":"A/R","refs":[{"label":"Clause 1.4.3.5","first":6,"last":6}]},{"id":"FV-25","title":"Review commercial commitments before new partnerships","section":"Commercial","role":"A/R","refs":[{"label":"Clause 6.2(d)","first":12,"last":12}]},{"id":"FV-26","title":"Manage service performance commitments","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 1.1","first":39,"last":41},{"label":"Schedule 1 · Part 3 · 2.1–2.3","first":41,"last":41}]},{"id":"FV-27","title":"Respond to and resolve incidents","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 3.1–3.4","first":42,"last":43},{"label":"Schedule 1 · Part 3 · 3.5","first":43,"last":43}]},{"id":"FV-28","title":"Monitor services and notify affected teams","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 4 · 4.2(c)–(e)","first":44,"last":44}]},{"id":"FV-29","title":"Prepare service improvement plans","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 2.5","first":41,"last":42}]},{"id":"FV-30","title":"Communicate planned and emergency maintenance","section":"Service levels","role":"R","refs":[{"label":"Schedule 1 · Part 3 · 2.4","first":41,"last":41}]},{"id":"FV-31","title":"Nominate an executive to the steering committee","section":"Governance","role":"R","refs":[{"label":"Clause 6.2(f)","first":12,"last":12},{"label":"Schedule 2 · 3.2(b)","first":46,"last":46}]},{"id":"FV-32","title":"Report on operations, service and support","section":"Governance","role":"A/R","refs":[{"label":"Schedule 2 · 8.1","first":48,"last":49}]},{"id":"FV-33","title":"Share roadmap updates and respond to requests","section":"Governance","role":"R","refs":[{"label":"Schedule 2 · 5.2 \u0026 5.4","first":47,"last":47},{"label":"Schedule 2 · 5.5","first":48,"last":48}]},{"id":"FV-34","title":"Record decisions and complete agreed actions","section":"Governance","role":"R (joint)","refs":[{"label":"Schedule 2 · 11.1–11.2","first":49,"last":49}]},{"id":"FV-35","title":"Maintain security and compliance standards","section":"Data and security","role":"A/R","refs":[{"label":"Clause 16.1","first":17,"last":17},{"label":"Clause 16.18","first":20,"last":20},{"label":"Schedule 8","first":73,"last":76}]},{"id":"FV-36","title":"Manage guest consent and communication preferences","section":"Data and security","role":"A/R","refs":[{"label":"Clause 16.3(c)","first":18,"last":18}]},{"id":"FV-37","title":"Coordinate security incident notifications","section":"Data and security","role":"R (mutual)","refs":[{"label":"Clause 16.9","first":19,"last":19}]},{"id":"FV-38","title":"Keep data processing partners up to date","section":"Data and security","role":"R","refs":[{"label":"Clause 16.7A","first":19,"last":19}]},{"id":"FV-39","title":"Maintain insurance coverage","section":"Insurance","role":"A/R","refs":[{"label":"Schedule 1 · Part 5(c)–(d)","first":45,"last":45},{"label":"Clause 13","first":16,"last":16}]},{"id":"FV-40","title":"Prepare and maintain the transition plan","section":"Exit","role":"A/R","refs":[{"label":"Schedule 3 · 8","first":52,"last":52}]},{"id":"FV-41","title":"Support the transition and return of data","section":"Exit","role":"A/R","refs":[{"label":"Clause 18.6","first":22,"last":22},{"label":"Clause 16.12B","first":19,"last":20},{"label":"Schedule 3 · 1–3","first":51,"last":51}]}]</script>
   <script>// Same interactive register in both builds. Only the private edition receives
 // the original clause text, directory and report storage adapter.
@@ -2012,16 +2083,234 @@ render();
 return {mount};
 })();
 </script>
+  <script>// Shared by the audience decision board and the private action log.
+const DecisionTools=(()=>{
+  const priorities=['Red','Amber','Green','Unrated'];
+  const limit=10;
+  const slots=[1,2,3];
+  function validLink(value){
+    if(typeof value!=='string'||value.length>2048)return false;
+    if(!value)return true;
+    if(!/^https?:\/\/[^/\s]/i.test(value)||/[\s\\]/.test(value))return false;
+    try{
+      const url=new URL(value);
+      return !!url.hostname&&!url.username&&!url.password;
+    }catch{return false}
+  }
+  function validate(x){
+    if(!priorities.includes(x.priority))throw Error('Choose a decision priority.');
+    if(typeof x.decisionNotes!=='string'||x.decisionNotes.length>10000)throw Error('Check the decision notes (10,000 characters maximum).');
+    if(!Array.isArray(x.links)||x.links.length>3||!x.links.every(validLink)){
+      throw Error('Use up to three valid http:// or https:// links without embedded credentials.');
+    }
+  }
+  function read(values){
+    const entry={priority:values.priority,decisionNotes:values.decisionNotes,links:slots.map(i=>values['link'+i])};
+    validate(entry);
+    return entry;
+  }
+  function fields(x){
+    return `<div class="dc-fields">
+      <fieldset><legend>Decision priority</legend><div class="dc-priorities">
+        ${priorities.map(p=>`<label class="${p}"><input type="radio" name="priority" value="${p}" ${p===x.priority?'checked':''}><span>${p}</span></label>`).join('')}
+      </div></fieldset>
+      <label>Meeting notes<textarea name="decisionNotes" rows="5" maxlength="10000" placeholder="Capture the discussion, outcome and follow-up actions…">${esc(x.decisionNotes||'')}</textarea></label>
+      <fieldset><legend>Reference links</legend>${slots.map(i=>`<div class="dc-link">
+        <span>${i}</span><input name="link${i}" aria-label="Reference link ${i}" type="url" maxlength="2048" placeholder="https://" value="${esc(x.links?.[i-1]||'')}">
+        <a aria-label="Open link ${i} in a new tab" title="Open link ${i}" target="_blank" rel="noopener noreferrer">↗</a>
+      </div>`).join('')}</fieldset>
+    </div>`;
+  }
+  function connect(root){
+    for(const input of root.querySelectorAll('.dc-link input')){
+      const update=()=>{
+        const value=input.value.trim(),link=input.nextElementSibling;
+        const valid=validLink(value);
+        input.setCustomValidity(valid?'':'Enter a full http:// or https:// link without credentials.');
+        if(valid&&value)link.href=value;else link.removeAttribute('href');
+      };
+      input.addEventListener('input',update);
+      update();
+    }
+  }
+  return {priorities,limit,validate,read,fields,connect};
+})();
+</script>
+  <script>// Only record fields the reader changed. A refreshed brief can still update
+// the rest of each decision. IDs, not ranks or workstreams, own the notes.
+function decisionBoard(){
+  const key=`funlab:decisions:1:${report.week}`;
+  const editor=$('#decision-editor'),add=$('#add-decision'),message=$('#decision-message');
+  const {limit,priorities}=DecisionTools;
+  const defaults={closed:false,priority:'Unrated',stream:0,title:'',when:'',why:'',plan:'',decisionNotes:'',links:['','','']};
+  const base=report.decisions.map(d=>({...defaults,...d}));
+  const byId=id=>base.find(x=>x.id===id);
+  let entries,raw=null,dirty=false,loadError=false;
+  function validate(x){
+    DecisionTools.validate(x);
+    if(!Number.isInteger(x.stream)||!streams[x.stream]||typeof x.closed!=='boolean'||
+      !['title','when','why','plan'].every(k=>typeof x[k]==='string'&&x[k].length<=2000)||!x.title.trim()){
+      throw Error('Check the decision title, workstream and details.');
+    }
+  }
+  function restore(){
+    const text=localStorage.getItem(key);
+    const drafts=text===null?[]:JSON.parse(text);
+    const ids=new Set();
+    if(!Array.isArray(drafts))throw Error();
+    const merged=new Map(base.map(d=>[d.id,d]));
+    for(const patch of drafts){
+      if(typeof patch.id!=='string'||!/^[a-z0-9-]+$/.test(patch.id)||ids.has(patch.id))throw Error();
+      ids.add(patch.id);
+      if(!byId(patch.id)&&!patch.id.startsWith('local-'))continue;
+      const item={...defaults,...byId(patch.id),...patch};
+      validate(item);
+      merged.set(item.id,item);
+    }
+    entries=[...merged.values()];
+    raw=text;
+  }
+  function save(next){
+    if(next.filter(x=>!x.closed).length>limit)throw Error('Mark another decision as decided before opening an eleventh.');
+    const drafts=[];
+    for(const x of next){
+      const original=byId(x.id);
+      const patch={id:x.id};
+      for(const k of Object.keys(defaults)){
+        if(!original||JSON.stringify(x[k])!==JSON.stringify(original[k]))patch[k]=x[k];
+      }
+      if(Object.keys(patch).length>1)drafts.push(patch);
+    }
+    const text=JSON.stringify(drafts);
+    if(loadError)throw Error('Saved decisions are unavailable. Check browser storage before reloading.');
+    if(localStorage.getItem(key)!==raw)throw Error('Decisions changed in another tab. Copy your edits, then refresh.');
+    localStorage.setItem(key,text);
+    raw=text;
+    entries=next;
+  }
+  const ranked=()=>entries.filter(d=>!d.closed).sort((a,b)=>priorities.indexOf(a.priority)-priorities.indexOf(b.priority));
+  const find=id=>entries.find(x=>x.id===id);
+  function render(){
+    const active=ranked(),closed=entries.filter(d=>d.closed);
+    $('#decision-count').textContent=`${active.length} / ${limit}`;
+    add.disabled=active.length>=limit;
+    add.textContent=add.disabled?'10 open · limit reached':'+ Add decision';
+    const linkCount=x=>{const n=x.links.filter(Boolean).length;return n?` · ${n} link${n===1?'':'s'}`:''};
+    const row=(x,i)=>`<button class="row decision dc-row" data-decision="${x.id}" aria-haspopup="dialog">
+      <span class="num">${x.closed?'✓':String(i+1).padStart(2,'0')}</span>
+      <span><b>${esc(x.title)}</b><small>${esc(streams[x.stream].name)}${x.decisionNotes?' · Notes':''}${linkCount(x)}</small></span>
+      ${pill(x.priority)}<small>${esc(x.when||'TBC')}</small>${chevron}</button>`;
+    $('#asks').innerHTML=active.map(row).join('')||empty('No open decisions.');
+    $('#decided').hidden=!closed.length;
+    $('#decided summary').textContent=`Decisions made (${closed.length})`;
+    $('#decided div').innerHTML=closed.map(row).join('');
+  }
+  function dismiss(){
+    if(!dirty||confirm('Discard unsaved changes to this decision?'))editor.close();
+  }
+  function open(id){
+    const existing=find(id);
+    if(!existing&&ranked().length>=limit)return;
+    const x=existing||{...defaults,id:'local-'+crypto.randomUUID()};
+    if(dialog.open)dialog.close();
+    const field=(key,label,rows=0)=>`<label>${label}${rows?
+      `<textarea rows="${rows}" maxlength="2000" name="${key}" ${key==='title'?'required':''}>${esc(x[key])}</textarea>`:
+      `<input name="${key}" maxlength="420" value="${esc(x[key])}" placeholder="e.g. Week of 4 Jan">`}</label>`;
+    const original=byId(x.id);
+    const changed=original&&['title','why','plan','when','stream','priority','closed'].some(k=>original[k]!==x[k]);
+    const summary=`<div class="dc-summary">
+      <div class="inline">${label(x.stream)}<b>${esc(streams[x.stream].name)}</b></div>
+      <small>${esc(streams[x.stream].update)}</small>
+      <div class="eyebrow">${x.closed?'Decision made':'Decision needed'} · ${esc(x.when||'TBC')}</div>
+      <h3>${esc(x.title)}</h3>${x.why?`<p>${esc(x.why)}</p>`:''}
+      ${x.plan?`<div class="eyebrow">Action plan</div><p>${esc(x.plan)}</p>`:''}</div>`;
+    editor.innerHTML=`<form>
+      <div class="dialogtop"><h2 id="dc-title">${existing?'Decision details':'Add decision'}</h2>
+        <button class="btn square" type="button" data-dismiss aria-label="Close">✕</button></div>
+      <div class="dialogbody dc-body"><div class="dc-content">
+        ${existing?`<button class="text" type="button" data-edit>Edit details</button>${summary}`:''}
+        <div class="dc-edit" ${existing?'hidden':''}>
+          ${field('title','Decision',2)}
+          <label>Workstream<select name="stream">${streams.map((s,i)=>`<option value="${i}" ${i===x.stream?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+          ${field('when','Target date or window')}${field('why','Why it matters',3)}${field('plan','Action plan',4)}
+        </div>
+        ${existing?`<label class="dc-done"><input type="checkbox" name="closed" ${x.closed?'checked':''}>Mark as decided</label>`:''}
+        ${changed?'<button class="text gap" type="button" data-revert>Restore published details</button>':''}
+      </div>${DecisionTools.fields(x)}</div>
+      <div class="dialogfoot"><div class="error" role="alert" hidden></div>
+        <small>This browser only · Week ending ${date(report.week)}</small>
+        <div class="tools"><button class="btn" type="button" data-dismiss>Cancel</button>
+        <button class="btn primary" type="submit">${existing?'Save changes':'Save decision'}</button></div></div>
+    </form>`;
+    const form=editor.querySelector('form');
+    DecisionTools.connect(form);
+    dirty=false;
+    form.oninput=()=>{dirty=true};
+    form.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=dismiss);
+    const edit=form.querySelector('[data-edit]');
+    if(edit)edit.onclick=()=>{
+      edit.hidden=true;
+      form.querySelector('.dc-summary').hidden=true;
+      form.querySelector('.dc-edit').hidden=false;
+      form.elements.title.focus();
+    };
+    const revert=form.querySelector('[data-revert]');
+    if(revert)revert.onclick=()=>{
+      edit.click();
+      for(const k of ['title','why','plan','when','stream','priority'])form.elements.namedItem(k).value=original[k];
+      form.elements.closed.checked=original.closed;
+      dirty=true;
+      revert.hidden=true;
+    };
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const f=Object.fromEntries(new FormData(form));
+      try{
+        const item={id:x.id,stream:Number(f.stream),title:f.title.trim(),when:f.when.trim(),
+          why:f.why.trim(),plan:f.plan.trim(),closed:!!f.closed,...DecisionTools.read(f)};
+        validate(item);
+        save(existing?entries.map(d=>d.id===x.id?item:d):[...entries,item]);
+      }catch(err){
+        const error=form.querySelector('.error');
+        error.textContent=err instanceof DOMException?'Could not save. Check browser storage and try again.':err.message;
+        error.hidden=false;
+        return;
+      }
+      dirty=false;
+      editor.close();
+      render();
+      message.textContent='Saved in this browser · Week ending '+date(report.week);
+      const target=$(`[data-decision="${x.id}"]`);
+      if(target.closest('details'))$('#decided').open=true;
+      target.focus();
+    };
+    editor.showModal();
+    editor.scrollTop=0;
+    if(!existing)form.elements.title.focus({preventScroll:true});
+  }
+  editor.oncancel=e=>{e.preventDefault();dismiss()};
+  add.onclick=()=>open();
+  try{
+    restore();
+    if(raw&&raw!=='[]')message.textContent='Showing your local changes for the week ending '+date(report.week)+'.';
+  }catch{
+    loadError=true;
+    entries=base;
+    message.textContent='Local decisions unavailable. Showing the published brief. Check browser storage.';
+  }
+  render();
+  return {open,ranked,find};
+}
+</script>
   <script>
   'use strict';
   const $=s=>document.querySelector(s);
   const report=JSON.parse($('#brief').textContent);
   const {streams,steps}=report;
-  const priorities=['Red','Amber','Green','Unrated'];
+  const priorities=DecisionTools.priorities;
   const meanings={Red:'Action needed',Amber:'At risk',Green:'On track',Unrated:'Not assessed'};
   const colours={Red:'#ee4255',Amber:'#f0a012',Green:'#10b47b',Unrated:'#8997ad'};
   const overall=priorities.find(k=>streams.some(s=>s.rag===k));
-  const decisions=streams.filter(s=>s.pending).sort((a,b)=>priorities.indexOf(a.rag)-priorities.indexOf(b.rag));
   const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
   const esc=v=>String(v).replace(/[&<>"']/g,c=>ESC[c]);
   const date=(d,year=true)=>new Intl.DateTimeFormat('en-AU',{day:'numeric',month:'short',year:year?'numeric':undefined,timeZone:'UTC'}).format(new Date(d));
@@ -2048,30 +2337,30 @@ return {mount};
   $('#key').innerHTML=priorities.map(r=>`<span><i style="--dot:${colours[r]}"></i>${meanings[r]}</span>`).join('');
   $('#step-count').textContent=steps.length;
   $('#steps').innerHTML=steps.map(x=>`<button data-stream="${x.stream}"><span class="when">${esc(x.when)}</span><b>${esc(x.title)}</b><small>${esc(streams[x.stream].name)}</small></button>`).join('')||empty('No upcoming steps recorded.');
-  $('#decision-count').textContent=decisions.length;
-  $('#asks').innerHTML=decisions.map((s,i)=>`<button class="row decision" data-stream="${streams.indexOf(s)}"><span class="num">${String(i+1).padStart(2,'0')}</span><span><b>${esc(s.decision)}</b><small>${esc(s.name)}</small></span><small>${esc(s.when)}</small>${chevron}</button>`).join('')||empty('No open decisions.');
   const dialog=$('dialog'),deck=$('#deck');
+  const board=decisionBoard();
   function detail(i){
     const s=streams[i];
     const close='<button class="btn square" data-do="close" aria-label="Close">✕</button>';
     dialog.innerHTML=`<div class="dialogtop"><h2 id="detail-title">${s?esc(s.name):'Program health'}</h2>${close}</div><div class="dialogbody">`+
       (s?`<div class="inline">${label(i)}${pill(s.rag,true)}</div><p>${esc(s.update)}</p>
-        ${s.pending?`<div class="eyebrow">Decision needed · ${esc(s.when)}</div><h3>${esc(s.decision)}</h3>`:''}
-        <p>${esc(s.why)}</p><div class="eyebrow">Action plan</div><p>${esc(s.plan)}</p>`:
+        ${board.ranked().filter(d=>d.stream===i).map(d=>`<button class="menu" data-decision="${d.id}">${pill(d.priority)}
+          <span><b>${esc(d.title)}</b><small>${esc(d.when||'TBC')} · View decision</small></span>${chevron}</button>`).join('')}`:
         `<p>The overall rating reflects the highest reported risk. Workstreams without a rating are shown separately.</p>${priorities.map(r=>`<div class="inline">${pill(r,true)}<b>${streams.filter(s=>s.rag===r).length}</b></div>`).join('')}`)+
       `</div><div class="dialogfoot"><small>As of ${date(report.asOf)}</small>${s?`<button class="btn" data-stream="${(i+1)%streams.length}">Next workstream ${chevron}</button>`:''}</div>`;
     if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;
     dialog.querySelector('button').focus({preventScroll:true});
   }
-  const slides=[
-    `${pill(overall,true)}<span class="eyebrow">Problem of the week</span><h1>${esc(report.headline)}</h1><p>${esc(report.summary)}</p><div class="focus"><h2>Action plan</h2><p>${esc(streams[report.focus].plan)}</p></div>`,
+  const buildSlides=()=>[
+    `${pill(overall,true)}<span class="eyebrow">Problem of the week</span><h1>${esc(report.headline)}</h1><p>${esc(report.summary)}</p><div class="focus"><h2>Action plan</h2><p>${esc(board.find(report.focus).plan)}</p></div>`,
     `<h1>Workstream status</h1><div>${rows}</div>`,
-    ...decisions.map(s=>`<div class="inline">${pill(s.rag)}<span class="eyebrow">${esc(s.name)} · Decision needed</span></div><h1>${esc(s.decision)}</h1><p>${esc(s.why)}</p><div class="focus"><div class="eyebrow">${esc(s.when)}</div><p>${esc(s.plan)}</p></div>`),
+    ...board.ranked().map(d=>`<div class="inline">${pill(d.priority)}<span class="eyebrow">${esc(streams[d.stream].name)} · Decision needed</span></div><h1>${esc(d.title)}</h1><p>${esc(d.why)}</p><div class="focus"><div class="eyebrow">${esc(d.when||'TBC')}</div><p>${esc(d.plan)}</p></div>`),
     `<h1>Next steps</h1><div>${steps.map(x=>`<button class="row market" data-stream="${x.stream}"><span class="step-date">${esc(x.when)}</span><span>${esc(streams[x.stream].name)}</span><b>${esc(x.title)}</b></button>`).join('')||empty('No upcoming steps recorded.')}</div>`
   ];
   let slide=0;
   function show(n){
+    const slides=buildSlides();
     if(n>=slides.length)return exit();
     slide=Math.max(n,0);
     document.body.classList.add('presenting');
@@ -2111,15 +2400,16 @@ return {mount};
   }
   followHash();
   window.addEventListener('hashchange',followHash);
-  const actions={focus:()=>detail(report.focus),health:()=>detail(-1),close:()=>dialog.close(),present:()=>show(0),next:()=>show(slide+1),back:()=>show(slide-1),print:()=>window.print(),exit};
+  const actions={focus:()=>board.open(report.focus),health:()=>detail(-1),close:()=>dialog.close(),present:()=>show(0),next:()=>show(slide+1),back:()=>show(slide-1),print:()=>window.print(),exit};
   document.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button)return;
     if(button.closest('#brief-nav'))switchView(button.dataset.do);
+    else if(button.dataset.decision)board.open(button.dataset.decision);
     else if(button.hasAttribute('data-stream'))detail(Number(button.dataset.stream));
     else if(button.dataset.do)actions[button.dataset.do]();
   });
   document.addEventListener('keydown',e=>{
-    if(deck.hidden||dialog.open)return;
+    if(deck.hidden||document.querySelector('dialog[open]'))return;
     const action={ArrowLeft:'back',ArrowRight:'next',Escape:'exit'}[e.key];
     if(action){e.preventDefault();actions[action]()}
   });
