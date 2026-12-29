@@ -610,7 +610,7 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 .pc-cadences h3{font-size:19px;margin-bottom:7px}
 .pc-cadences article>b{font-size:14px;color:color-mix(in srgb,var(--event) 72%,black)}
 .pc-cadences p{color:var(--muted);margin-top:7px;font-size:14px}
-.pc-cadences article div{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pc-cadences article div{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px}
 .pc-cadences button{padding:6px 10px;font-size:13px;font-weight:600;border-radius:7px;color:color-mix(in srgb,var(--event) 72%,black);background:color-mix(in srgb,var(--event) 9%,white)}
 .pc-cadences button:hover{box-shadow:inset 0 0 0 1px var(--event)}
 .pc-main{border-radius:20px}
@@ -704,6 +704,19 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
 .pc-line small{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}
 .pc-line .pc-tag{font-weight:450}
 .pc-line strong{color:color-mix(in srgb,var(--event) 75%,black);background:color-mix(in srgb,var(--event) 10%,white);white-space:nowrap;padding:5px 10px;font-size:13px;border-radius:7px}
+.pc-line.pc-session{width:calc(100% - 2 * var(--pad));padding:10px 12px;border-radius:0 9px 9px 0;text-align:left;background:color-mix(in srgb,var(--event) 5%,white)}
+.pc-session:is(:hover,:focus-visible){background:color-mix(in srgb,var(--event) 12%,white)}
+.pc-session svg,.pc-brief li::marker{color:var(--event)}
+.pc-brief{padding:var(--pad);line-height:1.5}
+.pc-brief .text{margin-bottom:16px}
+.pc-brief>b{display:block;font-size:18px;margin:6px 0 2px}
+.pc-brief h3{margin:17px 0 8px;font-size:16px;letter-spacing:-.01em}
+.pc-brief p{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.pc-brief ul{margin:0;padding-left:20px;color:#40506d}
+.pc-brief li+li{margin-top:6px}
+.pc-names{display:flex;gap:6px;flex-wrap:wrap}
+.pc-names span{padding:4px 8px;border-radius:7px;background:#f8effa;font-size:13px;color:#682775}
+.pc-names:last-child span{color:#44516b;background:#f1f4fb}
 .pc-day-list{padding-block:6px}
 .pc-dialog .dialogtop{background:linear-gradient(90deg,var(--mix)) bottom/100% 4px no-repeat,linear-gradient(105deg,#101a43,color-mix(in srgb,var(--accent) 58%,#101a43));color:white}
 .pc-dialog .square{color:white;border-color:#ffffff4a;background:#ffffff17}
@@ -780,6 +793,7 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   .pc-head{position:relative;flex-wrap:wrap;gap:12px;padding-block:15px}
   .pc-head>div:first-child{padding-right:54px}
   .pc-legend{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .pc-legend [data-isolate=external]{grid-column:1/-1}
   .pc-legend .pc-all{position:absolute;top:9px;right:var(--pad);padding-inline:13px}
   .pc-legend b{margin-left:auto;min-width:18px;padding-inline:4px}
   .pc-head h2{font-size:21px}
@@ -1545,424 +1559,457 @@ const FeverRaci=(()=>{
   <path d="M712 220Q718 190 700 175L729 190 728 151 747 184 766 171 760 186Q789 154 793 133L807 178 834 151 828 171 851 154V220" fill="#0f1240"/>
 </svg>
 </template>
-  <script id="calendar-data" type="application/json">{"start":"2027-01-04","end":"2027-12-31","categories":{"external":{"label":"External Meetings | Contractual Obligations","colour":"#7042CE"},"internal":{"label":"Internal Meetings","colour":"#1463D8"},"rollout":{"label":"Global Rollout","colour":"#508968"},"resourcing":{"label":"Resourcing","colour":"#D6790B"}},"reviews":{"category":"external","title":"Hypercare Service Review","cadence":"Weekly during Hypercare","detail":"At least two weeks from each venue’s go-live and again from full deployment. Full Deployment dates are tentative.","tentativeRegions":["Full Deployment"],"regions":{"VIC":["2027-02-08","2027-02-15","2027-02-22"],"NSW":["2027-02-15","2027-02-22","2027-03-01"],"WA":["2027-02-22","2027-03-01","2027-03-08"],"QLD":["2027-03-01","2027-03-08","2027-03-15"],"NZ":["2027-03-08","2027-03-15","2027-03-22"],"USA":["2027-03-30","2027-04-05","2027-04-12"],"Full Deployment":["2027-03-30","2027-04-05","2027-04-12"]}},"forums":[{"category":"external","title":"Strategic Steering Committee","cadence":"Quarterly","detail":"The third-quarter meeting week is still to be agreed.","weeks":["2027-01-18","2027-04-19","2027-10-18"]},{"category":"external","title":"Operational Review Meetings","short":"Operational review","cadence":"Monthly review · fortnightly follow-up","detail":"Second Wednesday of each month, then two weeks later. A fifth Wednesday is skipped to keep the next review in week two.","wednesdays":[2,4]},{"category":"external","title":"Annual Strategic Review","cadence":"Annually","weeks":["2027-09-27"]},{"category":"external","title":"Payment Processing Service Fee Review","cadence":"Quarterly through October 2027","weeks":["2027-01-18","2027-04-19","2027-07-19","2027-10-18"]},{"category":"external","title":"Executive Offsite Session","cadence":"Annually · additional sessions as required","weeks":["2027-06-21"]},{"category":"external","title":"Management Meetings (Service Levels)","cadence":"On request","detail":"No fixed frequency. The parties meet as reasonably requested. The three weeks shown are proposals only.","weeks":["2027-03-01","2027-03-22","2027-04-12"]}],"decisions":{"vic-launch":"Confirm whether all VIC venues go live on 2 February or 4 February, or split the venues evenly across both dates."},"events":[{"category":"resourcing","date":"2027-01-18","end":"2027-02-12","resource":"spain","firstName":"Alvaro","title":"Fever Spain","detail":"Onsite support from Spain"},{"category":"resourcing","date":"2027-01-18","end":"2027-02-05","resource":"content1","title":"Content 1","detail":"3 weeks onsite"},{"category":"resourcing","date":"2027-02-01","end":"2027-02-22","resource":"content2","title":"Content 2","detail":"3 weeks onsite"},{"category":"rollout","date":"2027-02-01","region":"VIC","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-02","region":"VIC","title":"Go-Live","decision":"vic-launch"},{"category":"rollout","date":"2027-02-04","region":"VIC","title":"Go-Live","decision":"vic-launch"},{"category":"internal","date":"2027-02-08","region":"VIC","title":"Checkpoint"},{"category":"rollout","date":"2027-02-09","region":"NSW","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-10","region":"NSW","title":"Go-Live"},{"category":"internal","date":"2027-02-15","region":"NSW","title":"Checkpoint"},{"category":"rollout","date":"2027-02-23","region":"QLD","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-24","region":"QLD","title":"Go-Live"},{"category":"internal","date":"2027-03-01","regions":["WA","QLD"],"title":"Checkpoint"},{"category":"rollout","date":"2027-03-02","region":"NZ","title":"Funstoppable Event"},{"category":"rollout","date":"2027-03-03","region":"NZ","title":"Go-Live"},{"category":"internal","date":"2027-03-08","region":"NZ","title":"Checkpoint"},{"category":"rollout","date":"2027-03-08","end":"2027-03-19","region":"USA","title":"USA User Acceptance Testing Period","short":"USA · UAT"},{"category":"rollout","date":"2027-03-23","region":"CO","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"TX","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"CA","title":"Go-Live"},{"category":"rollout","date":"2027-03-29","end":"2027-03-31","region":"USA","title":"USA Contingency Week","short":"USA · Contingency"},{"category":"internal","date":"2027-03-30","region":"USA","title":"Checkpoint"}]}</script>
+  <script id="calendar-data" type="application/json">{"start":"2027-01-04","end":"2027-12-31","categories":{"external":{"label":"External Meetings | Contractual Obligations","colour":"#7042CE"},"working":{"label":"External Meetings","colour":"#AC43B6"},"internal":{"label":"Internal Meetings","colour":"#1463D8"},"rollout":{"label":"Global Rollout","colour":"#508968"},"resourcing":{"label":"Resourcing","colour":"#D6790B"}},"reviews":{"category":"external","title":"Hypercare Service Review","cadence":"Weekly during Hypercare","detail":"At least two weeks from each venue’s go-live and again from full deployment. Full Deployment dates are tentative.","tentativeRegions":["Full Deployment"],"regions":{"VIC":["2027-02-08","2027-02-15","2027-02-22"],"NSW":["2027-02-15","2027-02-22","2027-03-01"],"WA":["2027-02-22","2027-03-01","2027-03-08"],"QLD":["2027-03-01","2027-03-08","2027-03-15"],"NZ":["2027-03-08","2027-03-15","2027-03-22"],"USA":["2027-03-30","2027-04-05","2027-04-12"],"Full Deployment":["2027-03-30","2027-04-05","2027-04-12"]}},"forums":[{"category":"external","title":"Strategic Steering Committee","cadence":"Quarterly","detail":"The third-quarter meeting week is still to be agreed.","weeks":["2027-01-18","2027-04-19","2027-10-18"]},{"category":"external","title":"Operational Review Meetings","short":"Operational review","cadence":"Monthly review · fortnightly follow-up","detail":"Second Wednesday of each month, then two weeks later. A fifth Wednesday is skipped to keep the next review in week two.","wednesdays":[2,4]},{"category":"external","title":"Annual Strategic Review","cadence":"Annually","weeks":["2027-09-27"]},{"category":"external","title":"Payment Processing Service Fee Review","cadence":"Quarterly through October 2027","weeks":["2027-01-18","2027-04-19","2027-07-19","2027-10-18"]},{"category":"external","title":"Executive Offsite Session","cadence":"Annually · additional sessions as required","weeks":["2027-06-21"]},{"category":"external","title":"Management Meetings (Service Levels)","cadence":"On request","detail":"No fixed frequency. The parties meet as reasonably requested. The three weeks shown are proposals only.","weeks":["2027-03-01","2027-03-22","2027-04-12"]}],"weekly":[{"id":"product","title":"Product Working Session","short":"Product","weekday":null,"lead":"Fever","duration":"1 hour","detail":"Agree what to build next, why it matters and which releases are ready for each region.","topics":["Rank roadmap requests and record their status.","Check release readiness before each go-live.","Review venue feedback and route incidents to Hypercare.","Record product decisions and escalate exceptions to SteerCo."]},{"id":"growth","title":"Growth/Commercial Working Session","short":"Growth/Commercial","weekday":"Wednesday","lead":"Fever","duration":"1 hour","detail":"Review trading by brand and venue, then align pricing, offers and campaigns on one calendar.","topics":["Review conversion and channel mix.","Evaluate pricing and yield tests.","Refine bundles, add-ons and promotions.","Align campaigns and distribution with peak dates.","Assign owners and deadlines for configuration changes."]},{"id":"performance","title":"Marketing Performance (Results \u0026 Insights)","short":"Marketing Performance","weekday":"Wednesday","lead":"Fever","duration":"1 hour","detail":"Compare marketing results with the plan and decide where to invest, what to test and what to stop.","topics":["Compare spend and returns by channel, brand and region.","Check budget pacing and reallocation.","Review campaigns and creative.","Track SEO, GEO, local listings and reviews.","Assess CRM, audience growth and repeat visits."]},{"id":"wip","title":"Marketing WIPs","short":"Marketing WIPs","weekday":"Monday","lead":"Funlab","duration":"1 hour","detail":"Resolve outstanding marketing tasks between Funlab and Fever.","topics":["Check which assets are needed or received.","Resolve Meta access requests.","Agree what still needs to be shared or reviewed."]},{"id":"readiness","title":"Operational Readiness Working Session","short":"Operational Readiness","weekday":null,"lead":"Fever","duration":"1 hour","detail":"Check each venue’s launch evidence and agree what needs to change before go-live.","topics":["Assign owners and dates to checklist gaps.","Verify hardware and payment testing.","Confirm staff training and access.","Agree cutover, go/no-go criteria and launch support.","Apply lessons from previous launches."]}],"decisions":{"vic-launch":"Confirm whether all VIC venues go live on 2 February or 4 February, or split the venues evenly across both dates."},"events":[{"category":"resourcing","date":"2027-01-18","end":"2027-02-12","resource":"spain","firstName":"Alvaro","title":"Fever Spain","detail":"Onsite support from Spain"},{"category":"resourcing","date":"2027-01-18","end":"2027-02-05","resource":"content1","title":"Content 1","detail":"3 weeks onsite"},{"category":"resourcing","date":"2027-02-01","end":"2027-02-22","resource":"content2","title":"Content 2","detail":"3 weeks onsite"},{"category":"rollout","date":"2027-02-01","region":"VIC","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-02","region":"VIC","title":"Go-Live","decision":"vic-launch"},{"category":"rollout","date":"2027-02-04","region":"VIC","title":"Go-Live","decision":"vic-launch"},{"category":"internal","date":"2027-02-08","region":"VIC","title":"Checkpoint"},{"category":"rollout","date":"2027-02-09","region":"NSW","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-10","region":"NSW","title":"Go-Live"},{"category":"internal","date":"2027-02-15","region":"NSW","title":"Checkpoint"},{"category":"rollout","date":"2027-02-23","region":"QLD","title":"Funstoppable Event"},{"category":"rollout","date":"2027-02-24","region":"QLD","title":"Go-Live"},{"category":"internal","date":"2027-03-01","regions":["WA","QLD"],"title":"Checkpoint"},{"category":"rollout","date":"2027-03-02","region":"NZ","title":"Funstoppable Event"},{"category":"rollout","date":"2027-03-03","region":"NZ","title":"Go-Live"},{"category":"internal","date":"2027-03-08","region":"NZ","title":"Checkpoint"},{"category":"rollout","date":"2027-03-08","end":"2027-03-19","region":"USA","title":"USA User Acceptance Testing Period","short":"USA · UAT"},{"category":"rollout","date":"2027-03-23","region":"CO","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"TX","title":"Go-Live"},{"category":"rollout","date":"2027-03-23","region":"CA","title":"Go-Live"},{"category":"rollout","date":"2027-03-29","end":"2027-03-31","region":"USA","title":"USA Contingency Week","short":"USA · Contingency"},{"category":"internal","date":"2027-03-30","region":"USA","title":"Checkpoint"}]}</script>
   <script>// Use UTC throughout: a venue's meeting day must not move with the viewer's timezone.
 const ProgramCalendar=(()=>{
-  const source=JSON.parse(document.getElementById('calendar-data').textContent);
-  const stamp=d=>new Date(d).toISOString().slice(0,10);
-  const fmt=(d,options)=>new Intl.DateTimeFormat('en-AU',{...options,timeZone:'UTC'}).format(new Date(d));
-  const short=d=>fmt(d,{day:'numeric',month:'short'});
-  const monthName=m=>fmt(m+'-01',{month:'long'});
-  const full=d=>fmt(d,{dateStyle:'full'});
-  const safe=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const icon=path=>`<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-  const book=icon('M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 15h2m3 0h2');
-  const close=icon('M6 6l12 12M6 18 18 6');
-  const list=icon('M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11');
-  const repeat=icon('m15 3 4 4-4 4M4 12V9a2 2 0 0 1 2-2h13M9 21l-4-4 4-4m11-1v3a2 2 0 0 1-2 2H5');
-  const filterIcon=icon('M3 6h18M6 12h12m-9 6h6');
-  const down=icon('m6 9 6 6 6-6');
-  const flag=icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0');
-  const usStates={CO:'Colorado',TX:'Texas',CA:'California'};
-  const places={VIC:'Victoria',NSW:'New South Wales',WA:'Western Australia',QLD:'Queensland',NZ:'New Zealand',...usStates};
-  const locationLabel=code=>usStates[code]?`${usStates[code]}, USA`:places[code]||code;
-  const inRegion=(event,code)=>!code||event.region===code||event.regions?.includes(code)||(code==='USA'&&Object.hasOwn(usStates,event.region));
-  const covers=(e,d)=>e.date===d||(e.end&&e.date<d&&d<=e.end);
-  const span=e=>`${e.date.slice(0,7)===e.end.slice(0,7)?Number(e.date.slice(-2)):short(e.date)}–${short(e.end)}`;
-  const checkpointIcon=icon('M4 5h16v13H4zM9 5V3h6v2m-7 6 3 3 5-6');
+const source=JSON.parse(document.getElementById('calendar-data').textContent);
+const stamp=d=>new Date(d).toISOString().slice(0,10);
+const fmt=(d,options)=>new Intl.DateTimeFormat('en-AU',{...options,timeZone:'UTC'}).format(new Date(d));
+const short=d=>fmt(d,{day:'numeric',month:'short'});
+const monthName=m=>fmt(m+'-01',{month:'long'});
+const full=d=>fmt(d,{dateStyle:'full'});
+const safe=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=path=>`<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+const book=icon('M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 15h2m3 0h2');
+const close=icon('M6 6l12 12M6 18 18 6');
+const list=icon('M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11');
+const repeat=icon('m15 3 4 4-4 4M4 12V9a2 2 0 0 1 2-2h13M9 21l-4-4 4-4m11-1v3a2 2 0 0 1-2 2H5');
+const filterIcon=icon('M3 6h18M6 12h12m-9 6h6');
+const down=icon('m6 9 6 6 6-6');
+const flag=icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0');
+const usStates={CO:'Colorado',TX:'Texas',CA:'California'};
+const places={VIC:'Victoria',NSW:'New South Wales',WA:'Western Australia',QLD:'Queensland',NZ:'New Zealand',...usStates};
+const locationLabel=code=>usStates[code]?`${usStates[code]}, USA`:places[code]||code;
+const inRegion=(event,code)=>!code||event.region===code||event.regions?.includes(code)||(code==='USA'&&Object.hasOwn(usStates,event.region));
+const covers=(e,d)=>e.date===d||(e.end&&e.date<d&&d<=e.end);
+const span=e=>`${e.date.slice(0,7)===e.end.slice(0,7)?Number(e.date.slice(-2)):short(e.date)}–${short(e.end)}`;
+const checkpointIcon=icon('M4 5h16v13H4zM9 5V3h6v2m-7 6 3 3 5-6');
 
-  function mount(root,{config=source,resourceNames={}}={}){
-    const {start,end,categories,reviews,forums}=config;
-    const days=[];
-    for(let t=Date.parse(start);t<=Date.parse(end);t+=86400000)days.push(stamp(t));
-    const months=[...new Set(days.map(d=>d.slice(0,7)))];
-    const definitions=[...forums,reviews];
-    const hypercare=Object.entries(reviews.regions).flatMap(([region,dates])=>dates.map((date,i)=>({
-      date,region,category:reviews.category,title:`${reviews.title} - ${region}`,review:i+1,
-      forum:reviews,tentative:reviews.tentativeRegions.includes(region)
-    })));
-    // A week commencing date locates a week band, never a Monday booking.
-    // Count Wednesdays within each month so a fifth Wednesday cannot cause drift.
-    const regular=forums.flatMap(forum=>{
-      const base={forum,category:forum.category,title:forum.title,short:forum.short};
-      if(forum.weeks)return forum.weeks.map(date=>({...base,date,week:true}));
-      return days.filter(day=>{
-        const d=new Date(day);
-        return d.getUTCDay()===3&&forum.wednesdays.includes(Math.ceil(d.getUTCDate()/7));
-      }).map(date=>({...base,date,slot:Number(date.slice(-2))<=14?'Monthly review':'Follow-up'}));
-    });
-    const milestones=config.events.map(e=>{
-      if(e.category==='resourcing'){
-        const name=resourceNames[e.resource]||e.firstName;
-        const forum={title:e.title,category:e.category,cadence:e.detail,detail:name||'Name TBC'};
-        definitions.push(forum);
-        return {...e,forum,title:name||e.title,name};
-      }
-      const checkpoint=e.category==='internal'&&e.title==='Checkpoint';
-      if(!checkpoint&&e.category!=='rollout')return e;
-      let forum=definitions.find(f=>f.category===e.category&&f.title===e.title);
-      if(!forum){
-        const cadence=checkpoint?'Before the same-day Hypercare Service Review':e.end?'Global Rollout · period':'Global Rollout · milestones';
-        forum={title:e.title,category:e.category,cadence};
-        definitions.push(forum);
-      }
-      const area=e.regions?.join(' & ')||e.region;
-      return {...e,forum,checkpoint,title:e.end?e.title:`${area} · ${e.title}`,tentative:!!e.decision};
-    });
-    // Relative order only: no meeting times were supplied.
-    const order=e=>e.checkpoint?0:e.end?2:1;
-    const events=[...hypercare,...regular,...milestones].sort((a,b)=>(a.date||'z').localeCompare(b.date||'z')||order(a)-order(b));
-    const groups=Object.entries(categories);
-    const regions=[...new Set([...Object.keys(reviews.regions),...milestones.flatMap(e=>e.regions||[e.region]).filter(Boolean)])];
-    const monthOf=e=>e.date?.slice(0,7);
-    const colour=e=>`data-hues="${e.category}" style="--event:${categories[e.category].colour}"`;
-    const tag=e=>`<span class="pc-tag" style="--event:${categories[e.category].colour}">${safe(categories[e.category].label)}</span>`;
-    // Derive every colour treatment from the event data, including days with
-    // overlapping meetings and periods. Each category gets an equal segment.
-    function palette(items){
-      const keys=[...new Set(items.map(e=>e.category))];
-      if(!keys.length)return '';
-      const stops=keys.map((k,i)=>`${categories[k].colour} ${100*i/keys.length}% ${100*(i+1)/keys.length}%`);
-      return `data-hues="${keys.join(' ')}" style="--accent:${categories[keys[0]].colour};--mix:${stops.join(',')}"`;
-    }
-    const title=e=>safe(e.title)+(e.review?` · Review ${e.review}`:'')+(e.tentative?' · TBC':'')+
-      (e.checkpoint?' · Before Hypercare':'')+(e.end?` · ${span(e)}`:'');
-    const get=s=>root.querySelector(s);
-    let month=monthOf(events.find(e=>e.date)||{})||months[0],mode='month',region='',meeting='';
-    const selected=new Set();
-    const includes=key=>!selected.size||selected.has(key);
-    const inScope=e=>inRegion(e,region)&&(!meeting||e.forum?.title===meeting);
-    const filtered=()=>events.filter(e=>includes(e.category)&&inScope(e));
-    const inPeriod=(e,m)=>monthOf(e)===m||(e.end&&monthOf(e)<m&&e.end.slice(0,7)>=m);
-    const options=values=>values.map(v=>`<option>${safe(v)}</option>`).join('');
-    root.innerHTML=`
-      <div class="pc-heading">
-        ${document.getElementById('course-art').innerHTML}
-        <div class="pc-range">${book} ${short(start)} – ${short(end)} ${end.slice(0,4)}</div>
-        <h1>Program calendar</h1>
-        <div class="pc-summary" aria-live="polite"></div>
-      </div>
-      <div class="pc-controls">
-        <div class="pc-switch" role="group" aria-label="Calendar view">
-          <button data-mode="month">${book} Month</button><button data-mode="agenda">${list} Agenda</button>
-          <button data-mode="cadences">${repeat} Cadences</button>
-        </div>
-        <div class="pc-filter">
-          <details class="pc-categories">
-            <summary>${filterIcon}<span>All categories</span>${down}</summary>
-            <div class="pc-menu" role="group" aria-label="Filter categories">
-              <button data-all aria-pressed="true">All categories ${icon('M4 12l5 5L20 6')}</button>
-              <div class="pc-choices">${groups.map(([key,c])=>`<label style="--event:${c.colour}">
-                <input type="checkbox" value="${safe(key)}">${tag({category:key})}
-              </label>`).join('')}</div>
-              <button data-done>Done</button>
-            </div>
-          </details>
-          <select aria-label="Event type"><option value="">All event types</option>${options(definitions.map(f=>f.title))}</select>
-          <select aria-label="Region"><option value="">All regions</option>${regions.map(code=>`<option value="${safe(code)}">${safe(usStates[code]?`${code} · ${usStates[code]}`:code)}</option>`).join('')}</select>
-        </div>
-        <div class="pc-months" role="group" aria-label="Choose month"></div>
-      </div>
-      <section class="pc-main card" aria-label="Calendar dates"></section>
-      <dialog aria-labelledby="pc-day-title" class="pc-dialog"></dialog>`;
-    const dialog=get('dialog');
-    const menu=get('.pc-categories');
-    const choices=[...menu.querySelectorAll('input')];
-    function closeMenu(){
-      menu.open=false;
-      menu.querySelector('summary').focus({preventScroll:true});
-    }
-    menu.onkeydown=e=>{if(e.key==='Escape'&&menu.open)closeMenu()};
-    menu.onfocusout=e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false};
-    const dismiss=e=>{if(!menu.contains(e.target))menu.open=false};
-    menu.ontoggle=()=>{
-      if(menu.open)document.addEventListener('pointerdown',dismiss);
-      else document.removeEventListener('pointerdown',dismiss);
-    };
+function mount(root,{config=source,resourceNames={},meetingBriefs={}}={}){
+const {start,end,categories,reviews,forums}=config;
+const days=[];
+for(let t=Date.parse(start);t<=Date.parse(end);t+=86400000)days.push(stamp(t));
+const months=[...new Set(days.map(d=>d.slice(0,7)))];
+const sessions=config.weekly.map(s=>({...s,category:'working',
+cadence:`Weekly · ${s.weekday?s.weekday+'s':'Day TBC'} · ${s.duration} · Led by ${s.lead}`
+}));
+const definitions=[...forums,reviews,...sessions];
+const hypercare=Object.entries(reviews.regions).flatMap(([region,dates])=>dates.map((date,i)=>({
+date,region,category:reviews.category,title:`${reviews.title} - ${region}`,review:i+1,
+forum:reviews,tentative:reviews.tentativeRegions.includes(region)
+})));
+// A week commencing date locates a week band, never a Monday booking.
+// Count Wednesdays within each month so a fifth Wednesday cannot cause drift.
+const regular=forums.flatMap(forum=>{
+const base={forum,category:forum.category,title:forum.title,short:forum.short};
+if(forum.weeks)return forum.weeks.map(date=>({...base,date,week:true}));
+return days.filter(day=>{
+const d=new Date(day);
+return d.getUTCDay()===3&&forum.wednesdays.includes(Math.ceil(d.getUTCDate()/7));
+}).map(date=>({...base,date,slot:Number(date.slice(-2))<=14?'Monthly review':'Follow-up'}));
+});
+// Undated sessions use Monday as a week key only. Each dated series
+// follows its own weekday, even when a week crosses a month boundary.
+const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const weekly=sessions.flatMap(forum=>{
+const weekday=weekdays.indexOf(forum.weekday||'Monday');
+return days.filter(d=>new Date(d).getUTCDay()===weekday).map(date=>({
+date,forum,category:forum.category,title:forum.title,short:forum.short,session:true,week:!forum.weekday
+}));
+});
+const milestones=config.events.map(e=>{
+if(e.category==='resourcing'){
+const name=resourceNames[e.resource]||e.firstName;
+const forum={title:e.title,category:e.category,cadence:e.detail,detail:name||'Name TBC'};
+definitions.push(forum);
+return {...e,forum,title:name||e.title,name};
+}
+const checkpoint=e.category==='internal'&&e.title==='Checkpoint';
+if(!checkpoint&&e.category!=='rollout')return e;
+let forum=definitions.find(f=>f.category===e.category&&f.title===e.title);
+if(!forum){
+const cadence=checkpoint?'Before the same-day Hypercare Service Review':e.end?'Global Rollout · period':'Global Rollout · milestones';
+forum={title:e.title,category:e.category,cadence};
+definitions.push(forum);
+}
+const area=e.regions?.join(' & ')||e.region;
+return {...e,forum,checkpoint,title:e.end?e.title:`${area} · ${e.title}`,tentative:!!e.decision};
+});
+// Relative order only: no meeting times were supplied.
+const order=e=>e.checkpoint?0:e.end?3:e.session?2:1;
+const events=[...hypercare,...regular,...milestones,...weekly].sort((a,b)=>(a.date||'z').localeCompare(b.date||'z')||order(a)-order(b));
+const groups=Object.entries(categories);
+const regions=[...new Set([...Object.keys(reviews.regions),...milestones.flatMap(e=>e.regions||[e.region]).filter(Boolean)])];
+const monthOf=e=>e.date?.slice(0,7);
+const colour=e=>`data-hues="${e.category}" style="--event:${categories[e.category].colour}"`;
+const tag=e=>`<span class="pc-tag" style="--event:${categories[e.category].colour}">${safe(categories[e.category].label)}</span>`;
+// Derive every colour treatment from the event data, including days with
+// overlapping meetings and periods. Each category gets an equal segment.
+function palette(items){
+const keys=[...new Set(items.map(e=>e.category))];
+if(!keys.length)return '';
+const stops=keys.map((k,i)=>`${categories[k].colour} ${100*i/keys.length}% ${100*(i+1)/keys.length}%`);
+return `data-hues="${keys.join(' ')}" style="--accent:${categories[keys[0]].colour};--mix:${stops.join(',')}"`;
+}
+const title=e=>safe(e.title)+(e.review?` · Review ${e.review}`:'')+(e.tentative?' · TBC':'')+
+(e.checkpoint?' · Before Hypercare':'')+(e.end?` · ${span(e)}`:'');
+const get=s=>root.querySelector(s);
+let month=monthOf(events.find(e=>e.date)||{})||months[0],mode='month',region='',meeting='';
+const selected=new Set();
+const includes=key=>!selected.size||selected.has(key);
+const inScope=e=>inRegion(e,region)&&(!meeting||e.forum?.title===meeting);
+const filtered=()=>events.filter(e=>includes(e.category)&&inScope(e));
+const inPeriod=(e,m)=>monthOf(e)===m||(e.end&&monthOf(e)<m&&e.end.slice(0,7)>=m);
+const options=values=>values.map(v=>`<option>${safe(v)}</option>`).join('');
+root.innerHTML=`
+<div class="pc-heading">
+${document.getElementById('course-art').innerHTML}
+<div class="pc-range">${book} ${short(start)} – ${short(end)} ${end.slice(0,4)}</div>
+<h1>Program calendar</h1>
+<div class="pc-summary" aria-live="polite"></div>
+</div>
+<div class="pc-controls">
+<div class="pc-switch" role="group" aria-label="Calendar view">
+<button data-mode="month">${book} Month</button><button data-mode="agenda">${list} Agenda</button>
+<button data-mode="cadences">${repeat} Cadences</button>
+</div>
+<div class="pc-filter">
+<details class="pc-categories">
+<summary>${filterIcon}<span>All categories</span>${down}</summary>
+<div class="pc-menu" role="group" aria-label="Filter categories">
+<button data-all aria-pressed="true">All categories ${icon('M4 12l5 5L20 6')}</button>
+<div class="pc-choices">${groups.map(([key,c])=>`<label style="--event:${c.colour}">
+<input type="checkbox" value="${safe(key)}">${tag({category:key})}
+</label>`).join('')}</div>
+<button data-done>Done</button>
+</div>
+</details>
+<select aria-label="Event type"><option value="">All event types</option>${options(definitions.map(f=>f.title))}</select>
+<select aria-label="Region"><option value="">All regions</option>${regions.map(code=>`<option value="${safe(code)}">${safe(usStates[code]?`${code} · ${usStates[code]}`:code)}</option>`).join('')}</select>
+</div>
+<div class="pc-months" role="group" aria-label="Choose month"></div>
+</div>
+<section class="pc-main card" aria-label="Calendar dates"></section>
+<dialog aria-labelledby="pc-day-title" class="pc-dialog"></dialog>`;
+const dialog=get('dialog');
+const menu=get('.pc-categories');
+const choices=[...menu.querySelectorAll('input')];
+function closeMenu(){
+menu.open=false;
+menu.querySelector('summary').focus({preventScroll:true});
+}
+menu.onkeydown=e=>{if(e.key==='Escape'&&menu.open)closeMenu()};
+menu.onfocusout=e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false};
+const dismiss=e=>{if(!menu.contains(e.target))menu.open=false};
+menu.ontoggle=()=>{
+if(menu.open)document.addEventListener('pointerdown',dismiss);
+else document.removeEventListener('pointerdown',dismiss);
+};
 
-    // Preview a category without changing the visible schedule or its counts.
-    function spotlight(key){
-      root.classList.toggle('pc-preview',!!key);
-      if(key)root.style.setProperty('--spot',categories[key].colour);
-      else root.style.removeProperty('--spot');
-      for(const el of root.querySelectorAll('[data-hues]')){
-        el.classList.toggle('pc-match',!!key&&el.dataset.hues.split(' ').includes(key));
-      }
-    }
-    root.onpointerover=e=>{
-      const chip=e.target.closest('[data-isolate]');
-      if(e.pointerType==='mouse'&&chip&&!chip.contains(e.relatedTarget))spotlight(chip.dataset.isolate);
-    };
-    root.onpointerout=e=>{
-      const chip=e.target.closest('[data-isolate]');
-      if(e.pointerType==='mouse'&&chip&&!chip.contains(e.relatedTarget))spotlight();
-    };
-    const surface=get('.pc-main');
-    surface.addEventListener('focusin',e=>{
-      if(e.target.matches('[data-isolate]'))spotlight(e.target.dataset.isolate);
-    });
-    surface.addEventListener('focusout',e=>{if(e.target.matches('[data-isolate]'))spotlight()});
-    function legend(){
-      const scope=events.filter(e=>inScope(e)&&(mode!=='month'||inPeriod(e,month)));
-      return `<div class="pc-legend" role="group" aria-label="Quick category filters">
-        <button class="pc-all" data-isolate="" aria-pressed="${!selected.size}" title="Show all categories">All</button>
-        ${groups.map(([key,c])=>{
-          const count=scope.filter(e=>e.category===key).length;
-          const pressed=selected.has(key);
-          const action=pressed&&selected.size===1?'Show all categories':`Show only ${c.label}`;
-          return `<button class="pc-tag" data-isolate="${key}" aria-pressed="${pressed}" title="${safe(action)}"
-            style="--event:${c.colour}">${safe(c.label)}<b>${count}</b></button>`;
-        }).join('')}</div>`;
-    }
+// Preview a category without changing the visible schedule or its counts.
+function spotlight(key){
+root.classList.toggle('pc-preview',!!key);
+if(key)root.style.setProperty('--spot',categories[key].colour);
+else root.style.removeProperty('--spot');
+for(const el of root.querySelectorAll('[data-hues]')){
+el.classList.toggle('pc-match',!!key&&el.dataset.hues.split(' ').includes(key));
+}
+}
+root.onpointerover=e=>{
+const chip=e.target.closest('[data-isolate]');
+if(e.pointerType==='mouse'&&chip&&!chip.contains(e.relatedTarget))spotlight(chip.dataset.isolate);
+};
+root.onpointerout=e=>{
+const chip=e.target.closest('[data-isolate]');
+if(e.pointerType==='mouse'&&chip&&!chip.contains(e.relatedTarget))spotlight();
+};
+const surface=get('.pc-main');
+surface.addEventListener('focusin',e=>{
+if(e.target.matches('[data-isolate]'))spotlight(e.target.dataset.isolate);
+});
+surface.addEventListener('focusout',e=>{if(e.target.matches('[data-isolate]'))spotlight()});
+function legend(){
+const scope=events.filter(e=>inScope(e)&&(mode!=='month'||inPeriod(e,month)));
+return `<div class="pc-legend" role="group" aria-label="Quick category filters">
+<button class="pc-all" data-isolate="" aria-pressed="${!selected.size}" title="Show all categories">All</button>
+${groups.map(([key,c])=>{
+const count=scope.filter(e=>e.category===key).length;
+const pressed=selected.has(key);
+const action=pressed&&selected.size===1?'Show all categories':`Show only ${c.label}`;
+return `<button class="pc-tag" data-isolate="${key}" aria-pressed="${pressed}" title="${safe(action)}"
+style="--event:${c.colour}">${safe(c.label)}<b>${count}</b></button>`;
+}).join('')}</div>`;
+}
 
-    function decisionNote(items){
-      const decisions=new Map(items.filter(e=>e.decision).map(e=>[e.decision,e]));
-      return [...decisions].map(([key,e])=>`<div class="pc-action" ${colour(e)}>${flag}<b>Decision needed</b><span>${safe(config.decisions[key])}</span></div>`).join('');
-    }
-    function eventLine(e){
-      if(e.resource)return personRow(e);
-      const rollout=e.category==='rollout';
-      const context=rollout?safe(locationLabel(e.region)):[e.slot,e.forum?.cadence,!e.review&&!e.checkpoint&&e.region].filter(Boolean).map(safe).join(' · ');
-      const badge=[e.decision?'Option · TBC':e.tentative?'TBC':'',e.review?`Review ${e.review}`:'',e.week?'Day TBC':'',e.end?span(e):''].filter(Boolean).join(' · ');
-      return `<div class="pc-line${rollout?' pc-rollout':''}${e.end?' pc-range-line':''}${e.checkpoint?' pc-checkpoint':''}" ${colour(e)}>
-        <span><b>${safe(e.title)}</b><small>${tag(e)}${context?' · '+context:''}</small></span>
-        ${badge?`<strong>${badge}</strong>`:''}
-      </div>`;
-    }
-    function agenda(items){
-      return [...new Set(items.map(e=>e.date))].map(date=>{
-        const same=items.filter(e=>e.date===date);
-        return [true,false].map(week=>{
-          const entries=same.filter(e=>!!e.week===week);
-          if(!entries.length)return '';
-          const label=week?`Week commencing ${short(date)}`:date?fmt(date,{weekday:'long',day:'numeric',month:'long'}):'Dates to confirm';
-          return `<section class="pc-date-group"><h3>${label}</h3>${entries.map(eventLine).join('')}</section>`;
-        }).join('');
-      }).join('');
-    }
-    function cadences(matches){
-      const cards=definitions.map(f=>{
-        const entries=matches.filter(e=>e.forum===f);
-        if(!entries.length)return '';
-        const dates=[...new Set(entries.filter(e=>e.date).map(e=>e.date))];
-        return `<article ${colour(f)}><h3>${safe(f.title)}</h3><b>${safe(f.cadence)}</b>
-          ${f.detail?`<p>${safe(f.detail)}</p>`:''}
-          <div>${dates.map(d=>{
-            const same=entries.filter(e=>e.date===d);
-            const first=same[0];
-            const label=first.end?span(first):`${f.weeks?'w/c ':''}${short(d)}`;
-            const area=first.checkpoint?` · ${safe(first.regions?.join(' & ')||first.region)}`:'';
-            const target=first.end?`data-period="${events.indexOf(first)}"`:`data-${f.weeks?'week':'day'}="${d}"`;
-            return `<button ${target}>${label}${area}${same.every(e=>e.tentative)?' · TBC':''}</button>`;
-          }).join('')}</div>
-        </article>`;
-      }).join('');
-      return `${decisionNote(matches)}${cards?`<div class="pc-cadences">${cards}</div>`:'<p class="pc-empty">No meeting series or milestones match these filters.</p>'}`;
-    }
-    function ticket(e){
-      if(e.checkpoint){
-        return `<span class="pc-event pc-checkpoint" ${colour(e)}><b>${checkpointIcon}${safe(e.title)}</b><span>Before Hypercare</span></span>`;
-      }
-      if(e.category==='rollout'){
-        return `<span class="pc-event pc-rollout${e.decision?' pc-option':''}" ${colour(e)}>
-          <b>${flag}${safe(e.title)}</b><span>${e.decision?'Date option · TBC':safe(locationLabel(e.region))}</span>
-        </span>`;
-      }
-      return `<span class="pc-event" ${colour(e)}>${e.review?
-        `<b>${safe(e.region)} · Review ${e.review}${e.tentative?' · TBC':''}</b><span>${safe(reviews.title)}</span>`:
-        `<b>${safe(e.short||e.title)}</b><span>${safe(e.slot||e.region||categories[e.category].label)}</span>`}</span>`;
-    }
-    // Person buttons are siblings of the day button, never nested controls.
-    const person=icon('M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z');
-    const personLabel=e=>`${safe(e.name||'Name TBC')} · ${safe(e.forum.title)}`;
-    function staffMarker(staff,date){
-      const icons=staff.length>3?'':staff.map(e=>`<button data-person="${events.indexOf(e)}" aria-haspopup="dialog"
-        title="${personLabel(e)}" aria-label="${personLabel(e)}, ${full(date)}">${person}</button>`).join('');
-      return `<div class="pc-people" ${colour(staff[0])}>
-        ${icons}<button class="pc-count" data-team="${date}" aria-label="View ${staff.length} onsite, ${full(date)}" aria-haspopup="dialog">
-          ${person}<b>${staff.length}</b>
-        </button></div>`;
-    }
-    function personRow(e){
-      return `<button class="pc-line pc-staff-line" ${colour(e)} data-person="${events.indexOf(e)}">
-        ${person}<span><b>${safe(e.title)}</b><small>${safe(e.name?e.forum.title:'Name TBC')} · ${safe(e.detail)}</small></span>
-        <strong>${span(e)}</strong>${icon('m9 6 6 6-6 6')}</button>`;
-    }
-    function showDetails(heading,items,body){
-      dialog.innerHTML=`<div class="dialogtop" ${palette(items)}><h2 id="pc-day-title">${heading}</h2>
-        <button class="btn square" aria-label="Close" data-close>${close}</button></div>${body}`;
-      if(!dialog.open)dialog.showModal();
-      dialog.scrollTop=0;
-      dialog.querySelector('[data-close]').focus({preventScroll:true});
-    }
-    function showPerson(e){
-      const back=dialog.open?`<button class="text" data-back>${icon('m15 6-6 6 6 6')} Back to list</button>`:'';
-      showDetails('Resourcing',[e],`<div class="pc-profile"><div>${person}</div><section>
-        <h3>${safe(e.name||'Name TBC')}</h3><b>${safe(e.forum.title)}</b>
-        <p>${safe(e.detail)}</p><strong>${book}${span(e)} ${e.end.slice(0,4)}</strong>${back}
-      </section></div>`);
-    }
-    function periodsForWeek(week,periods){
-      const bars=[];
-      for(const e of periods){
-        if(e.resource)continue;
-        const covered=week.filter(day=>day&&covers(e,day));
-        if(!covered.length)continue;
-        const start=week.indexOf(covered[0])+1;
-        bars.push(`<button class="pc-period" data-period="${events.indexOf(e)}" data-hues="${e.category}" aria-label="${title(e)}"
-          style="--event:${categories[e.category].colour};grid-column:${start} / span ${covered.length}">
-          ${flag}<span class="pc-long">${safe(e.title)}</span><span class="pc-compact">${safe(e.short||e.title)}</span>
-          <b>${span(e)}</b></button>`);
-      }
-      return bars.length?`<div class="pc-periods">${bars.join('')}</div>`:'';
-    }
-    function grid(dates,items){
-      const blanks=(new Date(dates[0]).getUTCDay()+6)%7;
-      const days=[...Array(blanks).fill(null),...dates];
-      while(days.length%7)days.push(null);
-      const periods=items.filter(e=>e.end);
-      const headings=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="pc-weekday">${d}</div>`).join('');
-      function cell(d){
-        if(!d)return '<div class="pc-pad" aria-hidden="true"></div>';
-        const same=items.filter(e=>e.date===d&&!e.week&&!e.end);
-        const active=periods.filter(e=>covers(e,d));
-        const weekend=[0,6].includes(new Date(d).getUTCDay())?' pc-weekend':'';
-        const day=`<time datetime="${d}">${Number(d.slice(-2))}</time>`;
-        if(!same.length&&!active.length)return `<div class="pc-day${weekend}">${day}</div>`;
-        const limit=same[0]?.checkpoint?4:3;
-        const entries=same.slice(0,limit).map(ticket).join('');
-        const dayEvents=[...same,...active];
-        const staff=active.filter(e=>e.resource);
-        const text=dayEvents.map(title).join('; ')+(staff.length?` · ${staff.length} onsite`:'');
-        const period=active.some(e=>!e.resource)?' pc-in-period':'';
-        const dayButton=`<button class="pc-day${same.length?' pc-busy':''}${period}${weekend}" data-day="${d}" ${palette(dayEvents)} title="${text}" aria-label="${full(d)}: ${text}">
-          ${day}${entries?`<span class="pc-entries">${entries}${same.length>limit?`<small>+${same.length-limit} more</small>`:''}</span>`:''}
-          </button>`;
-        return staff.length?`<div class="pc-staffed">${dayButton}${staffMarker(staff,d)}</div>`:dayButton;
-      }
-      let body='';
-      for(let i=0;i<days.length;i+=7){
-        const week=days.slice(i,i+7);
-        const weeks=items.filter(e=>e.date===week[0]&&e.week);
-        const band=weeks.length?`<button class="pc-week" data-week="${week[0]}">
-          <b>Week of ${short(week[0])} <small>Day TBC</small></b>
-          ${weeks.map(e=>`<span ${colour(e)}>${safe(e.title)}</span>`).join('')}${icon('m9 6 6 6-6 6')}</button>`:'';
-        body+=`${band}${periodsForWeek(week,periods)}${week.map(cell).join('')}`;
-      }
-      return `<div class="pc-grid">${headings}${body}</div>`;
-    }
-    function render(){
-      if(root.classList.contains('pc-preview'))spotlight();
-      const matches=filtered();
-      const pending=matches.filter(e=>!e.date||e.tentative);
-      get('.pc-summary').innerHTML=`<span><b>${matches.length-pending.length}</b> planned</span><span><b>${pending.length}</b> TBC</span>`;
-      const active=groups.filter(([key])=>includes(key));
-      const filterLabel=!selected.size?'All categories':selected.size===1?active[0][1].label:`${selected.size} categories`;
-      get('.pc-categories summary span').textContent=filterLabel;
-      get('[data-all]').setAttribute('aria-pressed',String(!selected.size));
-      menu.classList.toggle('pc-filtered',!!selected.size);
-      const inMonth=m=>matches.filter(e=>inPeriod(e,m));
-      root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-      get('.pc-months').hidden=mode!=='month';
-      get('.pc-months').innerHTML=months.map(m=>{
-        const items=inMonth(m);
-        return `<button data-month="${m}" ${palette(items)} aria-pressed="${month===m}" aria-label="${monthName(m)}: ${items.length} events">
-          <span>${monthName(m).slice(0,3)}</span><b>${items.length}</b></button>`;
-      }).join('');
-      const main=get('.pc-main');
-      const mTitle=m=>`${monthName(m)} ${m.slice(0,4)}`;
-      const none=`<p class="pc-empty">${selected.size||region||meeting?'No matching events this month.':'No events scheduled this month.'}</p>`;
-      const viewTitle=mode==='month'?`${monthName(month)} <span>${month.slice(0,4)}</span>`:
-        mode==='agenda'?'Agenda':'Cadences &amp; milestones';
-      const header=`<div class="pc-head"><div><h2 aria-live="polite">${viewTitle}</h2>
-        ${mode==='cadences'?'<small>Proposed dates · w/c = week commencing</small>':''}</div>${legend()}</div>`;
-      if(mode==='cadences'){
-        main.innerHTML=header+cadences(matches);
-      }else if(mode==='agenda'){
-        const content=months.map(m=>{
-          const starting=matches.filter(e=>monthOf(e)===m);
-          return starting.length?`<section class="pc-agenda"><h2>${mTitle(m)}</h2>${decisionNote(starting)}${agenda(starting)}</section>`:'';
-        }).join('')+agenda(pending.filter(e=>!e.date));
-        main.innerHTML=header+(content||'<p class="pc-empty">No events match these filters.</p>');
-      }else{
-        const dates=days.filter(d=>d.startsWith(month));
-        const items=inMonth(month);
-        main.innerHTML=`${header}
-          ${decisionNote(items)}${grid(dates,items)}${!items.length?none:''}<div class="pc-mobile">${agenda(items.filter(e=>!e.resource))}</div>
-          ${pending.length?`<details class="pc-pending" ${pending.length===matches.length?'open':''}>
-            <summary>${down} Dates to confirm <b>${pending.length}</b></summary>${agenda(pending)}</details>`:''}`;
-      }
-    }
-    let listButton;
-    root.onclick=e=>{
-      const button=e.target.closest('button');
-      if(!button)return;
-      if(button.hasAttribute('data-isolate')){
-        const key=button.dataset.isolate;
-        const reset=!key||(selected.size===1&&selected.has(key));
-        choices.forEach(input=>input.checked=!reset&&input.value===key);
-        applyFilters();
-        if(e.detail===0)get(`[data-isolate="${key}"]`).focus({preventScroll:true});
-        return;
-      }
-      if(button.hasAttribute('data-done'))return closeMenu();
-      if(button.hasAttribute('data-all')){
-        choices.forEach(input=>input.checked=false);
-        applyFilters();
-        return closeMenu();
-      }
-      const {mode:nextMode,month:nextMonth,day,week,period,person,team}=button.dataset;
-      if(button.hasAttribute('data-close'))return dialog.close();
-      if(button.hasAttribute('data-back'))return listButton.click();
-      if(person!==undefined)return showPerson(events[person]);
-      if(events[period]?.resource)return showPerson(events[period]);
-      if(team){
-        const staff=filtered().filter(v=>v.resource&&covers(v,team));
-        if(staff.length===1)return showPerson(staff[0]);
-        listButton=button;
-        return showDetails(`Onsite · ${short(team)}`,staff,`<div class="pc-day-list">${staff.map(personRow).join('')}</div>`);
-      }
-      if(day||week||period!==undefined){
-        const range=events[period];
-        const heading=range?`${span(range)} ${range.date.slice(0,4)}`:week?`Week commencing ${short(week)} ${week.slice(0,4)}`:full(day);
-        const entries=range?[range]:filtered().filter(v=>covers(v,week||day)&&!!v.week===!!week).sort((a,b)=>order(a)-order(b));
-        const disclaimer=week?'Proposed week only. The meeting day is still to be agreed.':
-          entries.some(e=>e.checkpoint)?'Hold the internal checkpoint before the Hypercare Service Review. Meeting times are still to be confirmed.':
-          entries.every(e=>e.resource)?'Assignment dates include the first and last day.':
-          entries.some(e=>e.category==='rollout')?'Rollout dates are for planning. A date marked TBC is not confirmed.':'Proposed dates only. Check the invitation for confirmation.';
-        listButton=button;
-        return showDetails(heading,entries,`${decisionNote(entries)}<div class="pc-day-list">${entries.map(eventLine).join('')}</div>
-          <p class="pc-disclaimer">${disclaimer}</p>`);
-      }
-      if(nextMode)mode=nextMode;
-      if(nextMonth)month=nextMonth;
-      render();
-      if(nextMonth)get(`[data-month="${month}"]`).focus({preventScroll:true});
-    };
-    function applyFilters(event){
-      const meetingFilter=get('[aria-label="Event type"]');
-      const regionFilter=get('[aria-label="Region"]');
-      selected.clear();
-      choices.forEach(input=>{if(input.checked)selected.add(input.value)});
-      const visible=events.filter(e=>includes(e.category));
-      for(const option of meetingFilter.options)option.disabled=!!option.value&&!visible.some(e=>e.forum?.title===option.value);
-      for(const option of regionFilter.options)option.disabled=!!option.value&&!visible.some(e=>inRegion(e,option.value));
-      if(meetingFilter.selectedOptions[0]?.disabled)meetingFilter.value='';
-      if(regionFilter.selectedOptions[0]?.disabled)regionFilter.value='';
-      if(regionFilter.value&&meetingFilter.value&&!visible.some(e=>inRegion(e,regionFilter.value)&&e.forum?.title===meetingFilter.value)){
-        if(event?.target===regionFilter)meetingFilter.value='';
-        else regionFilter.value='';
-      }
-      meeting=meetingFilter.value;
-      region=regionFilter.value;
-      const withDates=filtered().filter(e=>e.date);
-      if(withDates.length&&!withDates.some(e=>monthOf(e)===month))month=monthOf(withDates[0]);
-      render();
-    }
-    root.onchange=applyFilters;
-    render();
-  }
-  return {mount};
+function decisionNote(items){
+const decisions=new Map(items.filter(e=>e.decision).map(e=>[e.decision,e]));
+return [...decisions].map(([key,e])=>`<div class="pc-action" ${colour(e)}>${flag}<b>Decision needed</b><span>${safe(config.decisions[key])}</span></div>`).join('');
+}
+function eventLine(e){
+if(e.resource)return personRow(e);
+if(e.session)return `<button class="pc-line pc-session" ${colour(e)} data-session="${events.indexOf(e)}" aria-haspopup="dialog">
+<span><b>${safe(e.title)}</b><small>${tag(e)} · ${safe(e.forum.duration)} · ${safe(e.forum.lead)}${e.week?' · Day TBC':''}</small></span>
+${icon('m9 6 6 6-6 6')}</button>`;
+const rollout=e.category==='rollout';
+const context=rollout?safe(locationLabel(e.region)):[e.slot,e.forum?.cadence,!e.review&&!e.checkpoint&&e.region].filter(Boolean).map(safe).join(' · ');
+const badge=[e.decision?'Option · TBC':e.tentative?'TBC':'',e.review?`Review ${e.review}`:'',e.week?'Day TBC':'',e.end?span(e):''].filter(Boolean).join(' · ');
+return `<div class="pc-line${rollout?' pc-rollout':''}${e.end?' pc-range-line':''}${e.checkpoint?' pc-checkpoint':''}" ${colour(e)}>
+<span><b>${safe(e.title)}</b><small>${tag(e)}${context?' · '+context:''}</small></span>
+${badge?`<strong>${badge}</strong>`:''}
+</div>`;
+}
+function agenda(items){
+return [...new Set(items.map(e=>e.date))].map(date=>{
+const same=items.filter(e=>e.date===date);
+return [true,false].map(week=>{
+const entries=same.filter(e=>!!e.week===week);
+if(!entries.length)return '';
+const label=week?`Week commencing ${short(date)}`:date?fmt(date,{weekday:'long',day:'numeric',month:'long'}):'Dates to confirm';
+return `<section class="pc-date-group"><h3>${label}</h3>${entries.map(eventLine).join('')}</section>`;
+}).join('');
+}).join('');
+}
+function cadences(matches){
+const cards=definitions.map(f=>{
+const entries=matches.filter(e=>e.forum===f);
+if(!entries.length)return '';
+if(entries[0].session)return `<article ${colour(f)}><h3>${safe(f.title)}</h3><b>${safe(f.cadence)}</b>
+<p>${safe(f.detail)}</p><div><button data-series="${events.indexOf(entries[0])}" aria-haspopup="dialog">View agenda ›</button>
+<small>${entries.length} sessions · from ${f.weekday?'':'w/c '}${short(entries[0].date)}</small></div></article>`;
+const dates=[...new Set(entries.filter(e=>e.date).map(e=>e.date))];
+return `<article ${colour(f)}><h3>${safe(f.title)}</h3><b>${safe(f.cadence)}</b>
+${f.detail?`<p>${safe(f.detail)}</p>`:''}
+<div>${dates.map(d=>{
+const same=entries.filter(e=>e.date===d);
+const first=same[0];
+const label=first.end?span(first):`${f.weeks?'w/c ':''}${short(d)}`;
+const area=first.checkpoint?` · ${safe(first.regions?.join(' & ')||first.region)}`:'';
+const target=first.end?`data-period="${events.indexOf(first)}"`:`data-${f.weeks?'week':'day'}="${d}"`;
+return `<button ${target}>${label}${area}${same.every(e=>e.tentative)?' · TBC':''}</button>`;
+}).join('')}</div>
+</article>`;
+}).join('');
+return `${decisionNote(matches)}${cards?`<div class="pc-cadences">${cards}</div>`:'<p class="pc-empty">No meeting series or milestones match these filters.</p>'}`;
+}
+function ticket(e){
+if(e.session)return `<span class="pc-event" ${colour(e)}><b>${safe(e.short)}</b></span>`;
+if(e.checkpoint){
+return `<span class="pc-event pc-checkpoint" ${colour(e)}><b>${checkpointIcon}${safe(e.title)}</b><span>Before Hypercare</span></span>`;
+}
+if(e.category==='rollout'){
+return `<span class="pc-event pc-rollout${e.decision?' pc-option':''}" ${colour(e)}>
+<b>${flag}${safe(e.title)}</b><span>${e.decision?'Date option · TBC':safe(locationLabel(e.region))}</span>
+</span>`;
+}
+return `<span class="pc-event" ${colour(e)}>${e.review?
+`<b>${safe(e.region)} · Review ${e.review}${e.tentative?' · TBC':''}</b><span>${safe(reviews.title)}</span>`:
+`<b>${safe(e.short||e.title)}</b><span>${safe(e.slot||e.region||categories[e.category].label)}</span>`}</span>`;
+}
+// Person buttons are siblings of the day button, never nested controls.
+const person=icon('M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z');
+const personLabel=e=>`${safe(e.name||'Name TBC')} · ${safe(e.forum.title)}`;
+function staffMarker(staff,date){
+const icons=staff.length>3?'':staff.map(e=>`<button data-person="${events.indexOf(e)}" aria-haspopup="dialog"
+title="${personLabel(e)}" aria-label="${personLabel(e)}, ${full(date)}">${person}</button>`).join('');
+return `<div class="pc-people" ${colour(staff[0])}>
+${icons}<button class="pc-count" data-team="${date}" aria-label="View ${staff.length} onsite, ${full(date)}" aria-haspopup="dialog">
+${person}<b>${staff.length}</b>
+</button></div>`;
+}
+function personRow(e){
+return `<button class="pc-line pc-staff-line" ${colour(e)} data-person="${events.indexOf(e)}">
+${person}<span><b>${safe(e.title)}</b><small>${safe(e.name?e.forum.title:'Name TBC')} · ${safe(e.detail)}</small></span>
+<strong>${span(e)}</strong>${icon('m9 6 6 6-6 6')}</button>`;
+}
+function showDetails(heading,items,body){
+dialog.innerHTML=`<div class="dialogtop" ${palette(items)}><h2 id="pc-day-title">${heading}</h2>
+<button class="btn square" aria-label="Close" data-close>${close}</button></div>${body}`;
+if(!dialog.open)dialog.showModal();
+dialog.scrollTop=0;
+dialog.querySelector('[data-close]').focus({preventScroll:true});
+}
+const backLink=()=>dialog.open?`<button class="text" data-back>${icon('m15 6-6 6 6 6')} Back to list</button>`:'';
+function showSession(e,series=false){
+const f=e.forum,brief=meetingBriefs[f.id];
+const when=e.week?`${series?'From the week':'Week'} of ${short(e.date)} ${e.date.slice(0,4)} · Day TBC`:
+`${series?'From ':''}${full(e.date)}`;
+const names=(label,people)=>`<h3>${label}</h3><div class="pc-names">${people.map(n=>`<span>${safe(n)}</span>`).join('')}</div>`;
+showDetails(safe(f.title),[e],`<section class="pc-brief" ${colour(e)}>
+${backLink()}${tag(e)}<b>${when}</b>
+<small>Weekly · ${safe(f.duration)} · Led by ${safe(f.lead)} · Time TBC</small><p>${safe(brief?.purpose||f.detail)}</p>
+<h3>Agenda</h3><ul>${(brief?.topics||f.topics).map(t=>`<li>${safe(t)}</li>`).join('')}</ul>
+${brief?names('Proposed required attendees',brief.proposed)+names('To confirm: required or optional',brief.pending):''}
+</section>`);
+}
+function showPerson(e){
+showDetails('Resourcing',[e],`<div class="pc-profile"><div>${person}</div><section>
+<h3>${safe(e.name||'Name TBC')}</h3><b>${safe(e.forum.title)}</b>
+<p>${safe(e.detail)}</p><strong>${book}${span(e)} ${e.end.slice(0,4)}</strong>${backLink()}
+</section></div>`);
+}
+function periodsForWeek(week,periods){
+const bars=[];
+for(const e of periods){
+if(e.resource)continue;
+const covered=week.filter(day=>day&&covers(e,day));
+if(!covered.length)continue;
+const start=week.indexOf(covered[0])+1;
+bars.push(`<button class="pc-period" data-period="${events.indexOf(e)}" data-hues="${e.category}" aria-label="${title(e)}"
+style="--event:${categories[e.category].colour};grid-column:${start} / span ${covered.length}">
+${flag}<span class="pc-long">${safe(e.title)}</span><span class="pc-compact">${safe(e.short||e.title)}</span>
+<b>${span(e)}</b></button>`);
+}
+return bars.length?`<div class="pc-periods">${bars.join('')}</div>`:'';
+}
+function grid(dates,items){
+const blanks=(new Date(dates[0]).getUTCDay()+6)%7;
+const days=[...Array(blanks).fill(null),...dates];
+while(days.length%7)days.push(null);
+const periods=items.filter(e=>e.end);
+const headings=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="pc-weekday">${d}</div>`).join('');
+function cell(d){
+if(!d)return '<div class="pc-pad" aria-hidden="true"></div>';
+const same=items.filter(e=>e.date===d&&!e.week&&!e.end);
+const active=periods.filter(e=>covers(e,d));
+const weekend=[0,6].includes(new Date(d).getUTCDay())?' pc-weekend':'';
+const day=`<time datetime="${d}">${Number(d.slice(-2))}</time>`;
+if(!same.length&&!active.length)return `<div class="pc-day${weekend}">${day}</div>`;
+const limit=5;
+const entries=same.slice(0,limit).map(ticket).join('');
+const dayEvents=[...same,...active];
+const staff=active.filter(e=>e.resource);
+const text=dayEvents.map(title).join('; ')+(staff.length?` · ${staff.length} onsite`:'');
+const period=active.some(e=>!e.resource)?' pc-in-period':'';
+const dayButton=`<button class="pc-day${same.length?' pc-busy':''}${period}${weekend}" data-day="${d}" ${palette(dayEvents)} title="${text}" aria-label="${full(d)}: ${text}">
+${day}${entries?`<span class="pc-entries">${entries}${same.length>limit?`<small>+${same.length-limit} more</small>`:''}</span>`:''}
+</button>`;
+return staff.length?`<div class="pc-staffed">${dayButton}${staffMarker(staff,d)}</div>`:dayButton;
+}
+let body='';
+for(let i=0;i<days.length;i+=7){
+const week=days.slice(i,i+7);
+const weeks=items.filter(e=>e.date===week[0]&&e.week);
+const band=weeks.length?`<button class="pc-week" data-week="${week[0]}">
+<b>Week of ${short(week[0])} <small>Day TBC</small></b>
+${weeks.map(e=>`<span ${colour(e)}>${safe(e.short||e.title)}</span>`).join('')}${icon('m9 6 6 6-6 6')}</button>`:'';
+body+=`${band}${periodsForWeek(week,periods)}${week.map(cell).join('')}`;
+}
+return `<div class="pc-grid">${headings}${body}</div>`;
+}
+function render(){
+if(root.classList.contains('pc-preview'))spotlight();
+const matches=filtered();
+const pending=matches.filter(e=>!e.date||e.tentative);
+get('.pc-summary').innerHTML=`<span><b>${matches.length-pending.length}</b> planned</span><span><b>${pending.length}</b> TBC</span>`;
+const active=groups.filter(([key])=>includes(key));
+const filterLabel=!selected.size?'All categories':selected.size===1?active[0][1].label:`${selected.size} categories`;
+get('.pc-categories summary span').textContent=filterLabel;
+get('[data-all]').setAttribute('aria-pressed',String(!selected.size));
+menu.classList.toggle('pc-filtered',!!selected.size);
+const inMonth=m=>matches.filter(e=>inPeriod(e,m));
+root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+get('.pc-months').hidden=mode!=='month';
+get('.pc-months').innerHTML=months.map(m=>{
+const items=inMonth(m);
+return `<button data-month="${m}" ${palette(items)} aria-pressed="${month===m}" aria-label="${monthName(m)}: ${items.length} events">
+<span>${monthName(m).slice(0,3)}</span><b>${items.length}</b></button>`;
+}).join('');
+const main=get('.pc-main');
+const mTitle=m=>`${monthName(m)} ${m.slice(0,4)}`;
+const none=`<p class="pc-empty">${selected.size||region||meeting?'No matching events this month.':'No events scheduled this month.'}</p>`;
+const viewTitle=mode==='month'?`${monthName(month)} <span>${month.slice(0,4)}</span>`:
+mode==='agenda'?'Agenda':'Cadences &amp; milestones';
+const header=`<div class="pc-head"><div><h2 aria-live="polite">${viewTitle}</h2>
+${mode==='cadences'?'<small>Proposed dates · w/c = week commencing</small>':''}</div>${legend()}</div>`;
+if(mode==='cadences'){
+main.innerHTML=header+cadences(matches);
+}else if(mode==='agenda'){
+const content=months.map(m=>{
+const starting=matches.filter(e=>monthOf(e)===m);
+return starting.length?`<section class="pc-agenda"><h2>${mTitle(m)}</h2>${decisionNote(starting)}${agenda(starting)}</section>`:'';
+}).join('')+agenda(pending.filter(e=>!e.date));
+main.innerHTML=header+(content||'<p class="pc-empty">No events match these filters.</p>');
+}else{
+const dates=days.filter(d=>d.startsWith(month));
+const items=inMonth(month);
+main.innerHTML=`${header}
+${decisionNote(items)}${grid(dates,items)}${!items.length?none:''}<div class="pc-mobile">${agenda(items.filter(e=>!e.resource))}</div>
+${pending.length?`<details class="pc-pending" ${pending.length===matches.length?'open':''}>
+<summary>${down} Dates to confirm <b>${pending.length}</b></summary>${agenda(pending)}</details>`:''}`;
+}
+}
+let listButton;
+root.onclick=e=>{
+const button=e.target.closest('button');
+if(!button)return;
+if(button.hasAttribute('data-isolate')){
+const key=button.dataset.isolate;
+const reset=!key||(selected.size===1&&selected.has(key));
+choices.forEach(input=>input.checked=!reset&&input.value===key);
+applyFilters();
+if(e.detail===0)get(`[data-isolate="${key}"]`).focus({preventScroll:true});
+return;
+}
+if(button.hasAttribute('data-done'))return closeMenu();
+if(button.hasAttribute('data-all')){
+choices.forEach(input=>input.checked=false);
+applyFilters();
+return closeMenu();
+}
+const {mode:nextMode,month:nextMonth,day,week,period,person,team,session,series}=button.dataset;
+if(button.hasAttribute('data-close'))return dialog.close();
+if(button.hasAttribute('data-back'))return listButton.click();
+if(session!==undefined||series!==undefined)return showSession(events[session??series],series!==undefined);
+if(person!==undefined)return showPerson(events[person]);
+if(events[period]?.resource)return showPerson(events[period]);
+if(team){
+const staff=filtered().filter(v=>v.resource&&covers(v,team));
+if(staff.length===1)return showPerson(staff[0]);
+listButton=button;
+return showDetails(`Onsite · ${short(team)}`,staff,`<div class="pc-day-list">${staff.map(personRow).join('')}</div>`);
+}
+if(day||week||period!==undefined){
+const range=events[period];
+const heading=range?`${span(range)} ${range.date.slice(0,4)}`:week?`Week commencing ${short(week)} ${week.slice(0,4)}`:full(day);
+const entries=range?[range]:filtered().filter(v=>covers(v,week||day)&&!!v.week===!!week).sort((a,b)=>order(a)-order(b));
+if(entries.length===1&&entries[0].session)return showSession(entries[0]);
+const disclaimer=week?'Proposed week only. The meeting day is still to be agreed.':
+entries.some(e=>e.checkpoint)?'Hold the internal checkpoint before the Hypercare Service Review. Meeting times are still to be confirmed.':
+entries.every(e=>e.resource)?'Assignment dates include the first and last day.':
+entries.some(e=>e.category==='rollout')?'Rollout dates are for planning. A date marked TBC is not confirmed.':'Proposed dates only. Check the invitation for confirmation.';
+listButton=button;
+return showDetails(heading,entries,`${decisionNote(entries)}<div class="pc-day-list">${entries.map(eventLine).join('')}</div>
+<p class="pc-disclaimer">${disclaimer}</p>`);
+}
+if(nextMode)mode=nextMode;
+if(nextMonth)month=nextMonth;
+render();
+if(nextMonth)get(`[data-month="${month}"]`).focus({preventScroll:true});
+};
+function applyFilters(event){
+const meetingFilter=get('[aria-label="Event type"]');
+const regionFilter=get('[aria-label="Region"]');
+selected.clear();
+choices.forEach(input=>{if(input.checked)selected.add(input.value)});
+const visible=events.filter(e=>includes(e.category));
+for(const option of meetingFilter.options)option.disabled=!!option.value&&!visible.some(e=>e.forum?.title===option.value);
+for(const option of regionFilter.options)option.disabled=!!option.value&&!visible.some(e=>inRegion(e,option.value));
+if(meetingFilter.selectedOptions[0]?.disabled)meetingFilter.value='';
+if(regionFilter.selectedOptions[0]?.disabled)regionFilter.value='';
+if(regionFilter.value&&meetingFilter.value&&!visible.some(e=>inRegion(e,regionFilter.value)&&e.forum?.title===meetingFilter.value)){
+if(event?.target===regionFilter)meetingFilter.value='';
+else regionFilter.value='';
+}
+meeting=meetingFilter.value;
+region=regionFilter.value;
+const withDates=filtered().filter(e=>e.date);
+if(withDates.length&&!withDates.some(e=>monthOf(e)===month))month=monthOf(withDates[0]);
+render();
+}
+root.onchange=applyFilters;
+render();
+}
+return {mount};
 })();
 </script>
   <script>
