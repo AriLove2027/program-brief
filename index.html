@@ -995,11 +995,6 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   .row.labels{padding-block:10px}
   .upcoming .section,.decision-card .section{justify-content:start}
   .upcoming .num,.decision-card .num{font-size:14px;width:25px;height:25px;background:#efebff;color:#6238c9;border-radius:8px}
-  .key{border-top:1px solid var(--line);padding:16px var(--pad);display:flex;flex-wrap:wrap;gap:10px 18px}
-  .key span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
-  .key i{width:8px;height:8px;border-radius:50%;background:var(--dot)}
-  .decision{padding-block:18px}
-  .decision .num{background:none;color:#7587a6}
   .dialogbody h3{font-size:23px;letter-spacing:-.03em}
   .dialogbody p{font-size:16px}
   .deckbar,.deckfoot{position:sticky;z-index:2}
@@ -1044,9 +1039,242 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
     .hero{margin-bottom:20px}
     .hero .btn{display:none}
   }
+  /* Meeting shortcuts use the same illustrations and colours as their destinations. */
+[data-jump=decisions],#decisions{--accent:#b42556;--shade:#ffd7e5}
+[data-jump=support-requests],#support-requests{--accent:#6633bd;--shade:#e6d9ff}
+[data-jump=actions],#actions{--accent:#1f52c0;--shade:#cfebff}
+[data-jump=next-steps],#next-steps{--accent:#007673;--shade:#c2f5e9}
+.ov-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:var(--gap)}
+.ov-shortcuts button{
+  position:relative;isolation:isolate;display:grid;align-content:center;gap:4px;min-height:112px;
+  padding:16px 37% 16px 22px;color:var(--accent);font-weight:650;text-align:left;line-height:1.2;
+  background:linear-gradient(110deg,white 5%,color-mix(in srgb,var(--shade) 37%,white) 58%,var(--shade));
+  border:1px solid color-mix(in srgb,var(--accent) 14%,white);border-radius:18px;overflow:hidden;
+  box-shadow:0 6px 14px -10px color-mix(in srgb,var(--accent) 34%,transparent);
+}
+.ov-shortcuts button:before{content:"";position:absolute;z-index:-1;inset:0 0 0 55%;background:radial-gradient(currentColor 1px,transparent 1.4px) 0 0/9px 9px;opacity:.18;mask-image:linear-gradient(110deg,transparent,#000)}
+.ov-shortcuts b{font:700 36px/1 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ov-shortcuts span{color:var(--ink);letter-spacing:-.02em}
+.ov-shortcuts .ov-spot{position:absolute;right:7%;top:52%;width:38%;max-height:95%;transform:translateY(-50%);z-index:-1}
+.ov-jump{width:21px;height:21px;padding:3px;position:absolute;right:7px;top:7px;border-radius:50%;background:#ffffffc9}
+.ov-shortcuts button:is(:hover,:focus-visible){border-color:var(--accent);box-shadow:0 10px 24px -13px color-mix(in srgb,var(--accent) 48%,transparent)}
+.ov-shortcuts button:active{box-shadow:inset 0 0 0 1px var(--accent)}
+.overview-flow .card{scroll-margin-top:16px;border-radius:19px;box-shadow:0 10px 25px -17px #21327230,0 2px 5px #18376a04}
+.overview-flow .section{gap:12px;padding-block:16px}
+.overview-flow .section h2{gap:8px;font-size:22px}
+.overview-flow :is(.decision-card,.fu-card,.upcoming) h2:before{display:none}
+.overview-flow .section .ov-spot{width:50px;height:40px;color:var(--accent);margin-left:-6px}
+.overview-flow .section .num,.overview-flow #decisions #decision-count{
+  background:color-mix(in srgb,var(--shade) 54%,white);color:var(--accent);min-width:26px;
+  height:25px;padding-inline:7px;border-radius:9px;font-variant-numeric:tabular-nums;font-size:13px;
+}
+.overview-flow #add-decision:not(:disabled),.overview-flow #decisions [data-act="add:Decision"],.overview-flow .fu-card .section button{
+  background:linear-gradient(112deg,color-mix(in srgb,var(--accent) 84%,#8255ff),var(--accent));
+  border-color:transparent;color:white;box-shadow:0 5px 12px -6px var(--accent),inset 0 1px 0 #ffffff30;
+}
+.overview-flow .section .btn:not(:disabled):hover{filter:brightness(1.12);box-shadow:0 6px 14px -7px var(--accent)}
+.overview-flow .row:focus-visible{outline-offset:-3px}
+.overview-flow .row.labels{min-height:0;font-size:11px;line-height:1.3;background:#f6f8fd;color:#596b89;padding-block:9px}
+.overview-flow button.stream{min-height:56px;padding-block:10px}
+.overview-flow .streams .section>.quiet{flex:none}
+.overview-flow .stream .pict{height:34px;width:34px}
+.overview-flow .stream .update{font-size:15px}
+.overview-flow .row>svg:last-child{color:#8292b2}
+.overview-flow button.row:hover>svg:last-child{color:var(--blue)}
+.ov-health{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.ov-health span{background:none;color:var(--muted);display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.ov-health b{color:var(--ink);font-size:14px}
+.ov-health i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.overview-flow .decision{padding-block:14px}
+.overview-flow .decision .num{width:28px;height:28px;border-radius:9px;font-size:12px;color:color-mix(in srgb,var(--dot) 61%,#12193c);background:color-mix(in srgb,var(--dot) 10%,white)}
+.overview-flow .decision:hover,.overview-flow .fu-row:not(.labels):hover{background:color-mix(in srgb,var(--shade) 19%,white)}
+.overview-flow .decision>small,.overview-flow .fu-row>small{color:#455675;font-weight:550;font-variant-numeric:tabular-nums}
+.overview-flow .labels:is(.ov-columns,.fu-row)>span:last-child{text-align:end}
+@media(min-width:721px){.ov-columns{display:grid}}
+.ov-columns span:first-child{text-align:center}
+.overview-flow #decision-message{background:#fafbfe;padding-block:10px}
+.overview-flow .fu-clear{position:relative;background:linear-gradient(112deg,color-mix(in srgb,var(--shade) 46%,white),white 43%)}
+.overview-flow .fu-clear .section{padding-block:18px 0}
+.overview-flow .fu-clear .section h2{padding-left:82px}
+.overview-flow .fu-clear .ov-spot{position:absolute;left:var(--pad);top:18px;width:78px;height:61px}
+.overview-flow .fu-empty{padding:1px var(--pad) 21px calc(var(--pad) + 82px);border:0}
+.overview-flow .upcoming{background:linear-gradient(175deg,white 50%,#f2fdfa)}
+.overview-flow .upcoming .when{color:var(--accent);font-size:13px}
+.overview-flow .upcoming .when:before{border-color:#09958f;background:white}
+.overview-flow .upcoming .timeline button:first-child .when:before{box-shadow:0 0 0 4px #c6f4e7;background:#09958f}
+.overview-flow .upcoming .timeline button:not(:last-child):after{border-color:#a9dcd4}
+.overview-flow .upcoming .timeline button:hover{background:#e0f7f2}
+.fu-tags [data-initials]{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 4px}
+.fu-tags [data-initials]:before{content:attr(data-initials);color:white;background:var(--fu);border-radius:50%;font-weight:700;display:grid;place-items:center;width:23px;height:23px;font-size:10px;flex:none}
+:is(#fu-editor,#decision-editor) .dialogtop h2{display:flex;gap:9px;align-items:center}
+.dialogtop .ov-spot{color:#6167df;width:50px;height:40px;margin-left:-5px}
+@media(min-width:971px){
+  .overview-flow .row.stream{grid-template-columns: minmax(230px,29fr) minmax(104px,13fr) minmax(0,58fr) 16px}
+  .overview-flow .row.dc-row{grid-template-columns:28px minmax(0,1fr) 112px 154px 18px;gap:16px}
+  .ov-shortcuts+.overview-flow{margin-top:18px}
+  .hero:has(+.ov-shortcuts)>div{padding-block:24px}
+  .hero:has(+.ov-shortcuts) .btn{margin-top:17px}
+  .hero:has(+.ov-shortcuts) h2{margin-block:9px}
+}
+@media(max-width:1150px){
+  .ov-shortcuts{gap:10px}
+  .ov-shortcuts button{min-height:100px;padding-left:15px;font-size:14px}
+  .ov-shortcuts b{font-size:32px}
+  .ov-health{gap:7px 12px}
+}
+@media(max-width:970px){
+  .overview-flow .streams .section>:is(.ov-health,#key){order:3;width:100%}
+  .overview-flow .fu-row.labels{display:none}
+  .ov-shortcuts button{font-size:13px;padding:12px;min-height:108px;align-content:end}
+  .ov-shortcuts .ov-spot{width:50%;top:36%;right:14%;max-height:62%}
+  .ov-shortcuts span{margin-top:9px}
+}
+@media(max-width:720px){
+  .ov-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov-shortcuts button{min-height:92px;border-radius:14px}
+  .ov-shortcuts .ov-spot{max-width:86px}
+  .ov-shortcuts b{font-size:28px}
+  .ov-shortcuts span{margin-top:7px}
+  .ov-jump{width:18px;height:18px;top:6px;right:6px}
+  .overview-flow .section{padding-block:14px;gap:8px}
+  .overview-flow .section h2{font-size:19px;gap:5px}
+  .overview-flow .section .ov-spot{width:40px;height:34px}
+  .ov-health{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+  .ov-health span{font-size:12px}
+  .overview-flow .stream .update{font-size:14px}
+  .overview-flow .decision .num{width:23px;height:23px;font-size:11px}
+  .overview-flow .fu-clear .section{padding-block:14px 7px}
+  .overview-flow .fu-clear .section h2{padding-left:0}
+  .overview-flow .fu-clear .section .ov-spot{position:static;width:40px;height:34px}
+  .overview-flow .fu-empty{padding:0 var(--pad) 16px;font-size:13px}
+  .overview-flow .section .btn{min-height:38px}
+  .overview-flow .upcoming .timeline{display:flex}
+  .overview-flow .upcoming .timeline button:not(:last-child):after{display:block}
+  .dialogtop .ov-spot{width:38px;height:32px}
+  :is(#fu-editor,#decision-editor) .dialogtop h2{font-size:20px}
+}
+@media(max-width:480px){
+  .overview-flow .fu-clear{display:grid;grid-template-columns:1fr}
+  .overview-flow .fu-clear .section{display:contents}
+  .overview-flow .fu-clear .section h2{grid-area:1/1;padding:15px 42px 8px var(--pad)}
+  .overview-flow .fu-clear .section .num{grid-area:1/1;justify-self:end;margin-right:var(--pad);align-self:center}
+  .overview-flow .fu-clear .section .btn{grid-row:3;width:auto;margin:0 var(--pad) 15px}
+  .overview-flow .fu-clear .fu-empty{grid-row:2;padding-bottom:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ov-shortcuts button,.ov-shortcuts .ov-spot,.overview-flow .row>svg,.overview-flow .section .btn{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .ov-shortcuts button:hover{transform:translateY(-2px)}
+  .ov-shortcuts button:hover .ov-spot{transform:translateY(-53%) rotate(4deg) scale(1.05)}
+  .overview-flow button.row:hover>svg:last-child{transform:translateX(3px)}
+}
+@media print{
+  .ov-shortcuts{display:none}
+  .overview-flow .card{box-shadow:none}
+}
+
   </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="ov-pink" x2=".6" y2="1">
+      <stop stop-color="#ffb1ad"/><stop offset=".32" stop-color="#ff6481"/><stop offset=".73" stop-color="#ef2763"/><stop offset="1" stop-color="#be175f"/>
+    </linearGradient>
+    <linearGradient id="ov-blue" x2=".55" y2="1">
+      <stop stop-color="#89f9ff"/><stop offset=".32" stop-color="#478aff"/><stop offset=".78" stop-color="#3144f3"/><stop offset="1" stop-color="#252598"/>
+    </linearGradient>
+    <linearGradient id="ov-lilac" x2=".45" y2="1">
+      <stop stop-color="#e5a4ff"/><stop offset=".33" stop-color="#ad70ff"/><stop offset=".78" stop-color="#7638ed"/><stop offset="1" stop-color="#4414b0"/>
+    </linearGradient>
+    <linearGradient id="ov-white" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset=".46" stop-color="#f9fcff"/><stop offset="1" stop-color="#c1d5ff"/>
+    </linearGradient>
+    <linearGradient id="ov-gold" x2=".3" y2="1">
+      <stop stop-color="#fffba3"/><stop offset=".48" stop-color="#ffcc45"/><stop offset="1" stop-color="#ff752d"/>
+    </linearGradient>
+    <linearGradient id="ov-mint" x2=".2" y2="1">
+      <stop stop-color="#aaffdb"/><stop offset=".42" stop-color="#2ee4bf"/><stop offset="1" stop-color="#009eaa"/>
+    </linearGradient>
+    <path id="ov-star" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8" fill="currentColor"/>
+    <g id="ov-base">
+      <ellipse cx="70" cy="94" rx="46" ry="6" fill="currentColor" opacity=".11"/>
+      <ellipse cx="71" cy="93" rx="30" ry="4" fill="currentColor" opacity=".15"/>
+      <use href="#ov-star" x="21" y="36" opacity=".65"/>
+      <use href="#ov-star" x="116" y="65" fill="white"/>
+      <path d="m111 38 7-6-2 6ZM22 65l-8 1 2-4Z" fill="currentColor" opacity=".5"/>
+      <circle cx="35" cy="16" r="2.5" fill="#ffb72d"/>
+      <circle cx="123" cy="48" r="2" fill="white"/>
+    </g>
+    <symbol id="ov-decisions" viewBox="0 0 140 108">
+      <use href="#ov-base"/>
+      <g transform="translate(65 56) rotate(-14) scale(.92 1)">
+        <circle cx="-6" cy="1" r="40" fill="#a52161"/>
+        <circle r="40" fill="url(#ov-pink)" stroke="#ffb0b7"/>
+        <circle r="32" fill="url(#ov-white)"/>
+        <circle r="24" fill="url(#ov-pink)"/>
+        <circle r="16" fill="url(#ov-white)"/>
+        <circle r="9" fill="url(#ov-pink)"/>
+        <path d="M-34-12Q-27-30-8-35" fill="none" stroke="white" stroke-width="3" opacity=".82" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(65 56) rotate(-40)">
+        <path d="M0 0 22-11V11Z" fill="#28287f"/>
+        <path d="M0 0 22-11 18 0Z" fill="#7d97ff"/>
+        <rect x="16" y="-3" width="46" height="7" rx="3" fill="url(#ov-blue)"/>
+        <path d="M18-2H60" stroke="#e2ffff" stroke-width="1.5"/>
+        <path d="M44 0 55-12H73L61 0 73 12H55Z" fill="url(#ov-gold)"/>
+        <path d="M44 0H62" stroke="#ea7c29" stroke-width="2"/>
+      </g>
+      <use href="#ov-star" x="95" y="80" color="#fff"/>
+    </symbol>
+    <symbol id="ov-support-requests" viewBox="0 0 140 108">
+      <use href="#ov-base"/>
+      <g transform="rotate(10 88 63)">
+        <path d="M60 46Q60 34 73 34H99Q113 34 113 49V69Q113 80 103 81L107 94 88 83H73Q60 83 60 69Z" fill="#4224aa"/>
+        <path d="M60 43Q60 30 73 30H99Q114 30 114 45V65Q114 77 102 78L106 90 88 79H73Q60 79 60 66Z" fill="url(#ov-lilac)"/>
+        <path d="M89 45C100 34 113 51 89 65 65 51 78 34 89 45" fill="url(#ov-white)"/>
+      </g>
+      <g transform="rotate(-10 55 47)">
+        <path d="M24 40Q24 18 45 18H68Q88 18 88 40V52Q88 74 67 74H55L33 86 37 72Q24 69 24 51Z" fill="#8464df"/>
+        <path d="M24 36Q24 14 45 14H68Q88 14 88 36V48Q88 70 67 70H54L33 82 37 68Q24 65 24 47Z" fill="url(#ov-white)" stroke="#fff"/>
+        <path d="M30 37Q30 19 48 19" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g fill="url(#ov-lilac)"><circle cx="41" cy="43" r="5.6"/><circle cx="56" cy="43" r="5.6"/><circle cx="71" cy="43" r="5.6"/></g>
+      </g>
+      <use href="#ov-star" x="103" y="17" color="#ff9d2c"/>
+    </symbol>
+    <symbol id="ov-actions" viewBox="0 0 140 108">
+      <use href="#ov-base"/>
+      <g transform="rotate(-11 64 53)">
+        <rect x="31" y="21" width="64" height="75" rx="12" fill="#242094"/>
+        <rect x="34" y="17" width="64" height="75" rx="12" fill="url(#ov-blue)"/>
+        <rect x="41" y="24" width="50" height="60" rx="6" fill="url(#ov-white)"/>
+        <path d="M54 30Q51 30 51 26V19Q51 16 59 16C59 5 73 5 73 16Q81 16 81 19V26Q81 30 77 30Z" fill="url(#ov-gold)"/>
+        <circle cx="66" cy="16" r="3" fill="#ba6030"/>
+        <path d="M50 43l3 3 6-7m-9 17 3 3 6-7m-9 17 3 3 6-7" fill="none" stroke="#4264e6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M66 43h16M66 56h16M66 69h12" stroke="#9ab7fe" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <circle cx="94" cy="75" r="19" fill="#008497"/>
+      <circle cx="95" cy="72" r="19" fill="url(#ov-mint)" stroke="#c7ffed"/>
+      <path d="m86 72 6 6 12-13" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#ov-star" x="104" y="19" color="#ffbf33"/>
+    </symbol>
+    <symbol id="ov-next-steps" viewBox="0 0 140 108">
+      <use href="#ov-base"/>
+      <path d="M16 76Q18 60 60 58T117 70L119 81Q115 99 75 97T16 85Z" fill="#087a92"/>
+      <path d="M16 76Q18 60 60 55T119 72Q127 92 77 91T16 76" fill="url(#ov-mint)" stroke="#affff2"/>
+      <ellipse cx="77" cy="69" rx="11" ry="4" fill="#03537b" stroke="#81fff4" stroke-width="2"/>
+      <path d="M77 69 67 13" stroke="#183873" stroke-width="4" stroke-linecap="round"/>
+      <path d="M78 68 68 13" stroke="#fff" stroke-width="1.4"/>
+      <path d="M67 16C85 1 96 27 118 12L110 27 119 36C97 52 83 25 71 39Z" fill="url(#ov-pink)"/>
+      <path d="M71 20C89 10 94 29 110 21" fill="none" stroke="#ffacbb" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="67" cy="12" r="4.5" fill="url(#ov-gold)"/>
+      <path d="M13 57C35 39 55 40 69 58" stroke="#008b9c" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+      <ellipse cx="46" cy="84" rx="15" ry="4" opacity=".4" fill="#03537b"/>
+      <circle cx="43" cy="72" r="12" fill="url(#ov-white)"/>
+      <path d="M36 74h.1m5 4h.1m6-1h.1m-1-6h.1m4 1h.1" stroke="#a4bdfa" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
   <a class="skip" href="#overview">Skip to content</a>
   <header id="bar">
     <div class="wrap top">
@@ -1138,11 +1366,11 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
         <button class="btn white" data-do="focus">Review plan <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </div>
     </section>
+    <div class="ov-shortcuts" role="group" aria-label="Jump to meeting sections"></div>
     <div class="panels overview-flow">
       <section class="card streams">
-        <div class="section"><h2>Workstream status</h2><small id="asof"></small></div>
+        <div class="section"><h2>Workstream status</h2><div id="key"></div><small id="asof"></small></div>
         <div id="streams"></div>
-        <div class="key" id="key"></div>
       </section>
       <section class="card decision-card" id="decisions">
         <div class="section"><h2>Decisions needed</h2><span class="num" id="decision-count"></span>
@@ -1167,7 +1395,7 @@ dialog::backdrop{background:#08142f80;backdrop-filter:blur(4px)}
   <dialog aria-labelledby="detail-title"></dialog>
   <dialog aria-labelledby="dc-title" id="decision-editor"></dialog>
   <dialog aria-labelledby="fu-title" id="fu-editor"></dialog>
-  <script type="application/json" id="brief">{"week":"2026-12-27","asOf":"2026-12-23","headline":"Which 10 items are essential for launch?","summary":"Five priorities have been proposed. Agree the remaining five so the teams can focus on what each venue needs to open.","focus":"shortlist","streams":[{"name":"Partnership Management","rag":"Unrated","update":"The rollout sequence needs joint confirmation."},{"name":"Product","rag":"Red","update":"Five of ten proposed launch priorities identified."},{"name":"Operations","rag":"Amber","update":"Support plan ready. Local champions still needed."},{"name":"Plan Building","rag":"Green","update":"10 of 12 Victoria catalogue plans built."},{"name":"Growth \u0026 Marketing","rag":"Red","update":"The online party booking experience needs attention."}],"decisions":[{"id":"schedule","stream":0,"priority":"Unrated","closed":false,"title":"Agree one rollout schedule","why":"Venue teams need the same dates to plan training, testing and support.","plan":"Confirm the order of markets together. Record the agreed sequence and distinguish review dates from launch approvals.","when":"Before launch"},{"id":"shortlist","stream":1,"priority":"Red","closed":false,"title":"Agree the ten launch priorities","why":"Separating essential features from improvements keeps the team focused on opening venues.","plan":"Check the Events requirements, identify what would stop a venue opening and agree which requests can wait. Bring the final list for sign-off.","when":"Week of 4 Jan"},{"id":"champions","stream":2,"priority":"Amber","closed":false,"title":"Confirm the venue champion model","why":"Staff need a trained colleague on site to answer questions as each venue opens.","plan":"Start with Victoria. Confirm a champion for each venue, arrange training and check where additional support is needed.","when":"Week of 4 Jan"},{"id":"qa","stream":3,"priority":"Green","closed":false,"title":"Test Victoria before starting New South Wales","why":"Testing the first group of venues helps prevent the same setup errors in the next group.","plan":"Finish the remaining catalogue plans and party packages. Test them in Victoria and apply the fixes before the next build.","when":"Before 11 Jan"},{"id":"prices","stream":4,"priority":"Red","closed":false,"title":"Confirm who approves offer changes","why":"Guests need clear, consistent options from the first page through checkout.","plan":"Review the customer journey, agree the approval process and test changes to the party booking flow.","when":"Next review"}],"followUps":[],"steps":[{"stream":1,"when":"Week of 28 Dec","title":"Validate Events priorities"},{"stream":3,"when":"29 Dec","title":"Finish Victoria plans"},{"stream":2,"when":"Week of 4 Jan","title":"Name Victoria champions"},{"stream":3,"when":"11 Jan","title":"Start New South Wales builds"},{"stream":4,"when":"Second half of Jan","title":"Prepare school holiday tests"}]}</script>
+  <script type="application/json" id="brief">{"overviewLayout":2,"week":"2026-12-27","asOf":"2026-12-23","headline":"Which 10 items are essential for launch?","summary":"Five priorities have been proposed. Agree the remaining five so the teams can focus on what each venue needs to open.","focus":"shortlist","streams":[{"name":"Partnership Management","rag":"Unrated","update":"The rollout sequence needs joint confirmation."},{"name":"Product","rag":"Red","update":"Five of ten proposed launch priorities identified."},{"name":"Operations","rag":"Amber","update":"Support plan ready. Local champions still needed."},{"name":"Plan Building","rag":"Green","update":"10 of 12 Victoria catalogue plans built."},{"name":"Growth \u0026 Marketing","rag":"Red","update":"The online party booking experience needs attention."}],"decisions":[{"id":"schedule","stream":0,"priority":"Unrated","closed":false,"title":"Agree one rollout schedule","why":"Venue teams need the same dates to plan training, testing and support.","plan":"Confirm the order of markets together. Record the agreed sequence and distinguish review dates from launch approvals.","when":"Before launch"},{"id":"shortlist","stream":1,"priority":"Red","closed":false,"title":"Agree the ten launch priorities","why":"Separating essential features from improvements keeps the team focused on opening venues.","plan":"Check the Events requirements, identify what would stop a venue opening and agree which requests can wait. Bring the final list for sign-off.","when":"Week of 4 Jan"},{"id":"champions","stream":2,"priority":"Amber","closed":false,"title":"Confirm the venue champion model","why":"Staff need a trained colleague on site to answer questions as each venue opens.","plan":"Start with Victoria. Confirm a champion for each venue, arrange training and check where additional support is needed.","when":"Week of 4 Jan"},{"id":"qa","stream":3,"priority":"Green","closed":false,"title":"Test Victoria before starting New South Wales","why":"Testing the first group of venues helps prevent the same setup errors in the next group.","plan":"Finish the remaining catalogue plans and party packages. Test them in Victoria and apply the fixes before the next build.","when":"Before 11 Jan"},{"id":"prices","stream":4,"priority":"Red","closed":false,"title":"Confirm who approves offer changes","why":"Guests need clear, consistent options from the first page through checkout.","plan":"Review the customer journey, agree the approval process and test changes to the party booking flow.","when":"Next review"}],"followUps":[],"steps":[{"stream":1,"when":"Week of 28 Dec","title":"Validate Events priorities"},{"stream":3,"when":"29 Dec","title":"Finish Victoria plans"},{"stream":2,"when":"Week of 4 Jan","title":"Name Victoria champions"},{"stream":3,"when":"11 Jan","title":"Start New South Wales builds"},{"stream":4,"when":"Second half of Jan","title":"Prepare school holiday tests"}]}</script>
   <script id="raci-catalog" type="application/json">[{"id":"FV-01","title":"Deliver each phase of the rollout on schedule","section":"Deployment","role":"A/R","refs":[{"label":"Clause 1.1","first":3,"last":3},{"label":"Schedule 1 · 1.1.1–1.1.2","first":26,"last":27}]},{"id":"FV-02","title":"Run user acceptance testing with Funlab","section":"Deployment","role":"R (joint)","refs":[{"label":"Schedule 1 · 1.1.5","first":27,"last":27}]},{"id":"FV-03","title":"Confirm readiness and approve each venue launch","section":"Deployment","role":"A (joint)","refs":[{"label":"Schedule 1 · 1.1.5(a)–(b)","first":27,"last":27},{"label":"Schedule 1 · 1.2","first":29,"last":29}]},{"id":"FV-04","title":"Coordinate support and incident triage after launch","section":"Deployment","role":"A/R","refs":[{"label":"Schedule 1 · 1.1 · Hypercare","first":28,"last":28}]},{"id":"FV-05","title":"Deliver the function booking experience","section":"Deployment","role":"A/R","refs":[{"label":"Schedule 1 · 1.1.2","first":27,"last":27},{"label":"Schedule 1 · 1.1.6","first":28,"last":28}]},{"id":"FV-06","title":"Operate ticketing, inventory and point of sale","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 1.1","first":29,"last":30},{"label":"Clause 6.2(a)–(b)","first":11,"last":12}]},{"id":"FV-07","title":"Maintain and update the platform","section":"Services","role":"A/R","refs":[{"label":"Clause 6.2(c)","first":12,"last":12},{"label":"Clause 3.3","first":8,"last":8}]},{"id":"FV-08","title":"Consult Funlab before changing branded booking pages","section":"Services","role":"R","refs":[{"label":"Clause 3.4","first":8,"last":8}]},{"id":"FV-09","title":"Provide reporting tools and data access","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 2","first":30,"last":30},{"label":"Clause 16.4","first":18,"last":18}]},{"id":"FV-10","title":"Provide customer support across channels","section":"Services","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 3","first":31,"last":31}]},{"id":"FV-11","title":"Deliver the agreed marketing strategy","section":"Marketing","role":"R (strategy is joint A)","refs":[{"label":"Schedule 1 · 1.3 · item 4.1","first":31,"last":31},{"label":"Schedule 1 · 1.3 · item 4.1(d)","first":33,"last":33}]},{"id":"FV-12","title":"Coordinate media, digital and conference sponsorships","section":"Marketing","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 4.1(a)–(b)","first":31,"last":32},{"label":"Schedule 1 · 1.3 · item 4.1(c)","first":32,"last":33}]},{"id":"FV-13","title":"Prepare and facilitate the executive offsite","section":"Marketing","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 4.1(g)(i)","first":33,"last":33}]},{"id":"FV-14","title":"Get approval before publishing marketing content","section":"Marketing","role":"R","refs":[{"label":"Clause 8.1(a)","first":12,"last":13},{"label":"Clause 7.2(a)–(d)","first":12,"last":12},{"label":"Clause 15","first":17,"last":17}]},{"id":"FV-15","title":"Coordinate kiosk installation and hardware approvals","section":"Hardware","role":"A/R","refs":[{"label":"Schedule 1 · 1.3 · item 5","first":34,"last":34},{"label":"Schedule 1 · Part 2 · (c)","first":37,"last":38},{"label":"Schedule 1 · Part 2 · (d)","first":38,"last":39}]},{"id":"FV-16","title":"Manage transaction receipts","section":"Money","role":"A/R","refs":[{"label":"Clause 4.3","first":9,"last":9}]},{"id":"FV-17","title":"Manage settlements and reconciliation reporting","section":"Money","role":"A/R","refs":[{"label":"Clause 5.1(i)","first":9,"last":10},{"label":"Clause 5.6","first":10,"last":10}]},{"id":"FV-18","title":"Prepare invoices","section":"Money","role":"A/R","refs":[{"label":"Clause 5.1(ii)","first":9,"last":9},{"label":"Contract Schedule · item 11","first":3,"last":3}]},{"id":"FV-19","title":"Process guest refunds","section":"Money","role":"R","refs":[{"label":"Clause 5A.1","first":10,"last":10}]},{"id":"FV-20","title":"Coordinate funding administration","section":"Money","role":"A/R","refs":[{"label":"Schedule 6 · 1","first":58,"last":58}]},{"id":"FV-21","title":"Support payment processing reviews","section":"Money","role":"R","refs":[{"label":"Schedule 1 · Part 2 · (a)(B)","first":35,"last":36}]},{"id":"FV-22","title":"Support transaction audits","section":"Assurance","role":"R","refs":[{"label":"Clause 5.7","first":10,"last":10}]},{"id":"FV-23","title":"Maintain independent controls reporting","section":"Assurance","role":"A/R","refs":[{"label":"Clause 5.7","first":10,"last":10}]},{"id":"FV-24","title":"Provide commercial assurance documentation","section":"Assurance","role":"A/R","refs":[{"label":"Clause 1.4.3.5","first":6,"last":6}]},{"id":"FV-25","title":"Review commercial commitments before new partnerships","section":"Commercial","role":"A/R","refs":[{"label":"Clause 6.2(d)","first":12,"last":12}]},{"id":"FV-26","title":"Manage service performance commitments","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 1.1","first":39,"last":41},{"label":"Schedule 1 · Part 3 · 2.1–2.3","first":41,"last":41}]},{"id":"FV-27","title":"Respond to and resolve incidents","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 3.1–3.4","first":42,"last":43},{"label":"Schedule 1 · Part 3 · 3.5","first":43,"last":43}]},{"id":"FV-28","title":"Monitor services and notify affected teams","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 4 · 4.2(c)–(e)","first":44,"last":44}]},{"id":"FV-29","title":"Prepare service improvement plans","section":"Service levels","role":"A/R","refs":[{"label":"Schedule 1 · Part 3 · 2.5","first":41,"last":42}]},{"id":"FV-30","title":"Communicate planned and emergency maintenance","section":"Service levels","role":"R","refs":[{"label":"Schedule 1 · Part 3 · 2.4","first":41,"last":41}]},{"id":"FV-31","title":"Nominate an executive to the steering committee","section":"Governance","role":"R","refs":[{"label":"Clause 6.2(f)","first":12,"last":12},{"label":"Schedule 2 · 3.2(b)","first":46,"last":46}]},{"id":"FV-32","title":"Report on operations, service and support","section":"Governance","role":"A/R","refs":[{"label":"Schedule 2 · 8.1","first":48,"last":49}]},{"id":"FV-33","title":"Share roadmap updates and respond to requests","section":"Governance","role":"R","refs":[{"label":"Schedule 2 · 5.2 \u0026 5.4","first":47,"last":47},{"label":"Schedule 2 · 5.5","first":48,"last":48}]},{"id":"FV-34","title":"Record decisions and complete agreed actions","section":"Governance","role":"R (joint)","refs":[{"label":"Schedule 2 · 11.1–11.2","first":49,"last":49}]},{"id":"FV-35","title":"Maintain security and compliance standards","section":"Data and security","role":"A/R","refs":[{"label":"Clause 16.1","first":17,"last":17},{"label":"Clause 16.18","first":20,"last":20},{"label":"Schedule 8","first":73,"last":76}]},{"id":"FV-36","title":"Manage guest consent and communication preferences","section":"Data and security","role":"A/R","refs":[{"label":"Clause 16.3(c)","first":18,"last":18}]},{"id":"FV-37","title":"Coordinate security incident notifications","section":"Data and security","role":"R (mutual)","refs":[{"label":"Clause 16.9","first":19,"last":19}]},{"id":"FV-38","title":"Keep data processing partners up to date","section":"Data and security","role":"R","refs":[{"label":"Clause 16.7A","first":19,"last":19}]},{"id":"FV-39","title":"Maintain insurance coverage","section":"Insurance","role":"A/R","refs":[{"label":"Schedule 1 · Part 5(c)–(d)","first":45,"last":45},{"label":"Clause 13","first":16,"last":16}]},{"id":"FV-40","title":"Prepare and maintain the transition plan","section":"Exit","role":"A/R","refs":[{"label":"Schedule 3 · 8","first":52,"last":52}]},{"id":"FV-41","title":"Support the transition and return of data","section":"Exit","role":"A/R","refs":[{"label":"Clause 18.6","first":22,"last":22},{"label":"Clause 16.12B","first":19,"last":20},{"label":"Schedule 3 · 1–3","first":51,"last":51}]}]</script>
   <script>// Same interactive register in both builds. Only the private edition receives
 // the original clause text, directory and report storage adapter.
@@ -2264,13 +2492,14 @@ function decisionBoard(){
     add.textContent=add.disabled?'10 open · limit reached':'+ Add decision';
     const linkCount=x=>{const n=x.links.filter(Boolean).length;return n?` · ${n} link${n===1?'':'s'}`:''};
     const row=(x,i)=>`<button class="row decision dc-row" data-decision="${x.id}" aria-haspopup="dialog">
-      <span class="num">${x.closed?'✓':String(i+1).padStart(2,'0')}</span>
+      <span class="num ${x.closed?'Unrated':x.priority}">${x.closed?'✓':String(i+1).padStart(2,'0')}</span>
       <span><b>${esc(x.title)}</b><small>${esc(streams[x.stream].name)}${x.decisionNotes?' · Notes':''}${linkCount(x)}</small></span>
       ${pill(x.priority)}<small>${esc(x.when||'TBC')}</small>${chevron}</button>`;
-    $('#asks').innerHTML=active.map(row).join('')||empty('No open decisions.');
+    $('#asks').innerHTML=active.length?Overview.columns+active.map(row).join(''):empty('No open decisions.');
     $('#decided').hidden=!closed.length;
     $('#decided summary').textContent=`Decisions made (${closed.length})`;
     $('#decided div').innerHTML=closed.map(row).join('');
+    Overview.refresh();
   }
   function dismiss(){
     if(!dirty||confirm('Discard unsaved changes to this decision?'))editor.close();
@@ -2292,7 +2521,7 @@ function decisionBoard(){
       <h3>${esc(x.title)}</h3>${x.why?`<p>${esc(x.why)}</p>`:''}
       ${x.plan?`<div class="eyebrow">Action plan</div><p>${esc(x.plan)}</p>`:''}</div>`;
     editor.innerHTML=`<form>
-      <div class="dialogtop"><h2 id="dc-title">${existing?'Decision details':'Add decision'}</h2>
+      <div class="dialogtop"><h2 id="dc-title">${Overview.spot('decisions')}${existing?'Decision details':'Add decision'}</h2>
         <button class="btn square" type="button" data-dismiss aria-label="Close">✕</button></div>
       <div class="dialogbody dc-body"><div class="dc-content">
         ${existing?`<button class="text" type="button" data-edit>Edit details</button>${summary}`:''}
@@ -2373,16 +2602,17 @@ function decisionBoard(){
 const FollowUps=(()=>{
   const definitions=[
     {kind:'Support request',id:'support-requests',heading:'Support requests',add:'Add request',role:'Who can support?',
-      empty:'No open requests. Describe the help needed and tag the people who can provide it.',
-      done:'Fulfilled',path:'M13 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M11 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M15 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 5 5v1'},
+      empty:'Tag the people who can help remove a blocker.',
+      done:'Fulfilled'},
     {kind:'Action',id:'actions',heading:'Actions',add:'Add action',role:'Action owners',
-      empty:'No open actions. Capture an agreed task, tag its owners and set a due date.',
-      done:'Completed',path:'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M8 12l3 3 5-6'}
+      empty:'Record an agreed task, its owners and a due date.',
+      done:'Completed'}
   ];
   const definition=kind=>definitions.find(d=>d.kind===kind);
   const svg=path=>`<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
   const people=x=>Array.isArray(x.tags)?x.tags:(!x.owner||x.owner==='Unassigned'?[]:x.owner.split('; '));
   const byDate=(a,b)=>(a.due||'9999').localeCompare(b.due||'9999');
+  const initials=name=>esc(name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase());
   function cards(items,streams,readonly=false){
     return definitions.map(d=>{
       const list=items.filter(x=>x.kind===d.kind).sort(byDate);
@@ -2392,14 +2622,14 @@ const FollowUps=(()=>{
         const colour={Closed:'Green',Blocked:'Red','In progress':'Blue',Open:'Unrated'}[x.status];
         return `<button class="row fu-row" data-fu-id="${esc(x.id)}" aria-haspopup="dialog">
           <span><b>${esc(x.title)}</b><small>${esc(streams[x.stream].name)}</small></span>
-          <span class="fu-tags" aria-label="${d.role}">${names.map(n=>`<span>${esc(n)}</span>`).join('')||'<small>Unassigned</small>'}</span>
+          <span class="fu-tags" aria-label="${d.role}">${names.map(n=>`<span data-initials="${initials(n)}">${esc(n)}</span>`).join('')||'<small>Unassigned</small>'}</span>
           <span class="rag ${colour}"><i></i>${x.status==='Closed'?d.done:esc(x.status)}</span>
           <small>${x.due?date(x.due):esc(x.target||'No due date')}</small>${svg('m9 6 6 6-6 6')}</button>`;
       };
-      return `<section class="card fu-card" id="${d.id}">
+      return `<section class="card fu-card${open.length?'':' fu-clear'}" id="${d.id}">
         <div class="section"><h2>${d.heading}</h2><span class="num">${open.length}</span>
           ${readonly?'':`<button class="btn" data-fu-add="${d.kind}" aria-haspopup="dialog">+ ${d.add}</button>`}</div>
-        ${open.length?open.map(row).join(''):`<div class="fu-empty"><span>${svg(d.path)}</span>${d.empty}</div>`}
+        ${open.length?`<div class="row fu-row labels"><span>${d.kind}</span><span>${d.kind==='Action'?'Owners':'Support from'}</span><span>Status</span><span>${d.kind==='Action'?'Due date':'Needed by'}</span></div>${open.map(row).join('')}`:`<div class="fu-empty">${readonly?'No open items.':d.empty}</div>`}
         ${done.length?`<details><summary>${d.done} (${done.length})</summary>${done.map(row).join('')}</details>`:''}
       </section>`;
     }).join('');
@@ -2413,7 +2643,7 @@ const FollowUps=(()=>{
       <button class="btn" type="button">Tag</button></div>
       <small id="fu-hint">Press Enter or Tag for each person. No notifications are sent.</small>`;
     const input=root.querySelector('input'),tags=root.querySelector('.fu-tags');
-    const render=()=>tags.innerHTML=names.map((n,i)=>`<button type="button" data-remove="${i}" aria-label="Remove ${esc(n)}">${esc(n)} ×</button>`).join('');
+    const render=()=>tags.innerHTML=names.map((n,i)=>`<button type="button" data-initials="${initials(n)}" data-remove="${i}" aria-label="Remove ${esc(n)}">${esc(n)} ×</button>`).join('');
     function commit(){
       for(const part of input.value.split(/[,;]/)){
         const name=part.trim().replace(/^@+/,'').trim().replace(/\s+/g,' ');
@@ -2483,6 +2713,7 @@ const FollowUps=(()=>{
   const items=()=>[...entries.values()];
   function render(){
     root.innerHTML=FollowUps.cards(items(),streams);
+    Overview.refresh();
   }
   function save(x){
     validate(x);
@@ -2511,7 +2742,7 @@ const FollowUps=(()=>{
     const options=(values,current)=>values.map(([v,label])=>`<option value="${esc(v)}" ${current===v?'selected':''}>${esc(label)}</option>`).join('');
     editor.classList.toggle('fu-support',support);
     editor.innerHTML=`<form>
-      <div class="dialogtop"><h2 id="fu-title">${existing?'Edit '+x.kind.toLowerCase():d.add}</h2>
+      <div class="dialogtop"><h2 id="fu-title">${Overview.spot(d.id)}${existing?'Edit '+x.kind.toLowerCase():d.add}</h2>
         <button type="button" class="btn square" aria-label="Close" data-cancel>✕</button></div>
       <div class="dialogbody">
         <label>${support?'What help is needed?':'What needs to be done?'}
@@ -2576,6 +2807,53 @@ const FollowUps=(()=>{
   return {slides};
 }
 </script>
+  <script>const Overview=(()=>{
+  const agenda=[
+    ['decisions','Decisions needed','button.dc-row'],
+    ['support-requests','Support requests','button.fu-row'],
+    ['actions','Actions','button.fu-row'],
+    ['next-steps','Next steps','.timeline button']
+  ];
+  const spot=id=>`<svg class="ov-spot" aria-hidden="true" viewBox="0 0 140 108"><use href="#ov-${id}"/></svg>`;
+  const arrow='<svg class="ov-jump" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function jump(id){
+    const section=document.getElementById(id);
+    const heading=section.querySelector('h2');
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  function refresh(){
+    const bar=document.querySelector('.ov-shortcuts');
+    if(!bar)return;
+    if(!bar.childElementCount){
+      bar.innerHTML=agenda.map(([id,title])=>`<button data-jump="${id}" aria-controls="${id}">
+        <b></b><span>${title}</span>${spot(id)}${arrow}</button>`).join('');
+      bar.onclick=e=>{
+        const button=e.target.closest('[data-jump]');
+        if(button)jump(button.dataset.jump);
+      };
+    }
+    for(const [id,title,selector] of agenda){
+      const section=document.getElementById(id);
+      if(!section)continue;
+      const total=[...section.querySelectorAll(selector)].filter(row=>!row.closest('details')).length;
+      const button=bar.querySelector(`[data-jump="${id}"]`);
+      button.querySelector('b').textContent=total;
+      button.setAttribute('aria-label',`Jump to ${title}: ${total}`);
+      const heading=section.querySelector('.section h2');
+      if(!heading.querySelector('svg'))heading.insertAdjacentHTML('afterbegin',spot(id));
+    }
+  }
+  function health(streams){
+    const labels=['Action needed','At risk','On track','Not assessed'];
+    return `<div class="ov-health">${DecisionTools.priorities.map((r,i)=>
+      `<span class="${r}"><i></i><b>${streams.filter(s=>s.rag===r).length}</b> ${labels[i]}</span>`).join('')}</div>`;
+  }
+  const columns='<div class="row dc-row labels ov-columns" aria-hidden="true"><span>#</span><span>Decision</span><span>Priority</span><span>Target</span></div>';
+  return {refresh,health,columns,spot};
+})();
+</script>
   <script>
   'use strict';
   const $=s=>document.querySelector(s);
@@ -2583,7 +2861,6 @@ const FollowUps=(()=>{
   const {streams,steps}=report;
   const priorities=DecisionTools.priorities;
   const meanings={Red:'Action needed',Amber:'At risk',Green:'On track',Unrated:'Not assessed'};
-  const colours={Red:'#ee4255',Amber:'#f0a012',Green:'#10b47b',Unrated:'#8997ad'};
   const overall=priorities.find(k=>streams.some(s=>s.rag===k));
   const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
   const esc=v=>String(v).replace(/[&<>"']/g,c=>ESC[c]);
@@ -2608,7 +2885,7 @@ const FollowUps=(()=>{
   $('#issue').textContent=report.headline;
   $('#summary').textContent=report.summary;
   $('#streams').innerHTML=rows;
-  $('#key').innerHTML=priorities.map(r=>`<span><i style="--dot:${colours[r]}"></i>${meanings[r]}</span>`).join('');
+  $('#key').innerHTML=Overview.health(streams);
   $('#step-count').textContent=steps.length;
   $('#steps').innerHTML=steps.map(x=>`<button data-stream="${x.stream}"><span class="when">${esc(x.when)}</span><b>${esc(x.title)}</b><small>${esc(streams[x.stream].name)}</small></button>`).join('')||empty('No upcoming steps recorded.');
   const dialog=$('dialog'),deck=$('#deck');
